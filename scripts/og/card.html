@@ -1,35 +1,20 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
 <style>
-@font-face{font-family:Manrope;src:url(/node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2) format("woff2");font-weight:200 800}
-@font-face{font-family:Inter;src:url(/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900}
-@font-face{font-family:Anton;src:url(/node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:Fraunces;src:url(/node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2) format("woff2");font-weight:100 900}
-@font-face{font-family:Geist;src:url(/node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:Archivo;src:url(/node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%}
 *{box-sizing:border-box;margin:0}
 html,body{width:1200px;height:630px;overflow:hidden}
-body{position:relative;background:#fbfbfa;color:#0c0c0e;font-family:Inter,sans-serif}
-.brand{position:absolute;left:64px;top:56px;display:flex;align-items:center;gap:14px;font:600 27px/1 Manrope;letter-spacing:-.03em}
-.brand svg{width:44px;height:44px}
-h1{position:absolute;left:64px;top:196px;font:600 76px/1 Manrope;letter-spacing:-.045em}
-p{position:absolute;left:64px;top:452px;font-size:23px;line-height:1.45;color:#585b64;letter-spacing:-.01em}
-.wall{position:absolute;top:0;right:0;bottom:0;width:520px;display:grid;grid-template-rows:252px 1fr;grid-template-columns:1fr 1fr}
-.wall div{overflow:hidden;padding:26px 28px}
-.fest{display:flex;align-items:center;grid-column:1/-1;background:#ff4f2b;color:#0b0b0b;white-space:nowrap;font:400 91px/1.04 Anton;text-transform:uppercase}
-.bake{background:#f4ede2;color:#2b1e17;font:440 47px/1 Fraunces;letter-spacing:-.03em}
-.bake span{display:block;margin-top:22px;padding:14px 0;border-top:1px solid #2b1e1726;font:500 17px/1.2 Inter;letter-spacing:-.01em;color:#6a5447}
-.bake span+span{margin-top:0}
-.dev{background:#050505;color:#fafafa;font:500 44px/1.02 Geist;letter-spacing:-.045em}
-.dev i{display:block;height:13px;margin-top:15px;background:#fafafa}
-.dev i:first-of-type{margin-top:40px}
+body{position:relative;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.5 0 0 0 -.215'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.74' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.7 0 0 0 -.3'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E"),#e5e4e1;color:#05080f;font-family:Archivo,sans-serif}
+.night{position:absolute;inset:398px 0 0;overflow:hidden;background:#04070d}
+.night::before{content:"";position:absolute;left:50%;top:74px;width:2300px;aspect-ratio:1;border-radius:50%;translate:-50% 0;background:#04070d;box-shadow:0 -2px 5px #e2f3ff,0 -7px 22px #57aeff,0 -22px 70px #1552f0,0 -60px 150px rgba(14,50,214,.75),inset 0 34px 90px -20px rgba(41,118,255,.75)}
+.night::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.74' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.3 0 0 0 -.128'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E")}
+.brand{position:absolute;left:64px;top:52px;display:flex;align-items:center;gap:14px;font-size:32px;font-weight:560;letter-spacing:-.04em}
+.brand svg{width:42px;height:42px}
+h1{position:absolute;left:60px;top:150px;font-size:106px;font-weight:420;line-height:.98;letter-spacing:-.055em;white-space:nowrap}
+.night p{position:absolute;z-index:1;left:0;right:0;bottom:44px;text-align:center;color:#d9e9ff;font-size:26px;letter-spacing:-.02em}
 </style></head><body>
-<div class="brand"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#b5d5ff"/><path d="M7 7h18v5H12v13H7V7Z" fill="#152e50"/><path d="M16 16h9v9h-9v-5h4v-4Z" fill="#152e50"/></svg>Design Skill</div>
-<h1>Interfaces<br>that don’t look<br>generated.</h1>
-<p>A free design skill for Claude Code,<br>Cursor and Codex.</p>
-<div class="wall">
- <div class="fest">Three nights<br>by the river</div>
- <div class="bake">Still warm if you hurry.<span>Country sourdough</span><span>Cardamom bun</span></div>
- <div class="dev">Watch it land.<i style="width:38%"></i><i style="width:51%"></i><i style="width:45%"></i><i style="width:100%"></i><i style="width:83%"></i></div>
-</div>
+<div class="brand"><svg viewBox="0 0 64 64" fill="#1238d6"><path d="M8 8H32A24 24 0 0 1 50.32 16.5H28A9.75 9.75 0 0 0 28 36H36A1.75 1.75 0 0 1 36 39.5H8ZM54.8 24.5H28A1.75 1.75 0 0 0 28 28H36A9.75 9.75 0 0 1 36 47.5H8V56H32A24 24 0 0 0 54.8 24.5Z"/></svg>Design Skill</div>
+<h1>Real interface craft<br>for coding agents.</h1>
+<div class="night"><p>A free, open-source design skill for Claude Code, Cursor and Codex</p></div>
 <script>document.fonts.ready.then(()=>document.body.dataset.ready="1")</script>
 </body></html>

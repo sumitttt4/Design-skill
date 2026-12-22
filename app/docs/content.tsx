@@ -113,7 +113,7 @@ export function DocContent({ slug }: { slug: string }) {
               Run the command from your project directory. It downloads the
               skill from GitHub and lets the installer guide agent selection.
             </p>
-            <CopyCode text="npx skills add sumitttt4/Glyph-Skill" />
+            <CopyCode text="npx skills add sumitttt4/Design-skill" />
             <p>
               Choose the <code>design-skill</code> skill. Agent support and
               installation locations are determined by the version of the skills
@@ -133,7 +133,7 @@ export function DocContent({ slug }: { slug: string }) {
             <CopyCode
               label="Local checkout"
               text={
-                "git clone https://github.com/sumitttt4/Glyph-Skill.git\ncd Glyph-Skill\nnpx skills add . --skill design-skill"
+                "git clone https://github.com/sumitttt4/Design-skill.git\ncd Design-skill\nnpx skills add . --skill design-skill"
               }
             />
             <p>
@@ -564,7 +564,7 @@ export function DocContent({ slug }: { slug: string }) {
               dependencies or affiliations. No library artwork is bundled.
             </p>
             <p>
-              The website uses Manrope and Inter under open font licenses; the
+              The website uses Archivo under the SIL Open Font License; the
               example pages add others. Visuals are rendered with Paper Shaders (Apache 2.0), and the
               sister component showcase highlights{" "}
               <a href="https://glazeui.xyz">Glaze UI</a> (Apache 2.0). The logo is
@@ -579,7 +579,7 @@ export function DocContent({ slug }: { slug: string }) {
             </p>
             <a
               className="inline-link"
-              href="https://github.com/sumitttt4/Glyph-Skill/blob/main/LICENSE"
+              href="https://github.com/sumitttt4/Design-skill/blob/main/LICENSE"
             >
               Read the license <ArrowRight size={14} />
             </a>

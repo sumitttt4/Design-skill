@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Dithering, MeshGradient } from "@paper-design/shaders-react";
+import { MeshGradient } from "@paper-design/shaders-react";
 // Shaders take literal colors, so they follow the theme and motion
 // preference from the document instead of CSS variables.
 export function useScene() {
@@ -24,23 +24,6 @@ export function useScene() {
   return { dark, still };
 }
 const fill = { width: "100%", height: "100%" };
-// Closing panel: one cobalt hue over ink, in both themes.
-export function CtaShader() {
-  const { still } = useScene();
-  return (
-    <Dithering
-      className="shader"
-      style={fill}
-      colorBack="#0b1330"
-      colorFront="#3f63e6"
-      shape="warp"
-      type="4x4"
-      size={2}
-      scale={1.1}
-      speed={still ? 0 : 0.25}
-    />
-  );
-}
 // A configurable mesh field for example pages with their own palettes.
 export function Mesh({
   colors,

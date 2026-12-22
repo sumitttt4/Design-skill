@@ -164,7 +164,7 @@ export function DocsFrame({ children }: { children: React.ReactNode }) {
           </nav>
           <a
             className="sidebar-source"
-            href="https://github.com/sumitttt4/Glyph-Skill"
+            href="https://github.com/sumitttt4/Design-skill"
           >
             <FileText size={15} /> Source on GitHub <ArrowUpRight size={13} />
           </a>

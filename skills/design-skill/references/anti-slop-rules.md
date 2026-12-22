@@ -1,6 +1,6 @@
 # Avoid unconsidered defaults and AI slop
 
-Load when choosing a visual direction, whenever output risks looking generic, and as a mandatory pre-ship gate before finishing. Requirement = correctness/accessibility obligation; Pattern = adaptable starting point; Taste hypothesis = design judgment to validate in context.
+Load when choosing a visual direction, whenever output risks looking generic, and as a mandatory pre-ship gate before finishing.
 
 ### Reject default purple-and-blue AI slop
 * **Confidence Level**: Requirement (default reject unless user explicitly supplies the brand colors)
@@ -22,6 +22,27 @@ Load when choosing a visual direction, whenever output risks looking generic, an
   * **Good**: Uniform neutral bordered step badges and monospace pills; one primary CTA color; green/amber/red used only on real status values.
 * **Exceptions**: Intentional categorical data charts or explicitly playful consumer brands (see [style directions](style-directions.md) §8).
 
+### Notice the second-generation defaults
+* **Confidence Level**: Taste hypothesis
+* **Purpose**: Catch the look models reach for once purple gradients are banned.
+* **Reasoning**: Avoiding one cliché tends to produce the next one. Each item below is fine when chosen for a reason. Several together, on a product that did not ask for them, read as generated.
+* **Constraint**: If three or more of these appear, remove or replace until each survivor has a reason tied to this product:
+  - Cream background, serif headline and terracotta accent for a product that is not a bakery, a book or a studio.
+  - One italic serif phrase inside an otherwise sans headline.
+  - Small uppercase tracked label above every section heading.
+  - 01 / 02 / 03 numbering on things that have no order.
+  - A pill with a pulsing dot above the headline.
+  - Hairline grid boxes and a four-number stat strip where the numbers say little.
+  - Monospace for ordinary labels, to look technical.
+  - Cards with a coloured stripe down one side.
+  - A fake terminal or dashboard whose content means nothing when read.
+  - Copy in threes, or "Not X. Just Y." rhythm.
+  - Two-line headline of the form "Noun phrase. Opposite noun phrase."
+* **Example**:
+  * **Bad**: A payroll tool with a cream page, an italic serif accent, numbered sections and a stat strip reading "4 / 13 / 160+".
+  * **Good**: The same tool opening on an actual payslip with the deduction people always ask about explained in place.
+* **Exceptions**: A direction chosen for the category, such as Editorial for a publication, may use its own signatures in full.
+
 ### Show something true
 * **Confidence Level**: Requirement
 * **Purpose**: Avoid fabricated proof.
@@ -30,7 +51,6 @@ Load when choosing a visual direction, whenever output risks looking generic, an
 * **Example**:
   * **Bad**: A hand-built comparison is presented as a measured model benchmark.
   * **Good**: A walkthrough says it is illustrative and lists what is untested.
-* **Exceptions**: Patterns may change when the product, user constraints or observed evidence justify it. Requirements remain.
 
 ### Earn the decoration
 * **Confidence Level**: Taste hypothesis
@@ -40,21 +60,20 @@ Load when choosing a visual direction, whenever output risks looking generic, an
 * **Example**:
   * **Bad**: Adding `Sparkles` icons next to headings and tilted floating pills around a hero card.
   * **Good**: Showing real product UI or an interactive control that demonstrates what the product actually does.
-* **Exceptions**: Patterns may change when the product, user constraints or observed evidence justify it. Requirements remain.
 
 ## Mandatory pre-ship reject gate
 
-Before reporting a UI as done, inspect the rendered page and **replace** any of the following unless explicitly requested by the user:
+Before reporting a UI as done, run the [checker](verification.md), inspect the rendered page and **replace** any of the following unless explicitly requested by the user. Rows the script can detect are marked ✓; the rest need your eyes.
 
 | Tell (default reject) | Replace with |
 | --- | --- |
-| Mixed purple + blue / violet + indigo gradients, glows, or buttons + badges | Neutral canvas (85-95%) + ONE chosen accent hue suited to the domain ([color](core-color-rules.md)) |
+| ✓ Mixed purple + blue / violet + indigo gradients, glows, or buttons + badges | Neutral canvas (85-95%) + ONE chosen accent hue suited to the domain ([color](core-color-rules.md)) |
 | Rainbow-colored step numbers, eyebrows, or feature icon circles | Uniform neutral chrome; color reserved for primary CTA and real status |
-| `Sparkles`, magic wand, or glowing orb AI clichés | Concrete UI output, real status indicators, or plain typography |
-| Gradient text on headlines (`bg-clip-text text-transparent`) | Solid high-contrast ink; let type scale and spacing carry emphasis |
+| ✓ `Sparkles`, magic wand, or glowing orb AI clichés | Concrete UI output, real status indicators, or plain typography |
+| ✓ Gradient text on headlines (`bg-clip-text text-transparent`) | Solid high-contrast ink; let type scale and spacing carry emphasis |
 | Centred hero, three equal icon cards, logo strip, testimonial carousel, CTA band | Composition chosen from [category playbook](category-playbook.md) and [landing composition](landing-composition.md) |
-| "Unlock", "seamless", "revolutionize", "next-level", "supercharge", "elevate" | Specific claim with a number, capability, or concrete example ([UX writing](ux-writing.md)) |
-| Em dashes in headlines, subtitles, UI copy, or metadata | Periods, colons, commas or parentheses for clean human cadence ([UX writing](ux-writing.md)) |
+| ✓ "Unlock", "seamless", "revolutionize", "next-level", "supercharge", "elevate" | Specific claim with a number, capability, or concrete example ([UX writing](ux-writing.md)) |
+| ✓ Em dashes in headlines, subtitles, UI copy, or metadata | Periods, colons, commas or parentheses for clean human cadence ([UX writing](ux-writing.md)) |
 | Glassmorphism, glow and noise plastered on every surface | One surface treatment, used only where depth layering means something |
 | `rounded-2xl` and `shadow-lg` on every element | One radius family and elevation only where something floats |
 | Fake logos, "10,000+ happy customers", five-star ratings without a source | Real proof, or none, or clearly labelled samples |

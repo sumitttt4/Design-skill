@@ -1,6 +1,6 @@
 # Forms, input and validation
 
-Load for sign-up, checkout, settings, onboarding, search, filters, multi-step flows and any screen where people type or choose. Pair with [UX writing](ux-writing.md) for labels and error text and [accessibility](accessibility-rules.md). Requirement = correctness/accessibility obligation; Pattern = adaptable starting point; Taste hypothesis = design judgment to validate in context.
+Load for sign-up, checkout, settings, onboarding, search, filters, multi-step flows and any screen where people type or choose. Pair with [UX writing](ux-writing.md) for labels and error text and [accessibility](accessibility-rules.md).
 
 ## 1. Fields
 

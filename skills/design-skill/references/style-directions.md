@@ -1,6 +1,6 @@
 # Style directions
 
-Load after the [category playbook](category-playbook.md) suggests directions, or whenever a page needs a defined look. Requirement = correctness/accessibility obligation; Pattern = adaptable starting point; Taste hypothesis = design judgment to validate in context.
+Load after the [category playbook](category-playbook.md) suggests directions, or whenever a page needs a defined look.
 
 Clean is one direction, not the default for everything. A restaurant, a festival, a luxury hotel and a developer tool should not look alike. Each direction below is a complete recipe: pick one (occasionally blend two, for example Editorial + Warm organic), then apply its recipe on top of the [visual craft baseline](visual-craft.md). The baseline's spacing, contrast, control and honesty rules still apply in every direction.
 

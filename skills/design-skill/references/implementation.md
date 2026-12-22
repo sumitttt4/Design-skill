@@ -1,6 +1,6 @@
 # Functioning implementation
 
-Load when building UI in code: states, data flow, persistence and project boundaries. Requirement = correctness/accessibility obligation; Pattern = adaptable starting point; Taste hypothesis = design judgment to validate in context.
+Load when building UI in code: states, data flow, persistence and project boundaries.
 
 ### Build the whole relevant flow
 * **Confidence Level**: Requirement
@@ -10,7 +10,6 @@ Load when building UI in code: states, data flow, persistence and project bounda
 * **Example**:
   * **Bad**: A copy button says Copied even when clipboard access fails.
   * **Good**: Await the clipboard promise and show manual-selection guidance on failure.
-* **Exceptions**: Patterns may change when the product, user constraints or observed evidence justify it. Requirements remain.
 
 ### Keep state and response coherent
 * **Confidence Level**: Pattern
@@ -20,7 +19,6 @@ Load when building UI in code: states, data flow, persistence and project bounda
 * **Example**:
   * **Bad**: An old response overwrites a newer choice.
   * **Good**: Use request identity/cancellation as appropriate and retain only the current result.
-* **Exceptions**: Patterns may change when the product, user constraints or observed evidence justify it. Requirements remain.
 
 ### Respect provenance and project boundaries
 * **Confidence Level**: Requirement
@@ -30,4 +28,3 @@ Load when building UI in code: states, data flow, persistence and project bounda
 * **Example**:
   * **Bad**: Install an unreviewed remote script to create a static button.
   * **Good**: Use existing tools or a small local implementation after inspecting the project.
-* **Exceptions**: Patterns may change when the product, user constraints or observed evidence justify it. Requirements remain.

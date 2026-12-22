@@ -1,6 +1,6 @@
 # Landing-page reference research
 
-Load when exploring reference libraries or real landing pages to inform a composition. Requirement = correctness/accessibility obligation; Pattern = adaptable starting point; Taste hypothesis = design judgment to validate in context.
+Load when exploring reference libraries or real landing pages to inform a composition.
 
 ### Research the question, not the trend
 * **Confidence Level**: Pattern
@@ -10,7 +10,6 @@ Load when exploring reference libraries or real landing pages to inform a compos
 * **Example**:
   * **Bad**: Search best SaaS and copy the first hero.
   * **Good**: Compare a process demonstration, editorial explanation and real output gallery for an invisible design tool.
-* **Exceptions**: Patterns may change when the product, user constraints or observed evidence justify it. Requirements remain.
 
 ### Translate observation into a decision
 * **Confidence Level**: Pattern
@@ -20,7 +19,6 @@ Load when exploring reference libraries or real landing pages to inform a compos
 * **Example**:
   * **Bad**: Use Raycast style and assume it converts better.
   * **Good**: Transfer one focal hierarchy principle into an original explanation; reject the source palette, artwork and claims.
-* **Exceptions**: Patterns may change when the product, user constraints or observed evidence justify it. Requirements remain.
 
 ### Compose around evidence
 * **Confidence Level**: Pattern
@@ -30,7 +28,6 @@ Load when exploring reference libraries or real landing pages to inform a compos
 * **Example**:
   * **Bad**: Hide install beneath scenery and fake reviews.
   * **Good**: Show a concise promise, copyable command and interactive explanation.
-* **Exceptions**: Patterns may change when the product, user constraints or observed evidence justify it. Requirements remain.
 
 ### Keep rights separate from inspiration
 * **Confidence Level**: Requirement
@@ -40,7 +37,6 @@ Load when exploring reference libraries or real landing pages to inform a compos
 * **Example**:
   * **Bad**: Download a paid gallery wholesale.
   * **Good**: Keep source links and original notes; build original assets and report access limits.
-* **Exceptions**: Patterns may change when the product, user constraints or observed evidence justify it. Requirements remain.
 
 ## Optional research sources
 

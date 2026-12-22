@@ -1,6 +1,6 @@
 # Interaction and motion
 
-Load when adding transitions, animation, gestures or any movement. Requirement = correctness/accessibility obligation; Pattern = adaptable starting point; Taste hypothesis = design judgment to validate in context.
+Load when adding transitions, animation, gestures or any movement.
 
 ### Decide whether to animate
 * **Confidence Level**: Taste hypothesis
@@ -10,7 +10,6 @@ Load when adding transitions, animation, gestures or any movement. Requirement =
 * **Example**:
   * **Bad**: Replace a universal 400ms cap with a universal 300ms cap.
   * **Good**: Make a frequently used command palette immediate while a one-time teaching sequence takes the time it needs.
-* **Exceptions**: Patterns may change when the product, user constraints or observed evidence justify it. Requirements remain.
 
 ### Handle interruption and origins
 * **Confidence Level**: Pattern
@@ -20,7 +19,6 @@ Load when adding transitions, animation, gestures or any movement. Requirement =
 * **Example**:
   * **Bad**: An Escape action queues behind a drawer entrance.
   * **Good**: Escape closes from the drawer's current position and restores focus.
-* **Exceptions**: Patterns may change when the product, user constraints or observed evidence justify it. Requirements remain.
 
 ### Gestures and reduced motion
 * **Confidence Level**: Requirement
@@ -30,7 +28,6 @@ Load when adding transitions, animation, gestures or any movement. Requirement =
 * **Example**:
   * **Bad**: A swipe-only destructive action or hover-only menu.
   * **Good**: An explicit action is available by keyboard and touch; drag is an enhancement.
-* **Exceptions**: Patterns may change when the product, user constraints or observed evidence justify it. Requirements remain.
 
 ### Measure animation performance
 * **Confidence Level**: Pattern
@@ -40,4 +37,3 @@ Load when adding transitions, animation, gestures or any movement. Requirement =
 * **Example**:
   * **Bad**: Animate every paragraph with large blur during routine navigation.
   * **Good**: Keep content immediately available and inspect frame behavior under load.
-* **Exceptions**: Patterns may change when the product, user constraints or observed evidence justify it. Requirements remain.

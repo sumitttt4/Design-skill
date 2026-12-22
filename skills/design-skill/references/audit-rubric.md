@@ -1,6 +1,6 @@
 # Audit rubric
 
-Load for `/design-skill audit`, design reviews, pre-launch checks and "why does this look off?" questions. It turns the other references into one scored pass with a consistent report. Requirement = correctness/accessibility obligation; Pattern = adaptable starting point; Taste hypothesis = design judgment to validate in context.
+Load for `/design-skill audit`, design reviews, pre-launch checks and "why does this look off?" questions. It turns the other references into one scored pass with a consistent report.
 
 ## 1. How to audit
 
@@ -8,7 +8,7 @@ Load for `/design-skill audit`, design reviews, pre-launch checks and "why does 
 * **Confidence Level**: Requirement
 * **Purpose**: Report observed issues, not guesses from source code.
 * **Reasoning**: Many failures (overflow, contrast over images, focus clipping, font fallback) only appear in a render.
-* **Constraint**: Render the interface at 1440px and 390px (plus 1024px for product UI), in each supported theme. Exercise the primary task with mouse, keyboard only and touch emulation. Trigger loading, empty, error and success states where possible. Read the source for semantics, tokens and states. Note what you could not inspect.
+* **Constraint**: Start with the [checker](verification.md) for measured failures, then render the interface at 1440px and 390px (plus 1024px for product UI), in each supported theme. Exercise the primary task with mouse, keyboard only and touch emulation. Trigger loading, empty, error and success states where possible. Read the source for semantics, tokens and states. Note what you could not inspect.
 * **Exceptions**: When only screenshots are available, say so and limit findings to what is visible.
 
 ### Preserve intent

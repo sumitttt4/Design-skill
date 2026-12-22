@@ -1,6 +1,6 @@
 # Icons, images and media
 
-Load when choosing icons, placing photography, screenshots, logos, avatars, video or illustration, and when optimising media. Pair with [visual craft](visual-craft.md) for the hero visual and [direction / composition / assets](direction-composition-assets.md) for rights. Requirement = correctness/accessibility obligation; Pattern = adaptable starting point; Taste hypothesis = design judgment to validate in context.
+Load when choosing icons, placing photography, screenshots, logos, avatars, video or illustration, and when optimising media. Pair with [visual craft](visual-craft.md) for the hero visual and [direction / composition / assets](direction-composition-assets.md) for rights.
 
 ## 1. Icons
 

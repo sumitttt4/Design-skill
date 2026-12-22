@@ -1,6 +1,6 @@
 # Data visualization
 
-Load for charts, KPI tiles, sparklines, maps, reports and any screen that turns numbers into a judgment. Pair with [product UI](product-ui.md) for dashboards and [color](core-color-rules.md) for palettes. Requirement = correctness/accessibility obligation; Pattern = adaptable starting point; Taste hypothesis = design judgment to validate in context.
+Load for charts, KPI tiles, sparklines, maps, reports and any screen that turns numbers into a judgment. Pair with [product UI](product-ui.md) for dashboards and [color](core-color-rules.md) for palettes.
 
 ## 1. Choose the form from the question
 

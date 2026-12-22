@@ -1,6 +1,6 @@
 # Accessibility
 
-Load for every interface: keyboard, focus, semantics, names, contrast, targets and user preferences. Requirement = correctness/accessibility obligation; Pattern = adaptable starting point; Taste hypothesis = design judgment to validate in context.
+Load for every interface: keyboard, focus, semantics, names, contrast, targets and user preferences.
 
 ### Keyboard, focus and semantics
 * **Confidence Level**: Requirement
@@ -10,7 +10,6 @@ Load for every interface: keyboard, focus, semantics, names, contrast, targets a
 * **Example**:
   * **Bad**: A clickable div has no name or keyboard behavior.
   * **Good**: Use a named button with native activation and a visible focus indicator.
-* **Exceptions**: Patterns may change when the product, user constraints or observed evidence justify it. Requirements remain.
 
 ### Targets and alternatives
 * **Confidence Level**: Requirement
@@ -20,7 +19,6 @@ Load for every interface: keyboard, focus, semantics, names, contrast, targets a
 * **Example**:
   * **Bad**: A tiny icon is the only way to dismiss an error.
   * **Good**: A named close action has adequate target area and can be reached with the keyboard.
-* **Exceptions**: Patterns may change when the product, user constraints or observed evidence justify it. Requirements remain.
 
 ### Forms and feedback
 * **Confidence Level**: Requirement
@@ -30,7 +28,6 @@ Load for every interface: keyboard, focus, semantics, names, contrast, targets a
 * **Example**:
   * **Bad**: Announce success before a request finishes.
   * **Good**: Show progress, then confirmed success or a specific recoverable error.
-* **Exceptions**: Patterns may change when the product, user constraints or observed evidence justify it. Requirements remain.
 
 ## Concrete patterns
 

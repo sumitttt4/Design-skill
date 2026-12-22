@@ -1,6 +1,6 @@
 # UX writing and content
 
-Load whenever the interface has words: headlines, buttons, labels, errors, empty states, notifications, onboarding, pricing and confirmation dialogs. Interface copy is design material; write it before polishing the layout. Requirement = correctness/accessibility obligation; Pattern = adaptable starting point; Taste hypothesis = design judgment to validate in context.
+Load whenever the interface has words: headlines, buttons, labels, errors, empty states, notifications, onboarding, pricing and confirmation dialogs. Interface copy is design material; write it before polishing the layout.
 
 ## 1. Real words first
 

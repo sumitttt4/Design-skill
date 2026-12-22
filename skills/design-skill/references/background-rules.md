@@ -1,6 +1,6 @@
 # Backgrounds and surfaces
 
-Load when choosing page surfaces, background imagery, gradients or textures. Requirement = correctness/accessibility obligation; Pattern = adaptable starting point; Taste hypothesis = design judgment to validate in context.
+Load when choosing page surfaces, background imagery, gradients or textures.
 
 ### Choose from the content
 * **Confidence Level**: Taste hypothesis
@@ -10,7 +10,6 @@ Load when choosing page surfaces, background imagery, gradients or textures. Req
 * **Example**:
   * **Bad**: Every developer product must be dark and monospaced.
   * **Good**: Follow the established identity and inspect text, focus and semantics on actual surfaces.
-* **Exceptions**: Patterns may change when the product, user constraints or observed evidence justify it. Requirements remain.
 
 ### Layer without obscuring
 * **Confidence Level**: Pattern
@@ -20,4 +19,3 @@ Load when choosing page surfaces, background imagery, gradients or textures. Req
 * **Example**:
   * **Bad**: A translucent header disappears over a changing photo.
   * **Good**: Use a sufficiently opaque header surface and verify the scrolled state.
-* **Exceptions**: Patterns may change when the product, user constraints or observed evidence justify it. Requirements remain.

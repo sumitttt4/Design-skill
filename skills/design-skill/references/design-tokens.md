@@ -1,6 +1,6 @@
 # Design tokens, theming and dark mode
 
-Load when setting up or extending a design system, adding dark mode or themes, mapping a design into Tailwind/shadcn/CSS variables, or auditing hard-coded values. Pair with [color](core-color-rules.md) and the [starter kit](starter-kit.md). Requirement = correctness/accessibility obligation; Pattern = adaptable starting point; Taste hypothesis = design judgment to validate in context.
+Load when setting up or extending a design system, adding dark mode or themes, mapping a design into Tailwind/shadcn/CSS variables, or auditing hard-coded values. Pair with [color](core-color-rules.md) and the [starter kit](starter-kit.md).
 
 ## 1. Token architecture
 

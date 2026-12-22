@@ -1,6 +1,6 @@
 # Frontend performance
 
-Load when building pages that must feel fast, adding fonts, images, video, shaders or heavy client code, or when an audit reports slowness. Speed is part of the design: a beautiful page that shifts while loading or lags on input reads as broken. Requirement = correctness/accessibility obligation; Pattern = adaptable starting point; Taste hypothesis = design judgment to validate in context.
+Load when building pages that must feel fast, adding fonts, images, video, shaders or heavy client code, or when an audit reports slowness. Speed is part of the design: a beautiful page that shifts while loading or lags on input reads as broken.
 
 ## 1. Targets
 

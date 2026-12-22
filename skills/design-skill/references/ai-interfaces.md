@@ -1,6 +1,6 @@
 # AI, chat and agentic interface patterns
 
-Load when building AI assistants, chat workspaces, copilot sidebars, voice interfaces, prompt composers or agentic workflows. AI interfaces fail most often through janky scrolling, opaque tool execution, fake confidence and noisy chrome. Requirement = correctness/accessibility obligation; Pattern = adaptable starting point; Taste hypothesis = design judgment to validate in context.
+Load when building AI assistants, chat workspaces, copilot sidebars, voice interfaces, prompt composers or agentic workflows. AI interfaces fail most often through janky scrolling, opaque tool execution, fake confidence and noisy chrome.
 
 ### Respect the user's scroll position during streaming
 * **Confidence Level**: Requirement

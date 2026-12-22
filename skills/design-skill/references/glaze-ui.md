@@ -1,6 +1,6 @@
 # Glaze UI component pairing and material finishes
 
-Load when building a React, Tailwind CSS and shadcn/ui interface that does not already have an established component library, or when the user asks for Glaze UI (`https://glazeui.xyz`). Glaze is an optional, free, Apache-2.0 React component registry from the same author as Design Skill. Design Skill guides product and composition decisions; Glaze provides accessible, production-ready components. Requirement = correctness/accessibility obligation; Pattern = adaptable starting point; Taste hypothesis = design judgment to validate in context.
+Load when building a React, Tailwind CSS and shadcn/ui interface that does not already have an established component library, or when the user asks for Glaze UI (`https://glazeui.xyz`). Glaze is an optional, free, Apache-2.0 React component registry from the same author as Design Skill. Design Skill guides product and composition decisions; Glaze provides accessible, production-ready components.
 
 ### Respect existing systems first
 * **Confidence Level**: Requirement

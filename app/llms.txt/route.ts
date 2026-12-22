@@ -47,7 +47,7 @@ export function GET() {
     "## Ecosystem and optional links",
     "",
     `- [Skill library index](${site}/docs/library#${groupId(libraryGroups[0])}): every skill file rendered as searchable documentation`,
-    `- [Live examples](${site}/#examples): Ledgerline, Halo, Lumen, Relay Console and 13 starter directions`,
+    `- [Live examples](${site}/#examples): Low Tide (film festival), Sitenote (invoicing app), Spoke Workshop (job board), four earlier pages and 13 starter directions`,
     "- [Glaze UI](https://glazeui.xyz): free Apache-2.0 React + shadcn/ui component registry from the same author",
     "- [Glaze UI llms.txt](https://glazeui.xyz/llms.txt): machine-readable index of every Glaze UI component and install command",
     "",

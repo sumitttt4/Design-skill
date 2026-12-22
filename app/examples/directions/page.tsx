@@ -19,6 +19,7 @@ import "./directions.css";
 export const metadata: Metadata = {
   title: "Style directions",
   description: "One Design Skill starter kit rendered in thirteen style directions.",
+  alternates: { canonical: "/examples/directions" },
 };
 type Row = {
   dir: string;

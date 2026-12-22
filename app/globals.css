@@ -329,3 +329,7 @@ td code {
     min-height: 44px;
   }
 }
+.code-block.is-wrapped pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,403 @@
+.g.sw {
+  --g-font:"Inter Variable",sans-serif;
+  --g-display:"Inter Variable",sans-serif;
+  --g-accent:#0f5f48;
+  --g-on-accent:#fff;
+  --g-raised:#f5f5f2;
+  --g-line:#e2e2dc;
+  --sw-card:#fff;
+  --sw-job:#dfeae5;
+  --sw-on-job:#12392d;
+  --sw-late:#fbdcd8;
+  --sw-on-late:#7a1610;
+  --sw-part:#8a6100;
+  --sw-row:#eef4f1;
+  --sw-bad:#fdebe9;
+  --sw-on-bad:#5f120d;
+  --sw-ok:#e6f1ec;
+  --sw-on-ok:#0c3f30;
+  --sw-field:#8a8a82;
+  --g-radius:10px;
+}
+.sw .g-main {
+  padding:20px 24px 28px;
+}
+.g.sw .g-page-head h1 {
+  font-size:24px;
+}
+.sw .tabs {
+  display:none;
+}
+.sw .rail {
+  position:relative;
+  border:1px solid var(--g-line);
+  border-radius:10px;
+  padding:0 0 26px;
+  margin-bottom:18px;
+  background:var(--sw-card);
+}
+.sw .lane {
+  display:grid;
+  grid-template-columns:76px 1fr;
+  height:46px;
+  border-bottom:1px solid var(--g-line);
+}
+.sw .lane>b {
+  padding:14px 0 0 14px;
+  font-size:14px;
+  font-weight:500;
+}
+.sw .track {
+  position:relative;
+}
+.sw .job {
+  position:absolute;
+  top:6px;
+  bottom:6px;
+  padding:0 10px;
+  border:0;
+  border-radius:6px;
+  background:var(--sw-job);
+  color:var(--sw-on-job);
+  font:500 13px var(--g-font);
+  text-align:left;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  cursor:pointer;
+}
+.sw .job.late {
+  background:var(--sw-late);
+  color:var(--sw-on-late);
+}
+.sw .job[aria-pressed=true] {
+  outline:2px solid currentColor;
+  outline-offset:1px;
+}
+.sw .part {
+  position:absolute;
+  top:0;
+  bottom:0;
+  border-left:2px dashed var(--sw-part);
+  font-size:12px;
+  padding:3px 0 0 6px;
+  pointer-events:none;
+}
+.sw .over {
+  position:absolute;
+  inset:0 0 26px 76px;
+  pointer-events:none;
+}
+.sw .now {
+  position:absolute;
+  top:0;
+  bottom:0;
+  border-left:2px solid var(--g-fg);
+}
+.sw .shut {
+  position:absolute;
+  top:0;
+  bottom:0;
+  right:0;
+  background:repeating-linear-gradient(135deg,#0000 0 6px,color-mix(in srgb,var(--g-fg) 10%,transparent) 6px 7px);
+}
+.sw .ticks {
+  position:absolute;
+  left:76px;
+  right:0;
+  bottom:0;
+  height:26px;
+  font-size:12px;
+  color:var(--g-muted);
+}
+.sw .ticks span {
+  position:absolute;
+  top:5px;
+  translate:-50% 0;
+  white-space:nowrap;
+}
+.sw .ticks .n {
+  color:var(--g-fg);
+  font-weight:600;
+}
+.sw .split {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 400px;
+  gap:20px;
+  align-items:start;
+}
+.sw .tools {
+  display:flex;
+  gap:6px;
+  margin-bottom:10px;
+}
+.sw .tools button {
+  height:34px;
+  padding:0 12px;
+  border:1px solid var(--g-line);
+  border-radius:8px;
+  background:var(--sw-card);
+  font:500 14px var(--g-font);
+  cursor:pointer;
+}
+.sw .tools button[aria-pressed=true] {
+  background:var(--g-fg);
+  color:var(--g-bg);
+  border-color:var(--g-fg);
+}
+.sw .g-table td {
+  cursor:pointer;
+}
+.sw .g-table tr[data-on] td {
+  background:var(--sw-row);
+}
+.sw .g-table td small {
+  display:block;
+  color:var(--g-muted);
+  font-size:13px;
+}
+.sw .g-table td button {
+  all:unset;
+  cursor:pointer;
+  font-weight:500;
+}
+.sw .g-table td button:focus-visible {
+  outline:2px solid var(--g-accent);
+  outline-offset:3px;
+}
+.sw .side {
+  border:1px solid var(--g-line);
+  border-radius:10px;
+  padding:18px 20px 20px;
+  background:var(--sw-card);
+}
+.sw .side h2 {
+  margin:0;
+  font-size:20px;
+  letter-spacing:-.02em;
+}
+.sw .side .who {
+  color:var(--g-muted);
+  font-size:14px;
+  margin-top:2px;
+}
+.sw .fix {
+  margin:16px 0;
+  padding:14px 16px;
+  border-radius:8px;
+  background:var(--sw-bad);
+  color:var(--sw-on-bad);
+  font-size:15px;
+  line-height:1.5;
+}
+.sw .fix.ok {
+  background:var(--sw-ok);
+  color:var(--sw-on-ok);
+}
+.sw .fix b {
+  display:block;
+  font-weight:600;
+}
+.sw .acts {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.sw .side dl {
+  display:grid;
+  grid-template-columns:92px 1fr;
+  margin:18px 0 0;
+  font-size:14px;
+}
+.sw .side dt,
+.sw .side dd {
+  margin:0;
+  padding:9px 0;
+  border-top:1px solid var(--g-line);
+}
+.sw .side dt {
+  color:var(--g-muted);
+}
+.sw .side dd {
+  text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+.sw .sms {
+  margin-top:14px;
+}
+.sw .sms textarea {
+  box-sizing:border-box;
+  width:100%;
+  min-height:84px;
+  margin:6px 0 10px;
+  padding:10px 12px;
+  border:1px solid var(--sw-field);
+  border-radius:8px;
+  font:15px/1.5 var(--g-font);
+}
+.sw .done {
+  position:fixed;
+  left:50%;
+  bottom:24px;
+  translate:-50% 0;
+  display:flex;
+  gap:18px;
+  align-items:center;
+  padding:12px 18px;
+  border-radius:10px;
+  background:#161714;
+  color:#fff;
+  font-size:14px;
+  z-index:60;
+}
+.sw .done button {
+  all:unset;
+  cursor:pointer;
+  font-weight:600;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.sw .done button:focus-visible {
+  outline:2px solid #fff;
+  outline-offset:3px;
+}
+.sw .done[hidden] {
+  display:none;
+}
+@media(max-width:1100px) {
+.sw .split {
+  grid-template-columns:minmax(0,1fr);
+}
+.sw .side {
+  order:-1;
+}
+}
+.sw .g-sidebar button.g-nav-item {
+  border:0;
+  background:none;
+  text-align:left;
+  font:inherit;
+  font-weight:500;
+  width:100%;
+}
+.sw .g-sidebar button.g-nav-item[aria-current] {
+  background:var(--g-line);
+}
+.sw .g-sidebar .g-logo {
+  padding:0 10px 14px;
+}
+.sw .lists td {
+  cursor:default!important;
+}
+@media(max-width:768px) {
+.sw .g-sidebar {
+  display:none;
+}
+.sw .tabs {
+  display:flex;
+  gap:4px;
+  margin-left:auto;
+}
+.sw .tabs button {
+  height:44px;
+  padding:0 10px;
+  border:0;
+  background:none;
+  font-weight:500;
+  font-size:14px;
+}
+.sw .tabs button[aria-current] {
+  box-shadow:inset 0 -2px var(--g-fg);
+}
+}
+@media(max-width:800px) {
+.sw .g-main {
+  padding:16px;
+}
+.sw .rail {
+  overflow-x:auto;
+}
+.sw .lane,
+.sw .over,
+.sw .ticks {
+  min-width:620px;
+}
+.sw .over,
+.sw .ticks {
+  right:auto;
+  width:544px;
+}
+}
+/* The design notes follow, so the page scrolls as one instead of inside the app. */
+.g.g-app.sw {
+  height: auto;
+  min-height: calc(100dvh - 44px);
+}
+.sw .g-main {
+  overflow: visible;
+}
+.sw .done[data-empty] {
+  display: none;
+}
+.sw .lists button {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sw .lane > b {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--sw-card);
+}
+.sw .g-topbar-title i {
+  font-style: normal;
+}
+@media (max-width: 768px) {
+  .sw .g-topbar-title i {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .sw .g-table tr[data-on],
+  .sw .g-table tr[data-on] td {
+    background: var(--sw-row);
+  }
+}
+/* The selected job already has a ring, so focus needs its own. */
+.sw .job:focus-visible,
+.sw .tools button:focus-visible,
+.sw .g-nav-item:focus-visible,
+.sw .tabs button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.sw .sms textarea {
+  background: var(--sw-card);
+  color: inherit;
+}
+[data-theme="dark"] .g.sw:not([data-direction]) {
+  --g-bg: #121412;
+  --g-raised: #191c1a;
+  --g-line: #2e332f;
+  --g-accent: #6fd3ae;
+  --g-on-accent: #06251a;
+  --sw-card: #171a18;
+  --sw-job: #21392f;
+  --sw-on-job: #c5eadb;
+  --sw-late: #54201b;
+  --sw-on-late: #ffd3cd;
+  --sw-part: #e0b04a;
+  --sw-row: #1f2a25;
+  --sw-bad: #401a16;
+  --sw-on-bad: #ffd3cd;
+  --sw-ok: #17322a;
+  --sw-on-ok: #c5eadb;
+  --sw-field: #7c847e;
+}
+[data-theme="dark"] .g.sw .done {
+  background: #eceeea;
+  color: #161714;
+}
+[data-theme="dark"] .g.sw .done button:focus-visible {
+  outline-color: #161714;
+}

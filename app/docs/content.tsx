@@ -106,22 +106,105 @@ export function DocContent({ slug }: { slug: string }) {
     case "installation":
       return (
         <>
-          <Section id="install" title="Install with the skills CLI">
-            <p>
-              Run the command from your project directory. It downloads the
-              skill from GitHub and lets the installer guide agent selection.
-            </p>
+          <Section id="install" title="1. Run one command">
+            <p>Open a terminal in your project folder and run:</p>
             <CopyCode text="npx skills add sumitttt4/Design-skill" />
             <p>
-              Choose the <code>design-skill</code> skill. Agent support and
-              installation locations are determined by the version of the skills
-              installer you use, not by a blanket compatibility guarantee from
-              Design Skill.
+              The installer finds the agents on your computer. Accept its list or pick your own, and
+              choose this project if it asks where to install. The files go in{" "}
+              <code>.agents/skills/design-skill</code>, with a link for Claude Code in{" "}
+              <code>.claude/skills</code>.
             </p>
             <Note>
-              Review the package and source before running an installer. No
-              additional design skill is required by Design Skill.
+              Two things you may see are normal. A line about a skipped <code>SKILL.md</code> is only our
+              signpost file, and the right one is installed. The installer may also offer its own{" "}
+              <code>find-skills</code> helper, which Design Skill does not need.
             </Note>
+          </Section>
+          <Section id="say-this" title="2. Tell your agent to use it">
+            <p>
+              Start a new chat so your agent sees the new skill. Then name the skill and describe the job.
+              “Use Design Skill to…” works everywhere. Most agents also have a shortcut:
+            </p>
+            <div className="doc-table-wrap" tabIndex={0} role="region" aria-label="How to call the skill in each agent">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Agent</th>
+                    <th scope="col">Type this</th>
+                    <th scope="col">If it does not show up</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Claude Code</td>
+                    <td>
+                      <code>/design-skill</code>
+                    </td>
+                    <td>Restart Claude Code once</td>
+                  </tr>
+                  <tr>
+                    <td>Cursor</td>
+                    <td>
+                      <code>/design-skill</code> in Agent chat
+                    </td>
+                    <td>Open a new Agent chat</td>
+                  </tr>
+                  <tr>
+                    <td>Codex</td>
+                    <td>
+                      <code>$design-skill</code>
+                    </td>
+                    <td>
+                      Run <code>/skills</code> to see the list, or restart Codex
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Windsurf</td>
+                    <td>
+                      <code>@design-skill</code> in Cascade
+                    </td>
+                    <td>Start a new conversation</td>
+                  </tr>
+                  <tr>
+                    <td>Antigravity</td>
+                    <td>
+                      <code>/design-skill</code>
+                    </td>
+                    <td>Ask for Design Skill by name</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </Section>
+          <Section id="first-words" title="3. What to say first">
+            <p>
+              Say who it is for, what they need to do, and what must stay. Copy one of these and change the
+              details.
+            </p>
+            <CopyCode
+              wrap
+              label="Build a new page"
+              text="Use Design Skill to build a landing page for [product]. It is for [who], and they should [main action]. Use my real text below. Show me two directions before you write code."
+            />
+            <CopyCode
+              wrap
+              label="Improve a page you have"
+              text="Use Design Skill to improve this page. Look at it first and keep our fonts, colours and logo. Fix what is hard to read or use, then check it on a phone and in dark mode."
+            />
+            <CopyCode
+              wrap
+              label="Check before you ship"
+              text="Use Design Skill to audit this page. List the problems, worst first, each with a fix. Do not change anything yet."
+            />
+          </Section>
+          <Section id="ask-agent" title="Or let your agent install it">
+            <p>If you would rather not use the terminal, paste this into your agent. It may ask you to allow the command.</p>
+            <CopyCode
+              wrap
+              label="Paste into your agent"
+              text="Install Design Skill in this project by running: npx skills add sumitttt4/Design-skill. Then open its SKILL.md, tell me in two sentences what it can do, and ask me what I want to design first."
+            />
           </Section>
           <Section id="local" title="Install from a local checkout">
             <p>
@@ -141,26 +224,25 @@ export function DocContent({ slug }: { slug: string }) {
               notices together.
             </p>
           </Section>
-          <Section id="verify-install" title="Verify the installation">
+          <Section id="verify-install" title="Check that it worked">
             <ol className="doc-steps">
               <li>
-                <strong>Check discovery.</strong> Confirm the installer reports
-                the skill name <code>design-skill</code>.
+                <strong>Ask your agent.</strong> “Which Design Skill guides would you read for a pricing
+                page?” It should name files such as <code>landing-composition.md</code>.
               </li>
               <li>
-                <strong>Check the files.</strong> Open the installed entry point
-                and verify its relative reference paths resolve.
+                <strong>Look for the folder.</strong> Your project should have{" "}
+                <code>.agents/skills/design-skill</code> with <code>SKILL.md</code> inside.
               </li>
               <li>
-                <strong>Try a specific brief.</strong> Ask the assistant to use
-                Design Skill for a small screen with real content, then inspect the
-                result.
+                <strong>Still nothing?</strong> Start a new chat, then restart the app. Run the command again
+                if the folder is missing.
               </li>
             </ol>
-            <CopyCode
-              label="Try this prompt"
-              text="Use Design Skill to improve this settings screen. Inspect the existing UI first, preserve the brand, and verify keyboard navigation and small-screen behavior."
-            />
+          </Section>
+          <Section id="update" title="Update or remove it">
+            <CopyCode label="Get the latest version" text="npx skills update design-skill" />
+            <CopyCode label="Remove it" text="npx skills remove design-skill" />
           </Section>
         </>
       );
@@ -232,9 +314,10 @@ export function DocContent({ slug }: { slug: string }) {
         <>
           <Section id="commands" title="Request conventions">
             <p>
-              These are ways to ask your assistant to work. They are not
-              executable CLI commands or guaranteed native slash-command
-              registrations. Natural language works too.
+              The second word tells the skill which kind of help you want. In
+              Codex start with <code>$design-skill</code>, in Windsurf with{" "}
+              <code>@design-skill</code>. Plain words work too: “Use Design Skill
+              to audit this page”.
             </p>
             <div className="doc-table-wrap">
               <table>

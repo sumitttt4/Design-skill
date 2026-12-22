@@ -24,11 +24,15 @@ export const guidePages = [
     slug: "installation",
     title: "Installation",
     group: "Get started",
-    description: "Add Design Skill to your coding assistant.",
+    description: "Add Design Skill to your coding assistant, and what to say to it first.",
     sections: [
-      ["install", "Install with the skills CLI"],
+      ["install", "1. Run one command"],
+      ["say-this", "2. Tell your agent to use it"],
+      ["first-words", "3. What to say first"],
+      ["ask-agent", "Or let your agent install it"],
       ["local", "Install from a local checkout"],
-      ["verify-install", "Verify the installation"],
+      ["verify-install", "Check that it worked"],
+      ["update", "Update or remove it"],
     ],
   },
   {

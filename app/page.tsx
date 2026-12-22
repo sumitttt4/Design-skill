@@ -5,12 +5,13 @@ import { CopyCode, CopyInline } from "./components/controls";
 import { BeforeAfter } from "./components/before-after";
 import { SkillStack } from "./components/skill-stack";
 import { SkillWindow } from "./components/skill-window";
-import { examples } from "./examples/data";
+import { earlierExamples, examples } from "./examples/data";
 import libraryNav from "./generated/library-nav.json";
 import "./landing.css";
 
 const install = "npx skills add sumitttt4/Design-skill";
-const glazeInstall = "npx shadcn@latest add sumitttt4/glazeui/glaze#main";
+const firstWords =
+  "Use Design Skill to improve this page. Look at it first and keep our fonts, colours and logo.";
 const referenceCount = libraryNav.filter((x) => x.file.includes("/references/")).length;
 const kitCount = libraryNav.filter((x) => x.file.endsWith(".css")).length;
 
@@ -206,12 +207,17 @@ export default function Home() {
         <section id="examples" className="l-section">
           <div className="l-wrap">
             <div className="l-head-split">
-              <h2 className="l-h2">Three products, one craft floor.</h2>
+              <h2 className="l-h2">Three briefs, three different looks.</h2>
               <div className="l-head-links">
-                <p>Fictional products, each taken from a brief to a checked page with the skill.</p>
+                <p>Built with the skill from a short brief. The brands are invented, the pages work: open one and press things.</p>
                 <div className="l-inline-links">
                   <Link href="/examples/directions">13 starter directions</Link>
-                  <Link href="/examples/console">Relay dispatch console</Link>
+                  {earlierExamples.map((e) => (
+                    <Link key={e.slug} href={`/examples/${e.slug}`}>
+                      {e.name}
+                    </Link>
+                  ))}
+                  <Link href="/examples/console">Relay</Link>
                 </div>
               </div>
             </div>
@@ -224,7 +230,7 @@ export default function Home() {
                       src={`/examples/${e.slug}${i === 0 ? "-tall" : ""}.webp`}
                       alt=""
                       width={i === 0 ? 1000 : 1200}
-                      height={i === 0 ? 1094 : 800}
+                      height={i === 0 ? 1180 : 712}
                       loading="lazy"
                     />
                   </Link>
@@ -272,13 +278,16 @@ export default function Home() {
           <div className="l-wrap">
             <h2 className="l-h2">Give your next build real taste.</h2>
             <p className="l-lede">
-              One command installs the skill. Add the Glaze UI theme if your React project needs
-              components.
+              One command to install it, then one message to your agent.
             </p>
             <div className="l-cta-cmds">
-              <CopyCode label="Install Design Skill" text={install} />
-              <CopyCode label="Optional: add the Glaze UI theme" text={glazeInstall} />
+              <CopyCode label="1. Run this in your project folder" text={install} />
+              <CopyCode label="2. Start a new chat and say this" text={firstWords} />
             </div>
+            <p className="l-cta-hint">
+              Shortcut: type <code>/design-skill</code> in Claude Code, Cursor or Antigravity,{" "}
+              <code>$design-skill</code> in Codex, <code>@design-skill</code> in Windsurf.
+            </p>
             <div className="l-actions">
               <Link className="l-btn l-btn-primary" href="/docs/installation">
                 Installation guide

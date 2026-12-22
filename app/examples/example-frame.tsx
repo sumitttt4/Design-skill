@@ -11,7 +11,7 @@ export function ExampleBar({ slug }: { slug: string }) {
         <Mark size={18} /> Design Skill
       </Link>
       <span>
-        Example built with Design Skill · <b>{e.name}</b> is a fictional product
+        Example built with Design Skill · <b>{e.name}</b> is fictional
       </span>
       <a href="#design-notes">Design notes</a>
     </div>

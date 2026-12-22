@@ -21,7 +21,22 @@ It is free, open source, and needs no API key or account.
 npx skills add sumitttt4/Design-skill
 ```
 
-Pick `design-skill` if the installer asks. It works with agents that read skills, including Claude Code, Cursor, Codex, Windsurf and Antigravity. The installer decides where the files go for your agent.
+Run it in your project folder. The installer finds the agents on your computer; accept its list or pick your own. Then start a new chat and say what you want:
+
+| Agent | Type this, then describe the job |
+| --- | --- |
+| Claude Code, Cursor, Antigravity | `/design-skill` |
+| Codex | `$design-skill` |
+| Windsurf | `@design-skill` |
+| Anything else | "Use Design Skill to…" |
+
+Prefer not to use the terminal? Paste this into your agent:
+
+```text
+Install Design Skill in this project by running: npx skills add sumitttt4/Design-skill. Then open its SKILL.md, tell me in two sentences what it can do, and ask me what I want to design first.
+```
+
+Not showing up? See the [installation guide](https://designskill.site/docs/installation).
 
 <details>
 <summary>Other ways to install</summary>
@@ -49,7 +64,7 @@ Describe the job in plain words, or start with one of these:
 | `/design-skill vibe` | A complete prompt for building the page |
 | `/design-skill prompt` | Reusable instructions from decisions you approved |
 
-These are phrases the skill understands, not commands registered with your terminal or agent.
+The second word tells the skill which kind of help you want. Plain words work just as well.
 
 A good brief names the user, the main task and what must stay:
 
@@ -59,7 +74,7 @@ A good brief names the user, the main task and what must stay:
 
 ![Three pages built with the skill: a beach film festival, an invoicing app for tradespeople and a bike workshop dashboard](.github/media/built-with-it.webp)
 
-Three briefs, three different looks. The brands are samples. [How we tested it, including what went wrong](https://designskill.site/blog/we-audited-our-own-design-skill).
+Three briefs, three different looks. Open them and press things: [Low Tide](https://designskill.site/examples/low-tide), [Sitenote](https://designskill.site/examples/sitenote) and [Spoke Workshop](https://designskill.site/examples/spoke). The brands are samples. [How we tested it, including what went wrong](https://designskill.site/blog/we-audited-our-own-design-skill).
 
 ## What is inside
 

@@ -60,6 +60,8 @@ Then we used it. Three briefs, following the skill step by step: a voice invoici
 <figcaption>Top: first attempts. Bottom: the same briefs after we changed the skill. All three products are invented.</figcaption>
 </figure>
 
+You can open the finished pages and use them: [Low Tide](/examples/low-tide), [Sitenote](/examples/sitenote) and [Spoke Workshop](/examples/spoke).
+
 The first attempts passed every check and were not good enough. The first screens were fine. Below them, there was nothing to remember and nothing to use. The job board was a table above an empty half-screen.
 
 Our own home page is better because it does things the skill never asked for. So we wrote those down:

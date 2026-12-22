@@ -1747,6 +1747,21 @@
     align-items: flex-start;
   }
   .l-cta {
-    padding: 88px 0 150px;
+    padding: 88px 0 230px;
   }
+}
+.l-cta-hint {
+  max-width: 62ch;
+  margin: 18px auto 0;
+  color: var(--l-muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+.l-cta-hint code {
+  white-space: nowrap;
+  padding: 1px 5px;
+  background: var(--l-raised);
+  color: var(--l-fg);
+  font-family: var(--l-mono);
+  font-size: 13px;
 }

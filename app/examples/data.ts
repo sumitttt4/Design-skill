@@ -18,6 +18,72 @@ export type Example = {
 const baseRefs = ["visual-craft.md", "landing-composition.md"];
 export const examples: Example[] = [
   {
+    slug: "low-tide",
+    name: "Low Tide",
+    kind: "Film festival on a beach",
+    brief: "Build a site for a film festival on a beach. Nine films, three nights.",
+    task: "See what is on each night, then get tickets.",
+    chosen: "The tide runs the page. It crosses the headline, sets the start times and ends the night.",
+    rejected: [
+      "First attempt: a big headline on black, then plain lists. Nothing below it said beach.",
+    ],
+    pattern: "Full-width headline standing in water, with the date and the two actions under it.",
+    type: "Anton for headlines and film titles, Inter for everything people read.",
+    color: "Sand, ink and two depths of sea. Flare orange only for tickets and the moment the water arrives.",
+    visual: "A tide curve for each night, with the films placed on it at their real times and lengths.",
+    checks: [
+      "Changing the night redraws the tide, the films and the ticket",
+      "On a phone the chart becomes a plain list of times",
+      "The rising water stays still under reduced motion",
+    ],
+    references: ["category-playbook.md", "landing-composition.md", "starter-kit.md"],
+  },
+  {
+    slug: "sitenote",
+    name: "Sitenote",
+    kind: "Voice invoicing for electricians",
+    brief: "Launch an app that turns a spoken note into an invoice, for electricians.",
+    task: "Understand that talking is enough, then start free.",
+    chosen: "Use the duplicate invoice book they already carry: white, yellow and pink copies.",
+    rejected: [
+      "First attempt: a headline and text on white. It passed every check and nobody would remember it.",
+    ],
+    pattern: "Split first screen: the promise on the left, the finished invoice on the right.",
+    type: "Public Sans only. Figures line up in every price column.",
+    color: "The book's own yellow and pink with ink blue. Red only for the invoice number and the PAID stamp.",
+    visual: "The invoice book, a spoken note you can press, and three copies that each show what they are for.",
+    checks: [
+      "Each phrase is a button and the reason is announced",
+      "The copies stack in order on a phone",
+      "The email form checks the address and says nothing was sent",
+    ],
+    references: ["category-playbook.md", "landing-composition.md", "starter-kit.md"],
+  },
+  {
+    slug: "spoke",
+    name: "Spoke Workshop",
+    kind: "Job board for a bike workshop",
+    brief: "Show a small bike workshop what is on today and what needs attention.",
+    task: "Spot the bike that will be late and fix it before the customer turns up.",
+    chosen: "Open with the problem, the reason and the fix on one screen.",
+    rejected: [
+      "First attempt: a table above an empty half-screen. It listed the jobs and left the thinking to you.",
+    ],
+    pattern: "App screen: the day by mechanic, then the job list beside the selected job.",
+    type: "Inter only, at small working sizes, with figures that line up for times and prices.",
+    color: "Neutral screen and one green action. Red, amber and green only for job status, always with a word.",
+    visual: "No picture. The day is drawn to scale, so you can see the late job run past its promise.",
+    checks: [
+      "Moving a job can be undone",
+      "The table becomes labelled rows on a phone",
+      "Jobs, filters and views all work from the keyboard",
+    ],
+    references: ["product-ui.md", "starter-kit.md"],
+  },
+];
+// Built with earlier versions of the skill. Linked from the landing page, not featured.
+export const earlierExamples: Example[] = [
+  {
     slug: "ledgerline",
     name: "Ledgerline",
     kind: "B2B finance software",
@@ -109,5 +175,5 @@ export const productExample: Example = {
   ],
   references: ["product-ui.md", "data-visualization.md", "ux-writing.md", "starter-kit.md"],
 };
-const allExamples = [...examples, productExample];
+const allExamples = [...examples, ...earlierExamples, productExample];
 export const getExample = (slug: string) => allExamples.find((e) => e.slug === slug)!;

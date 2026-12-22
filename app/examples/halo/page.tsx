@@ -9,6 +9,7 @@ import "./halo.css";
 export const metadata: Metadata = {
   title: "Halo example",
   description: "A fictional AI meeting-notes app, designed with Design Skill.",
+  alternates: { canonical: "/examples/halo" },
 };
 const field = ["#000000", "#2a1804", "#6b3d06", "#17120b", "#000000"];
 function Mark() {

@@ -30,9 +30,12 @@ export function ThemeControl() {
 export function CopyCode({
   text,
   label = "Terminal",
+  wrap = false,
 }: {
   text: string;
   label?: string;
+  /** For messages to an agent, which should be readable in full. */
+  wrap?: boolean;
 }) {
   const [state, setState] = useState<"idle" | "copied" | "error">("idle");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -53,7 +56,7 @@ export function CopyCode({
     timer.current = setTimeout(() => setState("idle"), 4000);
   }
   return (
-    <div className="code-block">
+    <div className={wrap ? "code-block is-wrapped" : "code-block"}>
       <div className="code-heading">
         <span>{label}</span>
         <button onClick={copy} aria-label={`Copy ${label}`}>

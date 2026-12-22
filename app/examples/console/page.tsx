@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "Relay example",
   description:
     "A fictional delivery operations console, built with the Design Skill product kit.",
+  alternates: { canonical: "/examples/console" },
 };
 export default function RelayExample() {
   return (

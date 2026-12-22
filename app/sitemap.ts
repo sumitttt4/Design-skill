@@ -8,7 +8,7 @@ const site = "https://designskill.site";
 const lastModified = new Date("2026-12-22");
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const examples = ["directions", "halo", "ledgerline", "lumen", "console"];
+  const examples = ["low-tide", "sitenote", "spoke", "directions", "halo", "ledgerline", "lumen", "console"];
   return [
     { url: `${site}/`, lastModified, changeFrequency: "weekly", priority: 1 },
     { url: `${site}/llms`, lastModified, changeFrequency: "weekly", priority: 0.8 },

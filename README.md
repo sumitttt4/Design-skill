@@ -1,8 +1,19 @@
+<a href="https://designskill.site/video/design-skill-launch.mp4"><img src=".github/media/design-skill.webp" alt="Coloured sand fills the Design Skill logo, the five brand colours flash past, then gold sand fills the name" width="100%"></a>
+
+<p align="center">
+  <b>Real interface craft for coding agents.</b><br>
+  <a href="https://designskill.site/video/design-skill-launch.mp4">Watch the 36-second launch video</a> ·
+  <a href="https://designskill.site">Website</a> ·
+  <a href="https://designskill.site/docs">Docs</a> ·
+  <a href="https://designskill.site/examples/directions">13 directions</a> ·
+  <a href="https://designskill.site/blog">Blog</a>
+</p>
+
 # Design Skill
 
-A self-contained frontend design skill for coding assistants. Understand the product, choose a direction, compose the important screen, build functioning UI, add purposeful interaction, and verify actual renders. Design Skill supports judgment; it does not enforce a fixed aesthetic.
+Coding agents can build a working page in minutes, and most of those pages look the same. Design Skill gives your agent what a designer brings: a point of view, 33 focused guides, and a checker that opens the finished page and measures it.
 
-Website and docs: https://designskill.site
+It is free, open source, and needs no API key or account.
 
 ## Install
 
@@ -10,96 +21,88 @@ Website and docs: https://designskill.site
 npx skills add sumitttt4/Design-skill
 ```
 
-Select `design-skill` if the installer asks. The project was previously named Glyph; the skill is now `design-skill` and its request conventions start with `/design-skill`. Agent support and installation location depend on the installer and host agent; inspect the current installer help rather than assuming blanket compatibility.
+Pick `design-skill` if the installer asks. It works with agents that read skills, including Claude Code, Cursor, Codex, Windsurf and Antigravity. The installer decides where the files go for your agent.
 
-For a local checkout:
+<details>
+<summary>Other ways to install</summary>
+
+From a local checkout:
 
 ```bash
 npx skills add /absolute/path/to/Design-skill
 ```
 
-Alternatively copy the complete `skills/design-skill/` directory into your agent's documented skills location. Keep the entry, references, LICENSE and notices together. Ask the agent to load Design Skill and inspect a reference to confirm access. No Design Skill API key or background service is required. Do not execute unreviewed dependency scripts blindly.
+By hand: copy the whole `skills/design-skill/` folder into your agent's skills location. Keep `SKILL.md`, `references/`, `assets/`, `scripts/`, `LICENSE` and the notices together, then ask the agent to load Design Skill and open one reference to confirm it can read them.
+
+The project used to be called Glyph. If you installed it under that name, see [MIGRATION.md](MIGRATION.md).
+
+</details>
 
 ## Use it
 
-- `/design-skill design`: design decisions and implementation-ready composition.
-- `/design-skill audit`: observed UI issues and concrete fixes.
-- `/design-skill vibe`: a complete implementation prompt.
-- `/design-skill prompt`: reusable instructions from approved decisions.
+Describe the job in plain words, or start with one of these:
 
-These are assistant request conventions, not registered CLI or native slash commands. Natural language works too.
+| Ask for | You get |
+| --- | --- |
+| `/design-skill design` | Design decisions and a layout ready to build |
+| `/design-skill audit` | Problems found in your current UI, each with a fix |
+| `/design-skill vibe` | A complete prompt for building the page |
+| `/design-skill prompt` | Reusable instructions from decisions you approved |
 
-Example brief: “Use Design Skill to build an operations dashboard for dispatchers. The primary task is identifying the next delivery that needs attention. Preserve our existing brand, use the supplied queue data, and verify keyboard and mobile behavior.” This is an example prompt, not a measured quality result.
+These are phrases the skill understands, not commands registered with your terminal or agent.
 
-## Bundle
+A good brief names the user, the main task and what must stay:
 
-[skills/design-skill/SKILL.md](skills/design-skill/SKILL.md) is the sole installable entry point. It routes each task to one to four of 33 focused guides, which cover the whole frontend job:
+> Use Design Skill to build an operations dashboard for dispatchers. The main task is spotting the next delivery that needs attention. Keep our existing brand, use the queue data I gave you, and check keyboard and mobile.
 
-- **Direction and composition**: category playbook, style directions, landing composition, landing-page research, direction/assets, layout.
-- **Visual craft**: visual craft baseline, starter kit, Glaze UI pairing and material finishes (`glazeui.xyz`), typography, color, design tokens and dark mode, icons and imagery, background.
-- **Product UI**: apps, dashboards, tables and settings; AI, chat and agent interfaces; forms and validation; data visualization; components.
-- **Content**: UX writing, microcopy and internationalisation.
-- **Build and behavior**: implementation, frameworks, motion, responsive, accessibility, performance.
-- **Quality**: redesigning an existing screen, anti-slop tells, verification and a scored audit rubric.
+## What it builds
 
-### The checker
+![Three pages built with the skill: a beach film festival, an invoicing app for tradespeople and a bike workshop dashboard](.github/media/built-with-it.webp)
 
-`scripts/check-ui.mjs` ships inside the skill and has no dependencies:
+Three briefs, three different looks. The brands are samples. [How we tested it, including what went wrong](https://designskill.site/blog/we-audited-our-own-design-skill).
+
+## What is inside
+
+![33 guides in five layers: brief, direction, type, components and checks](.github/media/layers.webp)
+
+[`SKILL.md`](skills/design-skill/SKILL.md) is the single entry point. It sends each task to one to four guides, so the agent reads only what the job needs.
+
+| Layer | Covers |
+| --- | --- |
+| **Brief** | Product category, landing page research, `DESIGN.md` for your existing brand |
+| **Direction** | 13 style directions, composition, layout, backgrounds, materials and light |
+| **Type** | Typography, colour, tokens and dark mode, icons, logos, imagery |
+| **Components** | Apps, dashboards, tables, forms, charts, AI and chat interfaces, UX writing |
+| **Checks** | Motion, responsive, accessibility, performance, verification and a scored audit |
+
+Two plain CSS kits come with it: `starter.css` for landing pages and `product.css` for app screens, forms, tables and dark mode. [Read every guide online](https://designskill.site/docs/library).
+
+### 13 directions, or your own brand first
+
+[![Thirteen style directions, from Dark technical to Clean product](.github/media/directions.webp)](https://designskill.site/examples/directions)
+
+If your project already has fonts and colours, the skill keeps them. A direction is only for when there is nothing to start from. [Open all thirteen](https://designskill.site/examples/directions).
+
+### A checker that opens the page
+
+![The checker marks eight failures on a demo page, including contrast, missing focus and gradient text](.github/media/checker.webp)
 
 ```bash
 node skills/design-skill/scripts/check-ui.mjs src http://localhost:3000
 ```
 
-It scans source for generated-page habits (purple-blue gradients, gradient headlines, dead links, stock phrases). When the project has Playwright it also opens each page at phone and desktop width in light and dark, and measures contrast, overflow, clipped text, target size and visible keyboard focus. It exits 1 on failures, and a deliberate exception takes a `design-skill-ignore <rule>` comment. A clean run clears the floor; it does not judge taste.
+It has no dependencies. It scans your source for generated-page habits such as purple-blue gradients, dead links and stock phrases. If your project has Playwright, it also opens each page on phone and desktop, in light and dark, and measures contrast, overflow, clipped text, target size and keyboard focus.
 
-Need production React components to pair with Design Skill? [Glaze UI](https://glazeui.xyz) (`npx shadcn@latest add sumitttt4/glazeui/glaze#main`) is our free Apache-2.0 shadcn/ui registry featuring core UI components, AI and voice components, animated icons and blocks in four finishes (Normal, Glass, Frost, Aurora).
+It exits with 1 when something fails, so it can run in CI. Allow a deliberate exception with a `design-skill-ignore <rule>` comment.
 
-Two plain-CSS kits ship in `assets/`: `starter.css` (landing pages, with presets for twelve style directions; the thirteenth, Clean product, is the default) and `product.css` (app shell, forms, tables, status, dialogs, density modes and dark tokens). Load only relevant guidance. Root reference filenames remain compatibility pointers.
+## What it does not do
 
-Requirements protect correctness, accessibility and truthful claims. Patterns are adaptable starting points. Taste hypotheses are judgments to inspect, not high-confidence evidence. Keep 85-95% of surfaces neutral with one domain-appropriate accent hue, and never default to mixed purple-and-blue AI-slop palettes, sparkle icons or em-dash-heavy copy unless explicitly requested. The website's own colors and fonts are not universal skill rules.
+A clean check means the page has none of the faults the checker can measure. It does not mean the page has taste. The guides mark what is a requirement, what is a pattern to adapt and what is only an opinion, so your agent can tell them apart. We have not yet run a blind comparison against other skills, so we do not claim to beat them.
 
-## Review status
+## Good to know
 
-The local workflow and reference changes were reconstructed after workspace maintenance; see [migration](MIGRATION.md). No new release or universal quality claim is made. Website walkthroughs are handcrafted illustrative examples. A fair current/candidate comparison across a dashboard, expressive landing and portfolio is still required; do not present those walkthroughs as benchmark proof. See repository review notes for checks actually performed and limitations.
+- **React components:** [Glaze UI](https://glazeui.xyz) is our free shadcn/ui registry, and the skill knows how to use it: `npx shadcn@latest add sumitttt4/glazeui/glaze#main`
+- **Contributing:** [CONTRIBUTING.md](CONTRIBUTING.md) covers changing a guide and running the website.
+- **License:** [MIT](LICENSE). Adapted work, including Emil Kowalski's guidance, is credited in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-## Website development
-
-```bash
-npm ci --ignore-scripts
-npm run dev
-npm run build
-```
-
-### Deploy to Cloudflare (designskill.site)
-
-The site is fully static. `npm run build:cloudflare` writes a Next.js static export to `out/`, and [wrangler.jsonc](wrangler.jsonc) serves it from Cloudflare Workers static assets. `public/_headers` sets long-lived caching for hashed assets and baseline security headers.
-
-- **Git integration (Workers Builds):** Workers Builds does not run the `build.command` in `wrangler.jsonc` (that only runs for local `wrangler dev` and `wrangler deploy`), so set it in the dashboard under the Worker's Settings → Build:
-
-  | Setting | Value |
-  | --- | --- |
-  | Root directory | empty (repository root) |
-  | Build command | `npm run build:cloudflare` (required) |
-  | Deploy command | `npx wrangler deploy` |
-  | Preview command (non-production branches) | default, `npx wrangler preview` |
-
-  The Worker must be named `glyph-skill`, matching `name` in `wrangler.jsonc`.
-- **Custom domain:** add `designskill.site` under the Worker's Settings → Domains & Routes once the domain's zone is on the same Cloudflare account. Add a Redirect Rule for www → apex in the dashboard.
-- **From your machine:**
-
-```bash
-npx wrangler login
-npm run preview:cloudflare
-npm run deploy:cloudflare
-```
-
-Vercel deployment (`vercel.json`) still works unchanged.
-
-The website is separate from the installable bundle. `scripts/prepare-docs.mjs` renders the canonical Markdown and CSS into the docs explorer and one `/docs/library` page per skill file. Run it before a standalone docs-source check, or use the prebuild/predev hooks configured by the website. After changing the checker or the two pages in `public/gate/`, run `npm run build:gate` to refresh the report shown on the landing page; `npm run check:references` fails if it is stale.
-
-## Contributing and license
-
-See [CONTRIBUTING.md](CONTRIBUTING.md), [MIT license](LICENSE), [migration](MIGRATION.md) and [third-party notices](THIRD_PARTY_NOTICES.md). Attribution for adapted Emil Kowalski guidance is retained with its verified source revision.
-
-Portfolio: https://sumit-pfp.vercel.app/ · X: https://x.com/sumitthq
-
+Made by [Sumit Sharma](https://sumit-pfp.vercel.app/) · [X](https://x.com/sumitthq). If it helped, a star helps other people find it.

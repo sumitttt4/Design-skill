@@ -49,7 +49,8 @@ Before writing UI code, state this in a few lines and keep to it:
 - **Direction** and why it suits this product; one alternative you rejected and why.
 - **Structure**: the layout, what leads, and what is visible on a laptop before scrolling.
 - **Type**: families and roles. **Colour**: neutrals plus one accent, with hex values.
-- **The one memorable thing**: what a visitor would describe to a friend. If the answer is "a gradient" or "clean cards", keep looking.
+- **The one memorable thing**: an object, record or behaviour from this subject's world, and the three places it does work. If the answer is "a gradient" or "clean cards", keep looking.
+- **Three built pieces**: what each one shows, and which one responds.
 
 With an established product, describe what exists instead and keep it. For open-ended work compare compositions, not palettes. Two unrelated briefs should not end up with the same layout in different colours; if yours matches the last thing you built, choose again.
 
@@ -69,7 +70,7 @@ Run the bundled script from the project root, using this skill's own folder in t
 node <skill>/scripts/check-ui.mjs src/ http://localhost:3000 --shots .design-check
 ```
 
-It reports overflow, contrast, focus, names, what falls below the first screen, text-size and radius sprawl, fonts that are not in the record, and common generated-look tells. Then **open the screenshots** and compare them with the decision from step 2: the script cannot see weak hierarchy, an empty hole in a card or a dull composition. Fix what you find and run it again. Report what you checked, what failed and what you could not check. A green build is not a finished interface.
+It reports overflow, contrast, focus, names, what falls below the first screen, text-size and radius sprawl, fonts that are not in the record, and common generated-look tells. Then **open the full-page screenshots** and compare them with the decision from step 2, bottom half included: the script cannot see weak hierarchy, an empty hole in a card or a dull composition. Fix what you find and run it again. Report what you checked, what failed and what you could not check. A green build is not a finished interface.
 
 ### 7. Record it
 When the look is settled, or the owner asks for or rejects something, write it to `DESIGN.md` ([format](references/feedback-and-record.md#the-design-record)). Do not change a recorded font, colour, logo or layout without asking. Say plainly what you changed, including anything they did not ask for.

@@ -1,6 +1,6 @@
 ---
 title: "We audited our own design skill. Here is what was weak"
-description: A test page with 25 planted flaws, a word count and six screenshots showed what our skill did well and what it did not do at all.
+description: A page with 25 planted flaws, a word count and three trial builds showed what our skill did well and what it did not do at all.
 date: 2026-12-22
 topic: Audit
 image: /blog/directions-after.webp
@@ -49,7 +49,27 @@ You can [open all thirteen](/examples/directions).
 
 For one landing page, the skill told the agent to read 8,991 words before starting. A lot of it repeated itself. Purple gradients came up 36 times in seven files.
 
-The same task is now about 4,700 words. The four guides that matter most were rewritten to say things once. The longest table is now searched for one row rather than read from top to bottom.
+The same task is now about 5,100 words. The four guides that matter most were rewritten to say things once. The longest table is now searched for one row rather than read from top to bottom.
+
+## Test 4: is the result as good as our own site?
+
+Then we used it. Three briefs, following the skill step by step: a voice invoicing app for electricians, a film festival on a beach, and a job board for a bike workshop. We kept the first attempts exactly as they came out.
+
+<figure>
+<img src="/blog/builds-before-after.webp" alt="Two rows of three pages. The top row is plain headings and text on white or black, and a short table. The bottom row has an invoice book with coloured copies, a festival page with the headline standing in water and films drawn on a tide curve, and a workshop screen showing which bike will be late and how to fix it." width="1520" height="1330">
+<figcaption>Top: first attempts. Bottom: the same briefs after we changed the skill. All three products are invented.</figcaption>
+</figure>
+
+The first attempts passed every check and were not good enough. The first screens were fine. Below them, there was nothing to remember and nothing to use. The job board was a table above an empty half-screen.
+
+Our own home page is better because it does things the skill never asked for. So we wrote those down:
+
+- **Carry one idea through the page.** Take something from the subject's world and use it at least three times. For the invoicing app it is the duplicate book, with its white, yellow and pink copies. For the festival it is the tide.
+- **Build three pieces, not one.** At least one of them should respond to the visitor.
+- **Check the bottom half on its own.** It should still say whose page this is.
+- **Finish the screen, not the table.** Show the problem, the reason and the fix together.
+
+One caution here too. The same agent built both rounds and knew what the first had missed, so this shows what the new rules ask for. It does not prove that every agent will reach it.
 
 ## What we found by reading
 

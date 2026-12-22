@@ -58,7 +58,7 @@ Never ship hand-drawn SVG objects, clip-art, emoji as icons, or a dashboard whos
 Open the page at 1440×780 and 390×844, in each theme, and answer:
 
 1. Can a stranger say what this is and what to do, without scrolling?
-2. What would they describe to a friend? If it is "clean", keep going.
+2. What would they describe to a friend? If it is "clean", keep going. Does the bottom half of the page hold up without the top?
 3. Do buttons, radii, borders and section gaps match everywhere?
 4. Is any band empty, any card half full, any label pointless?
 5. At 100% zoom on a 2x screen, are edges, glows and textures clean? Look for seams.

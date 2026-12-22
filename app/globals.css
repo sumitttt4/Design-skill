@@ -82,7 +82,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   font:
-    15.5px/1.65 var(--sans);
+    15px/1.65 var(--sans);
 }
 button,
 input,

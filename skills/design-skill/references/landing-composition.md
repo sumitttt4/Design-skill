@@ -19,6 +19,23 @@ Load when building or redesigning a landing, marketing, launch or waitlist page.
 ### Lead with what only this product has
 **Taste hypothesis.** List three things a competitor could not put on their page: real output, a real number with a source, a photograph, a decision you made. The first screen shows one of them. If the page still reads well with the name swapped for a competitor's, it is not finished.
 
+### Carry one idea through the page
+**Pattern.** This is what separates a page people remember from a tidy one. Take an object, record or behaviour from the subject's own world and let it do real work at least three times: on the first screen, in the middle, and at the end.
+
+| Subject | The idea | First screen | Middle | End |
+| --- | --- | --- | --- | --- |
+| Invoicing for trades | the duplicate book: white, yellow, pink copies | the top sheet, filled in by voice | each copy shows who gets it | the pink copy, stamped paid |
+| Films on a beach | the tide | the headline standing in water | the programme drawn on a tide curve | the page under water |
+| A skill with five layers | coloured plates | light behind the edge of a planet | the plates, one per layer | the same light, closing |
+
+It is not a logo or a background. If you removed it and lost no information, it is decoration: choose another. The idea also supplies the palette, so colours arrive with meanings.
+
+### Build three pieces, not one
+**Requirement.** Most generated pages spend everything on the first screen and finish with headings and paragraphs. Before writing code, name three built pieces and what each lets a visitor see or do. At least one responds: pick a night, choose a layer, press a phrase and see the line it became. Everything else can be plain text.
+
+* **Bad**: a good first screen, then five sections of heading, sentence, gap.
+* **Good**: the invoice being written; three copies you can switch between; the paid copy with the date it cleared.
+
 ### Order sections by the visitor's questions
 **Pattern.** What is it, is it for me, how does it work, can I trust it, what does it cost, what now. Write the questions for this product, answer each once, and stop. Four strong sections beat nine.
 
@@ -34,7 +51,10 @@ Load when building or redesigning a landing, marketing, launch or waitlist page.
 | Final action | The page is long | Repeat the first action, same words |
 
 ### Give sections different shapes
-**Pattern.** Never use the same skeleton (label, heading, intro, three cards) twice in a row. Alternate density: a wide demonstration, then a quiet ruled list, then a dark panel. No section should need more than about one and a half screens to read at 780px tall, unless it is a table or an article.
+**Pattern.** Change the ground at least twice on a long page (page colour, a dark or coloured band, page colour), and put the change where the subject changes. In the kit, use `data-ground` on a section. Never use the same skeleton (label, heading, intro, three cards) twice in a row. Alternate density: a wide demonstration, then a quiet ruled list, then a dark panel. No section should need more than about one and a half screens to read at 780px tall, unless it is a table or an article.
+
+### Cover the top half
+**Pattern.** Look at the bottom half of the page alone. It should still say whose page this is and contain something worth stopping for. If it could belong to any product, the page is half finished.
 
 ### Keep it honest
 **Requirement.** Fictional products, people, logos, ratings and numbers are labelled as samples or left out. Never invent testimonials or customers.

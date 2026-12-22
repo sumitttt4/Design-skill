@@ -33,6 +33,15 @@ Product UI is used daily, for hours, by people trying to finish work. Optimise f
   * **Good**: The log viewer at 32px rows in a monospace column, with a density toggle for people who want more air.
 * **Exceptions**: Touch-first products keep 44px targets regardless of mode.
 
+### Finish the screen, not the table
+* **Confidence Level**: Pattern
+* **Purpose**: Make the first version a tool, not a list.
+* **Reasoning**: Generated screens stop at a sidebar and a table. The person still has to open each row to act, and half the window is empty.
+* **Constraint**: On a wide screen show three things together: what needs attention, the selected record, and what to do next. Select the most urgent record on load. Give the exception its reason and its fix in words, with the action beside it. If time, stock or capacity limits the work, draw that limit once, to scale. Every row, filter and action in view works, including its result and its undo.
+* **Example**:
+  * **Bad**: Five rows with coloured badges above 500px of white.
+  * **Good**: The late job is open: "Bottom bracket arrives 15:10, needs 50 minutes", with "Text Priya a new time" beside it and today's hours drawn against closing.
+
 ## 2. The app shell
 
 ### Shell anatomy

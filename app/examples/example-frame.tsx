@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import { Mark } from "../components/shell";
+import { Mark } from "../components/mark";
 import { getExample } from "./data";
 import "./examples.css";
 export function ExampleBar({ slug }: { slug: string }) {

@@ -8,7 +8,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
-import { Mark } from "./shell";
+import { Mark } from "./mark";
 
 type Tab = "all" | "glaze" | "product" | "quality";
 type Finish = "solid" | "glass" | "frost" | "aurora";

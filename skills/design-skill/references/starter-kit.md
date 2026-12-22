@@ -57,6 +57,10 @@ Write the parts in this order. `data-direction` arranges them: the same markup g
 | `cinematic` | Behind everything |
 | `luminous` | Below, centred |
 
+A section takes `data-ground="raised"`, `"ink"` or `"accent"` to change its ground and text colours together.
+
+To change a direction's tokens, write them on `.g[data-direction]`; a plain `.g` rule is weaker than the preset and will be ignored.
+
 Drop `g-pill` unless it says something current. Change `--g-display-size` to resize the headline. For a custom arrangement use `g-wrap g-split` or `g-fullbleed` and place the parts yourself.
 
 ## Sections

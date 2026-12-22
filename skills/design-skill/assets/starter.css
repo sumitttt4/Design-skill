@@ -39,7 +39,7 @@
   text-transform: var(--g-display-case);
   text-wrap: balance;
 }
-.g p {
+.g :where(p) {
   margin: 0;
 }
 .g-wrap {
@@ -61,6 +61,9 @@
   align-items: center;
   height: 64px;
   gap: 32px;
+}
+.g-header .g-wrap > .g-btn:last-child {
+  margin-left: auto;
 }
 .g-logo {
   display: inline-flex;
@@ -279,8 +282,9 @@
 .g-section {
   padding: 96px 0;
 }
-.g-section + .g-section {
-  border-top: 1px solid var(--g-line);
+/* Neighbours on the same ground share one gap. */
+.g-section:not([data-ground]) + .g-section:not([data-ground]) {
+  padding-top: 0;
 }
 .g-head {
   max-width: 640px;
@@ -1320,4 +1324,31 @@
     border-left: 0;
     border-top: var(--g-border) solid var(--g-line);
   }
+}
+
+/* Change of ground: data-ground="raised | ink | accent" on a section. */
+.g [data-ground] {
+  background: var(--g-bg);
+  color: var(--g-fg);
+}
+.g [data-ground="raised"] {
+  --g-bg: var(--g-raised);
+}
+.g [data-ground="ink"] {
+  --g-bg: #0b0b0c;
+  --g-fg: #f7f7f5;
+  --g-muted: #a9a9ad;
+  --g-raised: #18181a;
+  --g-card: #141416;
+  --g-line: rgb(255 255 255 / 0.16);
+}
+.g [data-ground="accent"] {
+  --g-bg: var(--g-accent);
+  --g-fg: var(--g-on-accent);
+  --g-muted: var(--g-on-accent);
+  --g-line: color-mix(in srgb, var(--g-on-accent) 35%, transparent);
+}
+.g :is([data-ground="ink"], [data-ground="accent"]) .g-btn-primary {
+  background: var(--g-fg);
+  color: var(--g-bg);
 }

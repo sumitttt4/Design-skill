@@ -27,18 +27,16 @@ export function Header({
       <header className={`site-header ${docs ? "docs-header" : ""}`}>
         <Brand />
         <nav aria-label="Main">
-          <Link href="/#glaze" className="how-link">
-            Glaze UI
-          </Link>
-          <Link href="/#examples" className="how-link">
-            Examples
-          </Link>
+          <Link href="/#examples">Examples</Link>
           <Link href="/#workflow" className="how-link">
-            Workflow
+            How it works
           </Link>
           <Link href="/docs" aria-current={docs ? "page" : undefined}>
             Docs
           </Link>
+          <a href="https://glazeui.xyz" className="how-link" target="_blank" rel="noopener noreferrer">
+            Glaze UI <ArrowUpRight size={13} aria-hidden="true" />
+          </a>
         </nav>
         {search}
         <div className="header-end">
@@ -64,6 +62,9 @@ export function Footer() {
         <p>Better decisions. More considered interfaces.</p>
       </div>
       <div>
+        <a href="https://github.com/sumitttt4/Glyph-Skill">
+          GitHub <ArrowUpRight size={13} />
+        </a>
         <a href="https://sumit-pfp.vercel.app/">
           Built by Sumit Sharma <ArrowUpRight size={13} />
         </a>

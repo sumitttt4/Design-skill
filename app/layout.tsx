@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import "@fontsource-variable/plus-jakarta-sans/wght.css";
+import "@fontsource-variable/manrope/wght.css";
+import "@fontsource-variable/inter/opsz.css";
 import "./globals.css";
 
 const siteUrl = "https://designskill.site";
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
     template: "%s | Design Skill",
   },
   description:
-    "Open-source frontend design skill for AI coding assistants. Choose a visual direction, pair with Glaze UI components, build working states and verify real renders.",
+    "Open-source frontend design skill for AI coding assistants. It routes each task to a few focused guides, picks a direction that suits the product, and checks the rendered page.",
   keywords: [
     "Design Skill",
     "Glyph Skill",
@@ -49,7 +50,7 @@ export const metadata: Metadata = {
     siteName: "Design Skill",
     title: "Design Skill: Frontend Design Judgment for AI Coding Assistants",
     description:
-      "Teach coding assistants to understand the product, choose a visual direction, pair with Glaze UI components, build working states and verify real renders.",
+      "A free design skill for Claude Code, Cursor, Codex and other coding assistants. It picks a direction that suits the product, then checks the rendered page.",
     images: [
       {
         url: "/og.png",
@@ -64,7 +65,7 @@ export const metadata: Metadata = {
     creator: "@sumitthq",
     title: "Design Skill: Frontend Design Judgment for AI Coding Assistants",
     description:
-      "Open-source Markdown design skill for coding assistants, paired with Glaze UI components.",
+      "Interfaces that don’t look generated. A free design skill for coding assistants, with a checker for the rendered page.",
     images: [
       {
         url: "/og.png",

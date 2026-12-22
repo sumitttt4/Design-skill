@@ -11,10 +11,14 @@ const refs = (await readdir(path.join(root, base, "references")))
 const assets = (await readdir(path.join(root, base, "assets")))
   .filter((x) => x.endsWith(".css"))
   .sort();
+const scripts = (await readdir(path.join(root, base, "scripts")))
+  .filter((x) => x.endsWith(".mjs"))
+  .sort();
 const names = [
   `${base}/SKILL.md`,
   ...refs.map((x) => `${base}/references/${x}`),
   ...assets.map((x) => `${base}/assets/${x}`),
+  ...scripts.map((x) => `${base}/scripts/${x}`),
   `${base}/THIRD_PARTY_NOTICES.md`,
 ];
 const files = await Promise.all(
@@ -77,7 +81,7 @@ const groups = [
   ],
   [
     "Quality",
-    ["anti-slop-rules.md", "verification.md", "audit-rubric.md"],
+    ["redesign.md", "anti-slop-rules.md", "verification.md", "audit-rubric.md", "check-ui.mjs"],
   ],
   ["CSS kits", ["starter.css", "product.css"]],
 ];
@@ -85,12 +89,13 @@ const descriptions = {
   "SKILL.md": "The entry point: workflow, instruction roles, what to load when and the four request modes.",
   "starter.css": "Landing-page kit: tokens, header, hero, frames, bento, pricing, FAQ, footer and twelve direction presets.",
   "product.css": "Product kit: app shell, forms, tables, badges, alerts, tabs, dialogs, toasts, density modes and dark tokens.",
+  "check-ui.mjs": "The checker: scans source for generated-look tells and measures contrast, overflow, focus and names on the rendered page.",
   "THIRD_PARTY_NOTICES.md": "Attribution and licences for adapted guidance and referenced libraries.",
 };
 const slugFor = (file) =>
   file === "SKILL.md"
     ? "entry-point"
-    : file.replace(/\.md$/, "").replace(/\.css$/, "-css");
+    : file.replace(/\.md$/, "").replace(/\.css$/, "-css").replace(/\.mjs$/, "");
 const headingId = (text) =>
   text
     .toLowerCase()
@@ -129,6 +134,7 @@ function render(file) {
     },
   });
   const isCss = file.name.endsWith(".css");
+  const isScript = file.name.endsWith(".mjs");
   const kit = path.posix.basename(file.name);
   const source = isCss
     ? `## How to use\n\n${
@@ -136,7 +142,9 @@ function render(file) {
           ? "Load after `starter.css` for apps, dashboards, admin and settings screens. It reuses the same `--g-*` tokens, so direction presets still apply, and adds status tokens, density modes and dark tokens. Class reference and markup: [starter kit](../references/starter-kit.md#product-kit); guidance: [product UI](../references/product-ui.md)."
           : "Copy into the project, wrap the page in `class=\"g\"` and optionally set `data-direction` to one of the twelve presets. Class reference and markup: [starter kit](../references/starter-kit.md); recipes: [style directions](../references/style-directions.md)."
       }\n\n## Source\n\n\`\`\`css\n${file.text}\n\`\`\``
-    : file.text.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, "");
+    : isScript
+      ? `## How to use\n\nRun it from your project root. Options, rules and limits: [verification](../references/verification.md).\n\n\`\`\`bash\nnode <skill>/scripts/${kit} src/ http://localhost:3000 --shots .design-check\n\`\`\`\n\n## Source\n\n\`\`\`js\n${file.text}\n\`\`\``
+      : file.text.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, "");
   const html = marked
     .parse(source)
     .replace(/<table>/g, '<div class="doc-table-wrap" tabindex="0" role="region" aria-label="Table"><table>')
@@ -159,7 +167,7 @@ for (const [group, list] of [...groups, ["More references", []]]) {
   for (const file of members) {
     const basename = path.posix.basename(file.name);
     const slug = slugFor(basename);
-    const title = file.name.endsWith(".css")
+    const title = /\.(css|mjs)$/.test(file.name)
       ? basename
       : basename === "SKILL.md"
         ? "SKILL.md"
@@ -180,7 +188,33 @@ for (const [group, list] of [...groups, ["More references", []]]) {
     library.push({ ...entry, html });
   }
 }
+// What each kind of task makes an assistant read, taken from the routing table
+// in SKILL.md. Tokens are estimated at four characters each.
+const tokens = (file) => Math.round(file.text.length / 4);
+const byName = (n) => files.find((f) => path.posix.basename(f.name) === n);
+const entryFile = byName("SKILL.md");
+const always = ["anti-slop-rules.md", "verification.md"].map(byName);
+const routeTable = entryFile.text.split("## Route the task")[1].split("\n## ")[0];
+const routes = routeTable
+  .split("\n")
+  .filter((l) => l.startsWith("| ") && !/^\| (Task|---)/.test(l))
+  .map((l) => {
+    const [, task, first] = l.split(/(?<!\\)\|/).map((c) => c.trim());
+    const read = [...first.matchAll(/\[([^\]]+)\]\(references\/([\w-]+\.md)\)/g)].map((m) => ({
+      label: m[1],
+      href: `/docs/library/${slugFor(m[2])}`,
+      file: m[2],
+    }));
+    const missing = read.filter((r) => !byName(r.file));
+    if (!read.length || missing.length) throw new Error(`SKILL.md route "${task}" has no readable references`);
+    return { task, read, tokens: [entryFile, ...always, ...read.map((r) => byName(r.file))].reduce((n, f) => n + tokens(f), 0) };
+  });
+const allTokens = [entryFile, ...files.filter((f) => f.name.includes("/references/"))].reduce((n, f) => n + tokens(f), 0);
 await mkdir(path.join(root, "app/generated"), { recursive: true });
+await writeFile(
+  path.join(root, "app/generated/routes.json"),
+  JSON.stringify({ entry: tokens(entryFile), all: allTokens, routes }, null, 2) + "\n",
+);
 await writeFile(
   path.join(root, "app/generated/skill-files.json"),
   JSON.stringify(files, null, 2) + "\n",

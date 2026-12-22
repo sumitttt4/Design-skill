@@ -38,7 +38,8 @@
   --step-2: #b4a0e2;
   --step-3: #84c5b2;
   --step-4: #e3af73;
-  --sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, sans-serif;
+  --sans: "Inter Variable", system-ui, sans-serif;
+  --heading: "Manrope Variable", system-ui, sans-serif;
   --display: "Source Serif 4", Georgia, serif;
 }
 :root[data-theme="dark"] {
@@ -70,10 +71,8 @@
 }
 * {
   box-sizing: border-box;
-  scrollbar-width: none;
-}
-*::-webkit-scrollbar {
-  display: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--strong-line) transparent;
 }
 html {
   scroll-padding-top: 0;
@@ -130,8 +129,8 @@ h2,
 h3 {
   margin: 0;
   line-height: 1.12;
-  font-family: var(--sans);
-  font-weight: 500;
+  font-family: var(--heading);
+  font-weight: 600;
   font-style: normal;
   letter-spacing: -0.025em;
   text-wrap: balance;
@@ -400,7 +399,7 @@ td code {
 }
 .docs-search-trigger kbd {
   margin-left: auto;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   border: 1px solid var(--line);
   padding: 1px 5px;
   border-radius: 4px;

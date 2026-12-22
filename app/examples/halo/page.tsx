@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowRight, AudioLines, Check, CircleDot, ListTodo, Search, Sparkles } from "lucide-react";
+import { ArrowRight, AudioLines, Check, CircleDot, ListTodo, Search, CornerDownRight } from "lucide-react";
 import "@fontsource-variable/geist";
 import "@fontsource-variable/geist-mono";
 import { ExampleBar, DesignNotes } from "../example-frame";
@@ -10,11 +10,11 @@ export const metadata: Metadata = {
   title: "Halo example",
   description: "A fictional AI meeting-notes app, designed with Design Skill.",
 };
-const field = ["#000000", "#1b1640", "#3b2a8c", "#0b1d3a", "#000000"];
+const field = ["#000000", "#2a1804", "#6b3d06", "#17120b", "#000000"];
 function Mark() {
   return (
     <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
-      <circle cx="11" cy="11" r="9" fill="none" stroke="#a78bfa" strokeWidth="2.4" />
+      <circle cx="11" cy="11" r="9" fill="none" stroke="#fbc66b" strokeWidth="2.4" />
       <circle cx="11" cy="11" r="3.2" fill="#fafafa" />
     </svg>
   );
@@ -178,7 +178,7 @@ export default function Halo() {
                     <Search size={14} /> When did we agree on the annual discount?
                   </div>
                   <div className="hl-answer">
-                    <Sparkles size={14} />
+                    <CornerDownRight size={14} />
                     <p>
                       In the 2 April product sync. Two months free, confirmed by Jon at{" "}
                       <span className="hl-mono">22:15</span>.

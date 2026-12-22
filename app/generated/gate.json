@@ -1,0 +1,74 @@
+{
+  "source": "f77fb9d9189831456203785fa9b00af41b62da4d9ab46df35e63fd6a4715bddb",
+  "before": {
+    "failures": 8,
+    "warnings": 4,
+    "findings": [
+      {
+        "level": "fail",
+        "rule": "contrast",
+        "message": "Contrast 3.96:1, needs 4.5:1: p.sub \"Unlock seamless collaboration — \""
+      },
+      {
+        "level": "fail",
+        "rule": "contrast",
+        "message": "Contrast 3.65:1, needs 4.5:1: p \"Built for speed at any scale.\""
+      },
+      {
+        "level": "fail",
+        "rule": "focus-invisible",
+        "message": "No visible change on keyboard focus: button \"Get started\""
+      },
+      {
+        "level": "fail",
+        "rule": "focus-invisible",
+        "message": "No visible change on keyboard focus: a \"Start for free\""
+      },
+      {
+        "level": "fail",
+        "rule": "purple-blue",
+        "message": "Gradient mixes purple and blue"
+      },
+      {
+        "level": "fail",
+        "rule": "focus-removed",
+        "message": "Focus outline removed with no replacement in this file"
+      },
+      {
+        "level": "fail",
+        "rule": "gradient-text",
+        "message": "Gradient text"
+      },
+      {
+        "level": "fail",
+        "rule": "sparkle-icon",
+        "message": "Sparkle emoji"
+      },
+      {
+        "level": "warn",
+        "rule": "buzzword",
+        "message": "Vague claim: \"Supercharge\""
+      },
+      {
+        "level": "warn",
+        "rule": "buzzword",
+        "message": "Vague claim: \"Unlock\""
+      },
+      {
+        "level": "warn",
+        "rule": "dead-link",
+        "message": "Link goes nowhere (href=\"#\")"
+      },
+      {
+        "level": "warn",
+        "rule": "em-dash",
+        "message": "Em dash in interface copy"
+      }
+    ]
+  },
+  "after": {
+    "failures": 0,
+    "warnings": 0,
+    "findings": []
+  }
+}

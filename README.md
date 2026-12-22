@@ -33,14 +33,24 @@ Example brief: “Use Design Skill to build an operations dashboard for dispatch
 
 ## Bundle
 
-[skills/design-skill/SKILL.md](skills/design-skill/SKILL.md) is the sole installable entry point. Twenty-nine focused references cover the whole frontend job:
+[skills/design-skill/SKILL.md](skills/design-skill/SKILL.md) is the sole installable entry point. It routes each task to one to four of 31 focused guides, which cover the whole frontend job:
 
 - **Direction and composition**: category playbook, style directions, landing composition, landing-page research, direction/assets, layout.
 - **Visual craft**: visual craft baseline, starter kit, Glaze UI pairing and material finishes (`glazeui.xyz`), typography, color, design tokens and dark mode, icons and imagery, background.
 - **Product UI**: apps, dashboards, tables and settings; AI, chat and agent interfaces; forms and validation; data visualization; components.
 - **Content**: UX writing, microcopy and internationalisation.
 - **Build and behavior**: implementation, frameworks, motion, responsive, accessibility, performance.
-- **Quality**: anti-slop tells, verification and a scored audit rubric.
+- **Quality**: redesigning an existing screen, anti-slop tells, verification and a scored audit rubric.
+
+### The checker
+
+`scripts/check-ui.mjs` ships inside the skill and has no dependencies:
+
+```bash
+node skills/design-skill/scripts/check-ui.mjs src http://localhost:3000
+```
+
+It scans source for generated-page habits (purple-blue gradients, gradient headlines, dead links, stock phrases). When the project has Playwright it also opens each page at phone and desktop width in light and dark, and measures contrast, overflow, clipped text, target size and visible keyboard focus. It exits 1 on failures, and a deliberate exception takes a `design-skill-ignore <rule>` comment. A clean run clears the floor; it does not judge taste.
 
 Need production React components to pair with Design Skill? [Glaze UI](https://glazeui.xyz) (`npx shadcn@latest add sumitttt4/glazeui/glaze#main`) is our free Apache-2.0 shadcn/ui registry featuring core UI components, AI and voice components, animated icons and blocks in four finishes (Normal, Glass, Frost, Aurora).
 
@@ -85,7 +95,7 @@ npm run deploy:cloudflare
 
 Vercel deployment (`vercel.json`) still works unchanged.
 
-The website is separate from the installable bundle. `scripts/prepare-docs.mjs` renders the canonical Markdown and CSS into the docs explorer and one `/docs/library` page per skill file. Run it before a standalone docs-source check, or use the prebuild/predev hooks configured by the website.
+The website is separate from the installable bundle. `scripts/prepare-docs.mjs` renders the canonical Markdown and CSS into the docs explorer and one `/docs/library` page per skill file. Run it before a standalone docs-source check, or use the prebuild/predev hooks configured by the website. After changing the checker or the two pages in `public/gate/`, run `npm run build:gate` to refresh the report shown on the landing page; `npm run check:references` fails if it is stale.
 
 ## Contributing and license
 

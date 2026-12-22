@@ -5,8 +5,8 @@ import { useScene } from "./shaders";
 
 const shapes = ["warp", "dots", "ripple", "sphere"] as const;
 const colors = {
-  light: ["#1a45e8", "#0d8a6a", "#1a45e8", "#b85c12"],
-  dark: ["#6d95ff", "#4cd4a9", "#6d95ff", "#f0a957"],
+  light: "#1a45e8",
+  dark: "#6d95ff",
 } as const;
 
 export function DitherCard({
@@ -74,7 +74,7 @@ export function DitherCard({
             className="shader"
             style={{ width: "100%", height: "100%" }}
             colorBack={dark ? "#0d0e12" : "#ffffff"}
-            colorFront={colors[dark ? "dark" : "light"][shapeIndex % colors.dark.length]}
+            colorFront={colors[dark ? "dark" : "light"]}
             shape={shapes[shapeIndex % shapes.length]}
             type="4x4"
             size={2}

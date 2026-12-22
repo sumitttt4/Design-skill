@@ -52,7 +52,7 @@ export const examples: Example[] = [
     ],
     pattern: "B · Split hero: copy left, summary window right over a dark mesh field.",
     type: "Geist for everything; Geist Mono only for timestamps and owners.",
-    color: "Pure black, near-black cards, one violet accent for the primary action and live state.",
+    color: "Pure black, near-black cards, one amber accent for the primary action and live state.",
     visual: "A meeting summary window with decisions, owners and timestamps.",
     checks: [
       "Dark text pairs pass contrast",

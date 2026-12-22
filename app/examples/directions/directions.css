@@ -129,7 +129,7 @@
 }
 .dg-sample[data-direction="dark-technical"] .g-pill b,
 .dg-sample[data-direction="cinematic"] .g-pill b {
-  color: #a78bfa;
+  color: var(--g-fg);
 }
 .dg-sample[data-direction="bold"] .g-display {
   font-size: clamp(56px, 9vw, 128px);
@@ -173,9 +173,9 @@
 }
 .dg-sample[data-direction="luminous"] {
   background:
-    radial-gradient(60% 50% at 20% 10%, #e7defd 0%, transparent 70%),
-    radial-gradient(50% 50% at 85% 20%, #ffe4d6 0%, transparent 70%),
-    radial-gradient(60% 60% at 50% 100%, #d9f3ea 0%, transparent 70%),
+    radial-gradient(60% 50% at 20% 10%, #e3ecef 0%, transparent 70%),
+    radial-gradient(50% 50% at 85% 20%, #f6e9da 0%, transparent 70%),
+    radial-gradient(60% 60% at 50% 100%, #e2ede4 0%, transparent 70%),
     var(--g-bg);
 }
 .dg-sample[data-direction="luminous"] .g-steps li {
@@ -194,7 +194,7 @@
 }
 .dg-sample[data-direction="dark-technical"] {
   background:
-    radial-gradient(60% 50% at 50% 0%, rgba(139, 92, 246, 0.22), transparent 70%),
+    radial-gradient(60% 50% at 50% 0%, rgba(255, 255, 255, 0.09), transparent 70%),
     var(--g-bg);
 }
 .dg-steps {

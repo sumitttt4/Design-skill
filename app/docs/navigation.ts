@@ -100,6 +100,7 @@ export const guidePages = [
     group: "Reference",
     description: "Check the implementation and report evidence honestly.",
     sections: [
+      ["checker", "Run the checker"],
       ["checklist", "Before shipping"],
       ["evaluation", "Evaluating the skill"],
       ["limitations", "Current evidence limits"],

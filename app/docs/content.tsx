@@ -45,9 +45,10 @@ export function DocContent({ slug }: { slug: string }) {
               what it built.
             </p>
             <p>
-              Install one Markdown entry point with focused references. There is
-              no Design Skill API key or background service. Your assistant reads the
-              guidance relevant to the task.
+              You install one Markdown entry point, a library of focused guides
+              and a script that checks the result. The entry point sends the
+              assistant to the one to four guides a task needs. There is no API
+              key or background service.
             </p>
             <Note>
               Design Skill guides judgment. It does not prescribe the same font,
@@ -176,9 +177,14 @@ export function DocContent({ slug }: { slug: string }) {
             </p>
             <p>
               For open-ended work, compare a few meaningfully different
-              compositions. Explain the tradeoffs and choose a direction. For an
-              established product, preserve its direction unless redesign is
-              requested.
+              compositions and write the choice down before any code: the
+              direction, the accent, the type, what is on the first screen and
+              what was rejected. For an established product, preserve its
+              direction unless a redesign is requested.
+            </p>
+            <p>
+              Improving a screen that already ships has its own guide:{" "}
+              <Link href="/docs/library/redesign">redesign.md</Link>.
             </p>
           </Section>
           <Section id="compose" title="Compose and express">
@@ -207,7 +213,9 @@ export function DocContent({ slug }: { slug: string }) {
           </Section>
           <Section id="verify" title="Verify and revise">
             <p>
-              Inspect rendered desktop and mobile screens. Exercise interactions
+              Run the checker, fix what it fails, then look at the page. The
+              script finds measurable faults; it cannot tell you whether the
+              page is any good. Inspect rendered desktop and mobile screens. Exercise interactions
               and failure paths, compare with the chosen direction, revise and
               repeat.
             </p>
@@ -462,6 +470,33 @@ export function DocContent({ slug }: { slug: string }) {
     case "verification":
       return (
         <>
+          <Section id="checker" title="Run the checker">
+            <p>
+              <Link href="/docs/library/check-ui">check-ui.mjs</Link> ships inside
+              the skill and has no dependencies. Give it source folders, running
+              pages or both.
+            </p>
+            <CopyCode
+              label="Check source and rendered pages"
+              text="node <skill>/scripts/check-ui.mjs src http://localhost:3000"
+            />
+            <p>
+              It scans source for generated-page habits such as purple-blue
+              gradients, gradient headlines, dead links and stock phrases. If the
+              project has Playwright, it also opens each page at phone and
+              desktop width in light and dark, and measures contrast, overflow,
+              clipped text, target size and visible keyboard focus. Without
+              Playwright it says so and runs the source scan only.
+            </p>
+            <p>
+              Failures exit with code 1, so it works in CI. A deliberate exception
+              takes a <code>design-skill-ignore</code> comment naming the rule.
+            </p>
+            <Note>
+              A clean run clears the floor. It does not measure taste, fit or
+              hierarchy, and it does not replace a manual accessibility review.
+            </Note>
+          </Section>
           <Section id="checklist" title="Before shipping">
             <ul>
               <li>
@@ -529,8 +564,8 @@ export function DocContent({ slug }: { slug: string }) {
               dependencies or affiliations. No library artwork is bundled.
             </p>
             <p>
-              The website uses Geist, Geist Mono and Source Serif 4 under open font
-              licenses. Visuals are rendered with Paper Shaders (Apache 2.0), and the
+              The website uses Manrope and Inter under open font licenses; the
+              example pages add others. Visuals are rendered with Paper Shaders (Apache 2.0), and the
               sister component showcase highlights{" "}
               <a href="https://glazeui.xyz">Glaze UI</a> (Apache 2.0). The logo is
               original vector artwork created for this project.

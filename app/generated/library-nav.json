@@ -7,24 +7,24 @@
     "file": "skills/design-skill/SKILL.md",
     "sections": [
       [
-        "instruction-roles",
-        "Instruction roles"
+        "what-outranks-what",
+        "What outranks what"
+      ],
+      [
+        "route-the-task",
+        "Route the task"
       ],
       [
         "workflow",
         "Workflow"
       ],
       [
-        "load-selectively",
-        "Load selectively"
+        "more-references",
+        "More references"
       ],
       [
-        "commands-assistant-request-conventions",
-        "Commands (assistant request conventions)"
-      ],
-      [
-        "coherence-without-sameness",
-        "Coherence without sameness"
+        "request-modes",
+        "Request modes"
       ]
     ]
   },
@@ -800,6 +800,39 @@
     ]
   },
   {
+    "slug": "library/redesign",
+    "title": "Redesigning an existing interface",
+    "group": "Quality",
+    "description": "Load when asked to improve, modernise, polish or redesign something that already exists, including \"make this look better\" and \"this looks AI-generated\".",
+    "file": "skills/design-skill/references/redesign.md",
+    "sections": [
+      [
+        "look-before-touching-anything",
+        "Look before touching anything"
+      ],
+      [
+        "agree-on-the-size-of-the-change",
+        "Agree on the size of the change"
+      ],
+      [
+        "list-what-stays",
+        "List what stays"
+      ],
+      [
+        "fix-in-order-of-consequence",
+        "Fix in order of consequence"
+      ],
+      [
+        "replace-the-cause-not-the-symptom",
+        "Replace the cause, not the symptom"
+      ],
+      [
+        "show-the-difference",
+        "Show the difference"
+      ]
+    ]
+  },
+  {
     "slug": "library/anti-slop-rules",
     "title": "Avoid unconsidered defaults and AI slop",
     "group": "Quality",
@@ -813,6 +846,10 @@
       [
         "reject-random-rainbow-decoration",
         "Reject random rainbow decoration"
+      ],
+      [
+        "notice-the-second-generation-defaults",
+        "Notice the second-generation defaults"
       ],
       [
         "show-something-true",
@@ -836,16 +873,12 @@
     "file": "skills/design-skill/references/verification.md",
     "sections": [
       [
-        "inspect-revise-repeat",
-        "Inspect, revise, repeat"
+        "the-checker",
+        "The checker"
       ],
       [
-        "measure-and-qualify",
-        "Measure and qualify"
-      ],
-      [
-        "evaluate-the-skill-fairly",
-        "Evaluate the skill fairly"
+        "beyond-the-script",
+        "Beyond the script"
       ]
     ]
   },
@@ -875,6 +908,23 @@
       [
         "5-quick-triage-five-minute-pass",
         "5. Quick triage (five-minute pass)"
+      ]
+    ]
+  },
+  {
+    "slug": "library/check-ui",
+    "title": "check-ui.mjs",
+    "group": "Quality",
+    "description": "The checker: scans source for generated-look tells and measures contrast, overflow, focus and names on the rendered page.",
+    "file": "skills/design-skill/scripts/check-ui.mjs",
+    "sections": [
+      [
+        "how-to-use",
+        "How to use"
+      ],
+      [
+        "source",
+        "Source"
       ]
     ]
   },

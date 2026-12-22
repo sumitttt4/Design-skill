@@ -4,7 +4,7 @@ import { docPages, hrefFor } from "./docs/navigation";
 export const dynamic = "force-static";
 
 const site = "https://designskill.site";
-const lastModified = new Date("2026-12-05");
+const lastModified = new Date("2026-12-22");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const examples = ["directions", "halo", "ledgerline", "lumen", "console"];

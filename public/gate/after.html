@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Tracebook, after the gate</title>
+<!-- Hand-written fixture: the same brief as before.html, revised until the checker passed. -->
+<style>
+@font-face { font-family: "DM Sans"; src: url("/fonts/dm-sans.ttf"); font-weight: 100 1000; font-display: swap; }
+* { box-sizing: border-box; margin: 0; }
+body { background: #fff; color: #16181a; font: 16px/1.55 "DM Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+a:focus-visible { outline: 2px solid #b3261e; outline-offset: 2px; }
+nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 32px; border-bottom: 1px solid #e6e7e8; font-weight: 600; }
+nav a { font-size: 14px; color: inherit; padding: 6px 0; }
+main { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 40px; max-width: 1080px; margin: auto; padding: 44px 32px; align-items: start; }
+h1 { font-size: 42px; line-height: 1.06; font-weight: 600; letter-spacing: -.035em; text-wrap: balance; }
+.sub { margin: 16px 0 24px; color: #55595e; }
+.cta { display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 8px; background: #16181a; color: #fff; font-weight: 500; font-size: 15px; text-decoration: none; }
+section { border: 1px solid #dfe1e3; border-radius: 12px; overflow: hidden; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 14px 18px; border-bottom: 1px solid #e6e7e8; font-weight: 600; }
+header span { font-weight: 400; color: #55595e; }
+ol { list-style: none; padding: 6px 18px; }
+li { display: grid; grid-template-columns: 52px 1fr; gap: 12px; padding: 11px 0; border-bottom: 1px solid #eef0f1; }
+li:last-child { border: 0; }
+time { color: #55595e; font-variant-numeric: tabular-nums; }
+li small { display: block; font-size: 14px; color: #55595e; }
+.cause { color: #b3261e; font-weight: 600; }
+@media (max-width: 720px) { nav, main { padding-inline: 20px; } main { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-block: 32px; } h1 { font-size: 34px; } }
+</style>
+</head>
+<body>
+<nav><span>Tracebook</span><a href="#incident">Sample incident</a></nav>
+<main>
+<div>
+<h1>See which deploy broke checkout.</h1>
+<p class="sub">Tracebook puts deploys, alerts and messages on one timeline, so the cause is next to the symptom.</p>
+<a class="cta" href="#incident">Open a sample incident</a>
+</div>
+<section id="incident" aria-label="Sample incident">
+<header>Checkout latency <span>14 minutes, resolved</span></header>
+<ol>
+<li><time>14:02</time><div><span class="cause">Deploy 891 to us-east</span><small>Payment client retries raised from 1 to 5</small></div></li>
+<li><time>14:05</time><div>p95 passes 920 ms on /v2/charge<small>Alert sent to the payments team</small></div></li>
+<li><time>14:11</time><div>Priya: "Retries are stacking up"<small>#payments</small></div></li>
+<li><time>14:16</time><div>Rolled back to 890<small>p95 returns to 110 ms</small></div></li>
+</ol>
+</section>
+</main>
+</body>
+</html>

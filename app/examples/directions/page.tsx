@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { Header, Footer } from "../../components/shell";
 import "@fontsource-variable/inter/opsz.css";
 import "@fontsource-variable/geist";
 import "@fontsource-variable/geist-mono";
@@ -51,29 +51,24 @@ const rows: Row[] = [
 ];
 export default function Directions() {
   return (
-    <div className="dg">
-      <header className="dg-top">
-        <Link href="/#examples">
-          <ArrowLeft size={14} /> Design Skill
-        </Link>
-        <span>Design Skill starter kit · one structure, thirteen style directions · fictional brands</span>
-        <a href="#index">Index</a>
-      </header>
-      <section className="dg-intro" id="index">
-        <h1>One kit, thirteen directions.</h1>
-        <p>
-          The same <code>assets/starter.css</code> from Design Skill, switched with one{" "}
-          <code>data-direction</code> attribute and the fonts each direction names. Content follows
-          the category playbook; imagery-led directions note what real assets they need.
-        </p>
-        <nav aria-label="Directions">
-          {rows.map((r) => (
-            <a key={r.name} href={`#${r.dir || "clean"}`}>
-              {r.name} <small>{r.category}</small>
-            </a>
-          ))}
-        </nav>
-      </section>
+    <>
+      <Header />
+      <main id="main" className="dg paper">
+        <div className="l-band" aria-hidden="true" />
+        <section className="dg-intro" id="index">
+          <h1>One kit, thirteen directions.</h1>
+          <p>
+            Every sample below is the same <code>starter.css</code> and the same markup. Only the{" "}
+            <code>data-direction</code> value and its fonts change. The brands are fictional.
+          </p>
+          <nav aria-label="Directions">
+            {rows.map((r) => (
+              <a key={r.name} href={`#${r.dir || "clean"}`}>
+                {r.name} <small>{r.category}</small>
+              </a>
+            ))}
+          </nav>
+        </section>
       {rows.map((r) => (
         <section key={r.name} id={r.dir || "clean"} className="dg-row">
           <div className="dg-label">
@@ -121,6 +116,8 @@ export default function Directions() {
           </div>
         </section>
       ))}
-    </div>
+      </main>
+      <Footer />
+    </>
   );
 }

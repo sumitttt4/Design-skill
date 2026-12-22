@@ -5,6 +5,8 @@ export type DocPage = {
   group: string;
   description: string;
   sections: ReadonlyArray<readonly [string, string]>;
+  layer?: string;
+  file?: string;
 };
 export const guidePages = [
   {
@@ -119,8 +121,9 @@ export const guidePages = [
 ] as const;
 export const groupId = (group: string) =>
   group.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-export const libraryPages = libraryNav as unknown as (DocPage & { file: string })[];
+export const libraryPages = libraryNav as unknown as (DocPage & { file: string; layer: string })[];
 export const libraryGroups = Array.from(new Set(libraryPages.map((x) => x.group)));
+export const layerOf = (group: string) => libraryPages.find((x) => x.group === group)?.layer;
 export const libraryIndex: DocPage = {
   slug: "library",
   title: "Skill library",
@@ -134,6 +137,8 @@ const guides: DocPage[] = [...guidePages];
 const at = guides.findIndex((p) => p.slug === "files") + 1;
 guides.splice(at, 0, libraryIndex);
 export const docPages: DocPage[] = [...guides, ...libraryPages];
+// The same file as plain Markdown, CSS or JavaScript, for copying or for an agent to fetch.
+export const rawFor = (file: string) => `/raw/${file.split("/").pop()}`;
 export const hrefFor = (slug: string) => (slug ? `/docs/${slug}` : "/docs");
 export const legacyAnchors: Record<string, string> = {
   "how-it-thinks": "/docs/workflow#understand",

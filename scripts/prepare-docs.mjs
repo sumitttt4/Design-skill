@@ -28,62 +28,69 @@ const files = await Promise.all(
   })),
 );
 
-// Library: one docs page per skill file, grouped for navigation.
+// Library: one docs page per skill file, grouped by the same five layers as the landing page.
 // Files missing from `groups` still get a page under "More references".
 const groups = [
-  ["Start here", ["SKILL.md"]],
   [
-    "Direction & composition",
+    "Brief and contract",
+    "contract",
+    ["SKILL.md", "direction-composition-assets.md", "landing-page-research.md", "redesign.md"],
+  ],
+  [
+    "Direction and anti-slop gate",
+    "direction",
     [
       "category-playbook.md",
       "style-directions.md",
+      "anti-slop-rules.md",
       "landing-composition.md",
-      "landing-page-research.md",
-      "direction-composition-assets.md",
       "layout-rules.md",
     ],
   ],
   [
-    "Visual craft",
+    "Type, spacing and SVG",
+    "craft",
     [
       "visual-craft.md",
-      "starter-kit.md",
-      "glaze-ui.md",
       "typography-rules.md",
       "core-color-rules.md",
+      "background-rules.md",
       "design-tokens.md",
       "iconography-imagery.md",
-      "background-rules.md",
+      "svg-animations.md",
+      "motion-rules.md",
+      "starter-kit.md",
+      "starter.css",
     ],
   ],
   [
-    "Product UI",
+    "Components and states",
+    "states",
     [
+      "component-rules.md",
+      "glaze-ui.md",
       "product-ui.md",
-      "ai-interfaces.md",
       "forms.md",
       "data-visualization.md",
-      "component-rules.md",
+      "ai-interfaces.md",
       "ux-writing.md",
-    ],
-  ],
-  [
-    "Build & behavior",
-    [
+      "responsive-rules.md",
       "implementation.md",
       "framework-rules.md",
-      "motion-rules.md",
-      "svg-animations.md",
-      "responsive-rules.md",
-      "accessibility-rules.md",
-      "performance.md",
+      "product.css",
     ],
   ],
   [
-    "Quality",
-    ["redesign.md", "anti-slop-rules.md", "verification.md", "audit-rubric.md", "check-ui.mjs"],
+    "Rendered checks",
+    "verify",
+    [
+      "verification.md",
+      "audit-rubric.md",
+      "accessibility-rules.md",
+      "performance.md",
+      "check-ui.mjs",
+    ],
   ],
-  ["CSS kits", ["starter.css", "product.css"]],
 ];
 const descriptions = {
   "SKILL.md": "The entry point: workflow, instruction roles, what to load when and the four request modes.",
@@ -112,13 +119,15 @@ function linkFor(href, from) {
   if (known) return `/docs/library/${slugFor(file)}${hash ? "#" + hash : ""}`;
   return `${repo}/${resolved}`;
 }
-function render(file) {
+function render(file, lead = "") {
   const ids = new Map();
   const outline = [];
   const marked = new Marked({ gfm: true });
   marked.use({
     walkTokens(token) {
-      if (token.type === "link") token.href = linkFor(token.href, file.name);
+      // Sample addresses in the guides are copy examples, not contacts.
+      if (token.type === "link" && token.href.startsWith("mailto:")) token.type = "text";
+      else if (token.type === "link") token.href = linkFor(token.href, file.name);
     },
     renderer: {
       heading({ tokens, depth }) {
@@ -144,7 +153,8 @@ function render(file) {
       }\n\n## Source\n\n\`\`\`css\n${file.text}\n\`\`\``
     : isScript
       ? `## How to use\n\nRun it from your project root. Options, rules and limits: [verification](../references/verification.md).\n\n\`\`\`bash\nnode <skill>/scripts/${kit} src/ http://localhost:3000 --shots .design-check\n\`\`\`\n\n## Source\n\n\`\`\`js\n${file.text}\n\`\`\``
-      : file.text.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, "");
+      : // The first sentence is already the page's lede.
+        file.text.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, "").replace(lead, "");
   const html = marked
     .parse(source)
     .replace(/<table>/g, '<div class="doc-table-wrap" tabindex="0" role="region" aria-label="Table"><table>')
@@ -155,12 +165,12 @@ function render(file) {
 }
 const library = [];
 const nav = [];
-for (const [group, list] of [...groups, ["More references", []]]) {
+for (const [group, layer, list] of [...groups, ["More references", "craft", []]]) {
   const members =
     group === "More references"
       ? files.filter(
           (f) =>
-            !groups.some(([, l]) => l.includes(path.posix.basename(f.name))) &&
+            !groups.some(([, , l]) => l.includes(path.posix.basename(f.name))) &&
             !f.name.endsWith("THIRD_PARTY_NOTICES.md"),
         )
       : list.map((n) => files.find((f) => path.posix.basename(f.name) === n)).filter(Boolean);
@@ -182,8 +192,9 @@ for (const [group, list] of [...groups, ["More references", []]]) {
         .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
         .replace(/[*`]/g, "")
         .split(/(?<=\.)\s/)[0];
-    const { html, sections } = render(file);
-    const entry = { slug: `library/${slug}`, title, group, description, file: file.name, sections };
+    const lead = descriptions[basename] ? "" : (intro ?? "").split(/(?<=\.)\s/)[0];
+    const { html, sections } = render(file, lead);
+    const entry = { slug: `library/${slug}`, title, group, layer, description, file: file.name, sections };
     nav.push(entry);
     library.push({ ...entry, html });
   }

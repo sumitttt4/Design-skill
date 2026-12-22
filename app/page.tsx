@@ -120,7 +120,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       <Header />
-      <main id="main" className="landing">
+      <main id="main" className="landing paper">
         <section className="l-hero">
           <div className="l-band" aria-hidden="true" />
           <div className="l-wrap">

@@ -23,7 +23,7 @@ export default function LlmsPage() {
   return (
     <>
       <Header />
-      <main id="main" className="landing llms-page">
+      <main id="main" className="landing paper llms-page">
         <section className="l-hero llms-hero">
           <div className="l-wrap">
             <a className="l-pill" href="/llms.txt">

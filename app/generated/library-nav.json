@@ -2,7 +2,8 @@
   {
     "slug": "library/entry-point",
     "title": "SKILL.md",
-    "group": "Start here",
+    "group": "Brief and contract",
+    "layer": "contract",
     "description": "The entry point: workflow, instruction roles, what to load when and the four request modes.",
     "file": "skills/design-skill/SKILL.md",
     "sections": [
@@ -29,9 +30,96 @@
     ]
   },
   {
+    "slug": "library/direction-composition-assets",
+    "title": "Direction, composition and assets",
+    "group": "Brief and contract",
+    "layer": "contract",
+    "description": "Load when choosing a visual direction, comparing compositions or sourcing images, fonts and other assets.",
+    "file": "skills/design-skill/references/direction-composition-assets.md",
+    "sections": [
+      [
+        "compare-meaningful-directions",
+        "Compare meaningful directions"
+      ],
+      [
+        "choose-a-personality-carrier",
+        "Choose a personality carrier"
+      ],
+      [
+        "use-references-responsibly",
+        "Use references responsibly"
+      ]
+    ]
+  },
+  {
+    "slug": "library/landing-page-research",
+    "title": "Landing-page reference research",
+    "group": "Brief and contract",
+    "layer": "contract",
+    "description": "Load when exploring reference libraries or real landing pages to inform a composition.",
+    "file": "skills/design-skill/references/landing-page-research.md",
+    "sections": [
+      [
+        "research-the-question-not-the-trend",
+        "Research the question, not the trend"
+      ],
+      [
+        "translate-observation-into-a-decision",
+        "Translate observation into a decision"
+      ],
+      [
+        "compose-around-evidence",
+        "Compose around evidence"
+      ],
+      [
+        "keep-rights-separate-from-inspiration",
+        "Keep rights separate from inspiration"
+      ],
+      [
+        "optional-research-sources",
+        "Optional research sources"
+      ]
+    ]
+  },
+  {
+    "slug": "library/redesign",
+    "title": "Redesigning an existing interface",
+    "group": "Brief and contract",
+    "layer": "contract",
+    "description": "Load when asked to improve, modernise, polish or redesign something that already exists, including \"make this look better\" and \"this looks AI-generated\".",
+    "file": "skills/design-skill/references/redesign.md",
+    "sections": [
+      [
+        "look-before-touching-anything",
+        "Look before touching anything"
+      ],
+      [
+        "agree-on-the-size-of-the-change",
+        "Agree on the size of the change"
+      ],
+      [
+        "list-what-stays",
+        "List what stays"
+      ],
+      [
+        "fix-in-order-of-consequence",
+        "Fix in order of consequence"
+      ],
+      [
+        "replace-the-cause-not-the-symptom",
+        "Replace the cause, not the symptom"
+      ],
+      [
+        "show-the-difference",
+        "Show the difference"
+      ]
+    ]
+  },
+  {
     "slug": "library/category-playbook",
     "title": "Category playbook",
-    "group": "Direction & composition",
+    "group": "Direction and anti-slop gate",
+    "layer": "direction",
     "description": "Load at the start of any landing, marketing or brand page.",
     "file": "skills/design-skill/references/category-playbook.md",
     "sections": [
@@ -68,7 +156,8 @@
   {
     "slug": "library/style-directions",
     "title": "Style directions",
-    "group": "Direction & composition",
+    "group": "Direction and anti-slop gate",
+    "layer": "direction",
     "description": "Load after the category playbook suggests directions, or whenever a page needs a defined look.",
     "file": "skills/design-skill/references/style-directions.md",
     "sections": [
@@ -127,9 +216,44 @@
     ]
   },
   {
+    "slug": "library/anti-slop-rules",
+    "title": "Avoid unconsidered defaults and AI slop",
+    "group": "Direction and anti-slop gate",
+    "layer": "direction",
+    "description": "Load when choosing a visual direction, whenever output risks looking generic, and as a mandatory pre-ship gate before finishing.",
+    "file": "skills/design-skill/references/anti-slop-rules.md",
+    "sections": [
+      [
+        "reject-default-purple-and-blue-ai-slop",
+        "Reject default purple-and-blue AI slop"
+      ],
+      [
+        "reject-random-rainbow-decoration",
+        "Reject random rainbow decoration"
+      ],
+      [
+        "notice-the-second-generation-defaults",
+        "Notice the second-generation defaults"
+      ],
+      [
+        "show-something-true",
+        "Show something true"
+      ],
+      [
+        "earn-the-decoration",
+        "Earn the decoration"
+      ],
+      [
+        "mandatory-pre-ship-reject-gate",
+        "Mandatory pre-ship reject gate"
+      ]
+    ]
+  },
+  {
     "slug": "library/landing-composition",
     "title": "Landing page composition",
-    "group": "Direction & composition",
+    "group": "Direction and anti-slop gate",
+    "layer": "direction",
     "description": "Load when building or redesigning a landing, marketing, launch or waitlist page.",
     "file": "skills/design-skill/references/landing-composition.md",
     "sections": [
@@ -160,59 +284,10 @@
     ]
   },
   {
-    "slug": "library/landing-page-research",
-    "title": "Landing-page reference research",
-    "group": "Direction & composition",
-    "description": "Load when exploring reference libraries or real landing pages to inform a composition.",
-    "file": "skills/design-skill/references/landing-page-research.md",
-    "sections": [
-      [
-        "research-the-question-not-the-trend",
-        "Research the question, not the trend"
-      ],
-      [
-        "translate-observation-into-a-decision",
-        "Translate observation into a decision"
-      ],
-      [
-        "compose-around-evidence",
-        "Compose around evidence"
-      ],
-      [
-        "keep-rights-separate-from-inspiration",
-        "Keep rights separate from inspiration"
-      ],
-      [
-        "optional-research-sources",
-        "Optional research sources"
-      ]
-    ]
-  },
-  {
-    "slug": "library/direction-composition-assets",
-    "title": "Direction, composition and assets",
-    "group": "Direction & composition",
-    "description": "Load when choosing a visual direction, comparing compositions or sourcing images, fonts and other assets.",
-    "file": "skills/design-skill/references/direction-composition-assets.md",
-    "sections": [
-      [
-        "compare-meaningful-directions",
-        "Compare meaningful directions"
-      ],
-      [
-        "choose-a-personality-carrier",
-        "Choose a personality carrier"
-      ],
-      [
-        "use-references-responsibly",
-        "Use references responsibly"
-      ]
-    ]
-  },
-  {
     "slug": "library/layout-rules",
     "title": "Composition and layout",
-    "group": "Direction & composition",
+    "group": "Direction and anti-slop gate",
+    "layer": "direction",
     "description": "Load when setting hierarchy, proportions, density and depth on any screen.",
     "file": "skills/design-skill/references/layout-rules.md",
     "sections": [
@@ -233,7 +308,8 @@
   {
     "slug": "library/visual-craft",
     "title": "Visual craft baseline",
-    "group": "Visual craft",
+    "group": "Type, spacing and SVG",
+    "layer": "craft",
     "description": "Load for any marketing page, landing page, portfolio or product screen where visual quality matters, and whenever the project has no established design system.",
     "file": "skills/design-skill/references/visual-craft.md",
     "sections": [
@@ -272,9 +348,196 @@
     ]
   },
   {
+    "slug": "library/typography-rules",
+    "title": "Typography",
+    "group": "Type, spacing and SVG",
+    "layer": "craft",
+    "description": "Load when choosing typefaces, setting type hierarchy and rhythm, or loading fonts.",
+    "file": "skills/design-skill/references/typography-rules.md",
+    "sections": [
+      [
+        "choose-for-actual-content",
+        "Choose for actual content"
+      ],
+      [
+        "set-hierarchy-and-rhythm",
+        "Set hierarchy and rhythm"
+      ],
+      [
+        "load-fonts-responsibly",
+        "Load fonts responsibly"
+      ]
+    ]
+  },
+  {
+    "slug": "library/core-color-rules",
+    "title": "Color roles and contrast",
+    "group": "Type, spacing and SVG",
+    "layer": "craft",
+    "description": "Load when defining colour roles, palettes, contrast or light and dark themes.",
+    "file": "skills/design-skill/references/core-color-rules.md",
+    "sections": [
+      [
+        "choose-roles-before-counts-and-keep-accents-restrained",
+        "Choose roles before counts and keep accents restrained"
+      ],
+      [
+        "measure-contrast-in-context",
+        "Measure contrast in context"
+      ],
+      [
+        "deliberate-themes",
+        "Deliberate themes"
+      ],
+      [
+        "build-palettes-systematically",
+        "Build palettes systematically"
+      ]
+    ]
+  },
+  {
+    "slug": "library/background-rules",
+    "title": "Backgrounds and surfaces",
+    "group": "Type, spacing and SVG",
+    "layer": "craft",
+    "description": "Load when choosing page surfaces, background imagery, gradients or textures.",
+    "file": "skills/design-skill/references/background-rules.md",
+    "sections": [
+      [
+        "choose-from-the-content",
+        "Choose from the content"
+      ],
+      [
+        "layer-without-obscuring",
+        "Layer without obscuring"
+      ]
+    ]
+  },
+  {
+    "slug": "library/design-tokens",
+    "title": "Design tokens, theming and dark mode",
+    "group": "Type, spacing and SVG",
+    "layer": "craft",
+    "description": "Load when setting up or extending a design system, adding dark mode or themes, mapping a design into Tailwind/shadcn/CSS variables, or auditing hard-coded values.",
+    "file": "skills/design-skill/references/design-tokens.md",
+    "sections": [
+      [
+        "1-token-architecture",
+        "1. Token architecture"
+      ],
+      [
+        "2-colour-scales",
+        "2. Colour scales"
+      ],
+      [
+        "3-dark-mode",
+        "3. Dark mode"
+      ],
+      [
+        "4-mapping-tokens-into-common-stacks",
+        "4. Mapping tokens into common stacks"
+      ],
+      [
+        "5-tokens-checklist",
+        "5. Tokens checklist"
+      ]
+    ]
+  },
+  {
+    "slug": "library/iconography-imagery",
+    "title": "Icons, images and media",
+    "group": "Type, spacing and SVG",
+    "layer": "craft",
+    "description": "Load when choosing icons, placing photography, screenshots, logos, avatars, video or illustration, and when optimising media.",
+    "file": "skills/design-skill/references/iconography-imagery.md",
+    "sections": [
+      [
+        "1-icons",
+        "1. Icons"
+      ],
+      [
+        "2-images-and-photography",
+        "2. Images and photography"
+      ],
+      [
+        "3-logos-avatars-and-brand-marks",
+        "3. Logos, avatars and brand marks"
+      ],
+      [
+        "4-delivering-media",
+        "4. Delivering media"
+      ],
+      [
+        "5-media-checklist",
+        "5. Media checklist"
+      ]
+    ]
+  },
+  {
+    "slug": "library/svg-animations",
+    "title": "SVG diagrams and motion",
+    "group": "Type, spacing and SVG",
+    "layer": "craft",
+    "description": "Load when designing interactive architecture diagrams, layered system stacks, flow visualizations, or lightweight animated hero visuals in inline SVG.",
+    "file": "skills/design-skill/references/svg-animations.md",
+    "sections": [
+      [
+        "1-when-to-use-interactive-svg",
+        "1. When to use interactive SVG"
+      ],
+      [
+        "2-geometry-and-painter-order",
+        "2. Geometry and painter order"
+      ],
+      [
+        "3-color-and-theme-integration",
+        "3. Color and theme integration"
+      ],
+      [
+        "4-motion-performance-and-reduced-motion",
+        "4. Motion, performance and reduced motion"
+      ],
+      [
+        "5-sync-and-accessibility",
+        "5. Sync and accessibility"
+      ],
+      [
+        "6-verification-checklist",
+        "6. Verification checklist"
+      ]
+    ]
+  },
+  {
+    "slug": "library/motion-rules",
+    "title": "Interaction and motion",
+    "group": "Type, spacing and SVG",
+    "layer": "craft",
+    "description": "Load when adding transitions, animation, gestures or any movement.",
+    "file": "skills/design-skill/references/motion-rules.md",
+    "sections": [
+      [
+        "decide-whether-to-animate",
+        "Decide whether to animate"
+      ],
+      [
+        "handle-interruption-and-origins",
+        "Handle interruption and origins"
+      ],
+      [
+        "gestures-and-reduced-motion",
+        "Gestures and reduced motion"
+      ],
+      [
+        "measure-animation-performance",
+        "Measure animation performance"
+      ]
+    ]
+  },
+  {
     "slug": "library/starter-kit",
     "title": "Starter kit",
-    "group": "Visual craft",
+    "group": "Type, spacing and SVG",
+    "layer": "craft",
     "description": "Load when building a landing page, marketing page or product screen without an existing design system.",
     "file": "skills/design-skill/references/starter-kit.md",
     "sections": [
@@ -309,9 +572,50 @@
     ]
   },
   {
+    "slug": "library/starter-css",
+    "title": "starter.css",
+    "group": "Type, spacing and SVG",
+    "layer": "craft",
+    "description": "Landing-page kit: tokens, header, hero, frames, bento, pricing, FAQ, footer and twelve direction presets.",
+    "file": "skills/design-skill/assets/starter.css",
+    "sections": [
+      [
+        "how-to-use",
+        "How to use"
+      ],
+      [
+        "source",
+        "Source"
+      ]
+    ]
+  },
+  {
+    "slug": "library/component-rules",
+    "title": "Components and interaction states",
+    "group": "Components and states",
+    "layer": "states",
+    "description": "Load when designing or reviewing individual components and their interaction states.",
+    "file": "skills/design-skill/references/component-rules.md",
+    "sections": [
+      [
+        "choose-structure-from-the-task",
+        "Choose structure from the task"
+      ],
+      [
+        "state-behavior-is-part-of-design",
+        "State behavior is part of design"
+      ],
+      [
+        "focused-patterns-adapt-to-actual-content",
+        "Focused patterns (adapt to actual content)"
+      ]
+    ]
+  },
+  {
     "slug": "library/glaze-ui",
     "title": "Glaze UI component pairing and material finishes",
-    "group": "Visual craft",
+    "group": "Components and states",
+    "layer": "states",
     "description": "Load when building a React, Tailwind CSS and shadcn/ui interface that does not already have an established component library, or when the user asks for Glaze UI (https://glazeui.xyz).",
     "file": "skills/design-skill/references/glaze-ui.md",
     "sections": [
@@ -338,130 +642,10 @@
     ]
   },
   {
-    "slug": "library/typography-rules",
-    "title": "Typography",
-    "group": "Visual craft",
-    "description": "Load when choosing typefaces, setting type hierarchy and rhythm, or loading fonts.",
-    "file": "skills/design-skill/references/typography-rules.md",
-    "sections": [
-      [
-        "choose-for-actual-content",
-        "Choose for actual content"
-      ],
-      [
-        "set-hierarchy-and-rhythm",
-        "Set hierarchy and rhythm"
-      ],
-      [
-        "load-fonts-responsibly",
-        "Load fonts responsibly"
-      ]
-    ]
-  },
-  {
-    "slug": "library/core-color-rules",
-    "title": "Color roles and contrast",
-    "group": "Visual craft",
-    "description": "Load when defining colour roles, palettes, contrast or light and dark themes.",
-    "file": "skills/design-skill/references/core-color-rules.md",
-    "sections": [
-      [
-        "choose-roles-before-counts-and-keep-accents-restrained",
-        "Choose roles before counts and keep accents restrained"
-      ],
-      [
-        "measure-contrast-in-context",
-        "Measure contrast in context"
-      ],
-      [
-        "deliberate-themes",
-        "Deliberate themes"
-      ],
-      [
-        "build-palettes-systematically",
-        "Build palettes systematically"
-      ]
-    ]
-  },
-  {
-    "slug": "library/design-tokens",
-    "title": "Design tokens, theming and dark mode",
-    "group": "Visual craft",
-    "description": "Load when setting up or extending a design system, adding dark mode or themes, mapping a design into Tailwind/shadcn/CSS variables, or auditing hard-coded values.",
-    "file": "skills/design-skill/references/design-tokens.md",
-    "sections": [
-      [
-        "1-token-architecture",
-        "1. Token architecture"
-      ],
-      [
-        "2-colour-scales",
-        "2. Colour scales"
-      ],
-      [
-        "3-dark-mode",
-        "3. Dark mode"
-      ],
-      [
-        "4-mapping-tokens-into-common-stacks",
-        "4. Mapping tokens into common stacks"
-      ],
-      [
-        "5-tokens-checklist",
-        "5. Tokens checklist"
-      ]
-    ]
-  },
-  {
-    "slug": "library/iconography-imagery",
-    "title": "Icons, images and media",
-    "group": "Visual craft",
-    "description": "Load when choosing icons, placing photography, screenshots, logos, avatars, video or illustration, and when optimising media.",
-    "file": "skills/design-skill/references/iconography-imagery.md",
-    "sections": [
-      [
-        "1-icons",
-        "1. Icons"
-      ],
-      [
-        "2-images-and-photography",
-        "2. Images and photography"
-      ],
-      [
-        "3-logos-avatars-and-brand-marks",
-        "3. Logos, avatars and brand marks"
-      ],
-      [
-        "4-delivering-media",
-        "4. Delivering media"
-      ],
-      [
-        "5-media-checklist",
-        "5. Media checklist"
-      ]
-    ]
-  },
-  {
-    "slug": "library/background-rules",
-    "title": "Backgrounds and surfaces",
-    "group": "Visual craft",
-    "description": "Load when choosing page surfaces, background imagery, gradients or textures.",
-    "file": "skills/design-skill/references/background-rules.md",
-    "sections": [
-      [
-        "choose-from-the-content",
-        "Choose from the content"
-      ],
-      [
-        "layer-without-obscuring",
-        "Layer without obscuring"
-      ]
-    ]
-  },
-  {
     "slug": "library/product-ui",
     "title": "Product UI: apps, dashboards and tools",
-    "group": "Product UI",
+    "group": "Components and states",
+    "layer": "states",
     "description": "Load for any logged-in product surface: web apps, dashboards, admin panels, internal tools, settings, editors, developer tools and data-heavy screens.",
     "file": "skills/design-skill/references/product-ui.md",
     "sections": [
@@ -488,42 +672,10 @@
     ]
   },
   {
-    "slug": "library/ai-interfaces",
-    "title": "AI, chat and agentic interface patterns",
-    "group": "Product UI",
-    "description": "Load when building AI assistants, chat workspaces, copilot sidebars, voice interfaces, prompt composers or agentic workflows.",
-    "file": "skills/design-skill/references/ai-interfaces.md",
-    "sections": [
-      [
-        "respect-the-user-39-s-scroll-position-during-streaming",
-        "Respect the user&#39;s scroll position during streaming"
-      ],
-      [
-        "make-agent-state-legible-without-overwhelming-the-transcript",
-        "Make agent state legible without overwhelming the transcript"
-      ],
-      [
-        "design-composers-for-real-input-interruption-and-recovery",
-        "Design composers for real input, interruption and recovery"
-      ],
-      [
-        "show-context-budgets-and-voice-states-honestly",
-        "Show context budgets and voice states honestly"
-      ],
-      [
-        "starter-primitives-with-glaze-ui",
-        "Starter primitives with Glaze UI"
-      ],
-      [
-        "ai-interface-verification-checklist",
-        "AI interface verification checklist"
-      ]
-    ]
-  },
-  {
     "slug": "library/forms",
     "title": "Forms, input and validation",
-    "group": "Product UI",
+    "group": "Components and states",
+    "layer": "states",
     "description": "Load for sign-up, checkout, settings, onboarding, search, filters, multi-step flows and any screen where people type or choose.",
     "file": "skills/design-skill/references/forms.md",
     "sections": [
@@ -552,7 +704,8 @@
   {
     "slug": "library/data-visualization",
     "title": "Data visualization",
-    "group": "Product UI",
+    "group": "Components and states",
+    "layer": "states",
     "description": "Load for charts, KPI tiles, sparklines, maps, reports and any screen that turns numbers into a judgment.",
     "file": "skills/design-skill/references/data-visualization.md",
     "sections": [
@@ -583,30 +736,44 @@
     ]
   },
   {
-    "slug": "library/component-rules",
-    "title": "Components and interaction states",
-    "group": "Product UI",
-    "description": "Load when designing or reviewing individual components and their interaction states.",
-    "file": "skills/design-skill/references/component-rules.md",
+    "slug": "library/ai-interfaces",
+    "title": "AI, chat and agentic interface patterns",
+    "group": "Components and states",
+    "layer": "states",
+    "description": "Load when building AI assistants, chat workspaces, copilot sidebars, voice interfaces, prompt composers or agentic workflows.",
+    "file": "skills/design-skill/references/ai-interfaces.md",
     "sections": [
       [
-        "choose-structure-from-the-task",
-        "Choose structure from the task"
+        "respect-the-user-39-s-scroll-position-during-streaming",
+        "Respect the user&#39;s scroll position during streaming"
       ],
       [
-        "state-behavior-is-part-of-design",
-        "State behavior is part of design"
+        "make-agent-state-legible-without-overwhelming-the-transcript",
+        "Make agent state legible without overwhelming the transcript"
       ],
       [
-        "focused-patterns-adapt-to-actual-content",
-        "Focused patterns (adapt to actual content)"
+        "design-composers-for-real-input-interruption-and-recovery",
+        "Design composers for real input, interruption and recovery"
+      ],
+      [
+        "show-context-budgets-and-voice-states-honestly",
+        "Show context budgets and voice states honestly"
+      ],
+      [
+        "starter-primitives-with-glaze-ui",
+        "Starter primitives with Glaze UI"
+      ],
+      [
+        "ai-interface-verification-checklist",
+        "AI interface verification checklist"
       ]
     ]
   },
   {
     "slug": "library/ux-writing",
     "title": "UX writing and content",
-    "group": "Product UI",
+    "group": "Components and states",
+    "layer": "states",
     "description": "Load whenever the interface has words: headlines, buttons, labels, errors, empty states, notifications, onboarding, pricing and confirmation dialogs.",
     "file": "skills/design-skill/references/ux-writing.md",
     "sections": [
@@ -633,9 +800,32 @@
     ]
   },
   {
+    "slug": "library/responsive-rules",
+    "title": "Responsive behavior",
+    "group": "Components and states",
+    "layer": "states",
+    "description": "Load when making layouts work across widths, zoom levels, touch and long content.",
+    "file": "skills/design-skill/references/responsive-rules.md",
+    "sections": [
+      [
+        "break-at-content-pressure",
+        "Break at content pressure"
+      ],
+      [
+        "overflow-deliberately",
+        "Overflow deliberately"
+      ],
+      [
+        "mobile-navigation-and-touch",
+        "Mobile navigation and touch"
+      ]
+    ]
+  },
+  {
     "slug": "library/implementation",
     "title": "Functioning implementation",
-    "group": "Build & behavior",
+    "group": "Components and states",
+    "layer": "states",
     "description": "Load when building UI in code: states, data flow, persistence and project boundaries.",
     "file": "skills/design-skill/references/implementation.md",
     "sections": [
@@ -656,7 +846,8 @@
   {
     "slug": "library/framework-rules",
     "title": "Conditional stack guidance",
-    "group": "Build & behavior",
+    "group": "Components and states",
+    "layer": "states",
     "description": "Load when the work touches a specific stack such as React, Next.js, Vue, Svelte, Tailwind or shadcn/ui.",
     "file": "skills/design-skill/references/framework-rules.md",
     "sections": [
@@ -671,88 +862,76 @@
     ]
   },
   {
-    "slug": "library/motion-rules",
-    "title": "Interaction and motion",
-    "group": "Build & behavior",
-    "description": "Load when adding transitions, animation, gestures or any movement.",
-    "file": "skills/design-skill/references/motion-rules.md",
+    "slug": "library/product-css",
+    "title": "product.css",
+    "group": "Components and states",
+    "layer": "states",
+    "description": "Product kit: app shell, forms, tables, badges, alerts, tabs, dialogs, toasts, density modes and dark tokens.",
+    "file": "skills/design-skill/assets/product.css",
     "sections": [
       [
-        "decide-whether-to-animate",
-        "Decide whether to animate"
+        "how-to-use",
+        "How to use"
       ],
       [
-        "handle-interruption-and-origins",
-        "Handle interruption and origins"
-      ],
-      [
-        "gestures-and-reduced-motion",
-        "Gestures and reduced motion"
-      ],
-      [
-        "measure-animation-performance",
-        "Measure animation performance"
+        "source",
+        "Source"
       ]
     ]
   },
   {
-    "slug": "library/svg-animations",
-    "title": "SVG diagrams and motion",
-    "group": "Build & behavior",
-    "description": "Load when designing interactive architecture diagrams, layered system stacks, flow visualizations, or lightweight animated hero visuals in inline SVG.",
-    "file": "skills/design-skill/references/svg-animations.md",
+    "slug": "library/verification",
+    "title": "Verify rendered results",
+    "group": "Rendered checks",
+    "layer": "verify",
+    "description": "Load before reporting work as done: rendered checks, measurement and honest evidence.",
+    "file": "skills/design-skill/references/verification.md",
     "sections": [
       [
-        "1-when-to-use-interactive-svg",
-        "1. When to use interactive SVG"
+        "the-checker",
+        "The checker"
       ],
       [
-        "2-geometry-and-painter-order",
-        "2. Geometry and painter order"
-      ],
-      [
-        "3-color-and-theme-integration",
-        "3. Color and theme integration"
-      ],
-      [
-        "4-motion-performance-and-reduced-motion",
-        "4. Motion, performance and reduced motion"
-      ],
-      [
-        "5-sync-and-accessibility",
-        "5. Sync and accessibility"
-      ],
-      [
-        "6-verification-checklist",
-        "6. Verification checklist"
+        "beyond-the-script",
+        "Beyond the script"
       ]
     ]
   },
   {
-    "slug": "library/responsive-rules",
-    "title": "Responsive behavior",
-    "group": "Build & behavior",
-    "description": "Load when making layouts work across widths, zoom levels, touch and long content.",
-    "file": "skills/design-skill/references/responsive-rules.md",
+    "slug": "library/audit-rubric",
+    "title": "Audit rubric",
+    "group": "Rendered checks",
+    "layer": "verify",
+    "description": "Load for /design-skill audit, design reviews, pre-launch checks and \"why does this look off?\" questions.",
+    "file": "skills/design-skill/references/audit-rubric.md",
     "sections": [
       [
-        "break-at-content-pressure",
-        "Break at content pressure"
+        "1-how-to-audit",
+        "1. How to audit"
       ],
       [
-        "overflow-deliberately",
-        "Overflow deliberately"
+        "2-what-to-score",
+        "2. What to score"
       ],
       [
-        "mobile-navigation-and-touch",
-        "Mobile navigation and touch"
+        "3-severity",
+        "3. Severity"
+      ],
+      [
+        "4-report-format",
+        "4. Report format"
+      ],
+      [
+        "5-quick-triage-five-minute-pass",
+        "5. Quick triage (five-minute pass)"
       ]
     ]
   },
   {
     "slug": "library/accessibility-rules",
     "title": "Accessibility",
-    "group": "Build & behavior",
+    "group": "Rendered checks",
+    "layer": "verify",
     "description": "Load for every interface: keyboard, focus, semantics, names, contrast, targets and user preferences.",
     "file": "skills/design-skill/references/accessibility-rules.md",
     "sections": [
@@ -769,7 +948,8 @@
   {
     "slug": "library/performance",
     "title": "Frontend performance",
-    "group": "Build & behavior",
+    "group": "Rendered checks",
+    "layer": "verify",
     "description": "Load when building pages that must feel fast, adding fonts, images, video, shaders or heavy client code, or when an audit reports slowness.",
     "file": "skills/design-skill/references/performance.md",
     "sections": [
@@ -800,157 +980,12 @@
     ]
   },
   {
-    "slug": "library/redesign",
-    "title": "Redesigning an existing interface",
-    "group": "Quality",
-    "description": "Load when asked to improve, modernise, polish or redesign something that already exists, including \"make this look better\" and \"this looks AI-generated\".",
-    "file": "skills/design-skill/references/redesign.md",
-    "sections": [
-      [
-        "look-before-touching-anything",
-        "Look before touching anything"
-      ],
-      [
-        "agree-on-the-size-of-the-change",
-        "Agree on the size of the change"
-      ],
-      [
-        "list-what-stays",
-        "List what stays"
-      ],
-      [
-        "fix-in-order-of-consequence",
-        "Fix in order of consequence"
-      ],
-      [
-        "replace-the-cause-not-the-symptom",
-        "Replace the cause, not the symptom"
-      ],
-      [
-        "show-the-difference",
-        "Show the difference"
-      ]
-    ]
-  },
-  {
-    "slug": "library/anti-slop-rules",
-    "title": "Avoid unconsidered defaults and AI slop",
-    "group": "Quality",
-    "description": "Load when choosing a visual direction, whenever output risks looking generic, and as a mandatory pre-ship gate before finishing.",
-    "file": "skills/design-skill/references/anti-slop-rules.md",
-    "sections": [
-      [
-        "reject-default-purple-and-blue-ai-slop",
-        "Reject default purple-and-blue AI slop"
-      ],
-      [
-        "reject-random-rainbow-decoration",
-        "Reject random rainbow decoration"
-      ],
-      [
-        "notice-the-second-generation-defaults",
-        "Notice the second-generation defaults"
-      ],
-      [
-        "show-something-true",
-        "Show something true"
-      ],
-      [
-        "earn-the-decoration",
-        "Earn the decoration"
-      ],
-      [
-        "mandatory-pre-ship-reject-gate",
-        "Mandatory pre-ship reject gate"
-      ]
-    ]
-  },
-  {
-    "slug": "library/verification",
-    "title": "Verify rendered results",
-    "group": "Quality",
-    "description": "Load before reporting work as done: rendered checks, measurement and honest evidence.",
-    "file": "skills/design-skill/references/verification.md",
-    "sections": [
-      [
-        "the-checker",
-        "The checker"
-      ],
-      [
-        "beyond-the-script",
-        "Beyond the script"
-      ]
-    ]
-  },
-  {
-    "slug": "library/audit-rubric",
-    "title": "Audit rubric",
-    "group": "Quality",
-    "description": "Load for /design-skill audit, design reviews, pre-launch checks and \"why does this look off?\" questions.",
-    "file": "skills/design-skill/references/audit-rubric.md",
-    "sections": [
-      [
-        "1-how-to-audit",
-        "1. How to audit"
-      ],
-      [
-        "2-what-to-score",
-        "2. What to score"
-      ],
-      [
-        "3-severity",
-        "3. Severity"
-      ],
-      [
-        "4-report-format",
-        "4. Report format"
-      ],
-      [
-        "5-quick-triage-five-minute-pass",
-        "5. Quick triage (five-minute pass)"
-      ]
-    ]
-  },
-  {
     "slug": "library/check-ui",
     "title": "check-ui.mjs",
-    "group": "Quality",
+    "group": "Rendered checks",
+    "layer": "verify",
     "description": "The checker: scans source for generated-look tells and measures contrast, overflow, focus and names on the rendered page.",
     "file": "skills/design-skill/scripts/check-ui.mjs",
-    "sections": [
-      [
-        "how-to-use",
-        "How to use"
-      ],
-      [
-        "source",
-        "Source"
-      ]
-    ]
-  },
-  {
-    "slug": "library/starter-css",
-    "title": "starter.css",
-    "group": "CSS kits",
-    "description": "Landing-page kit: tokens, header, hero, frames, bento, pricing, FAQ, footer and twelve direction presets.",
-    "file": "skills/design-skill/assets/starter.css",
-    "sections": [
-      [
-        "how-to-use",
-        "How to use"
-      ],
-      [
-        "source",
-        "Source"
-      ]
-    ]
-  },
-  {
-    "slug": "library/product-css",
-    "title": "product.css",
-    "group": "CSS kits",
-    "description": "Product kit: app shell, forms, tables, badges, alerts, tabs, dialogs, toasts, density modes and dark tokens.",
-    "file": "skills/design-skill/assets/product.css",
     "sections": [
       [
         "how-to-use",

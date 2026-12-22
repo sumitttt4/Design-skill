@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Plus } from "lucide-react";
+import { LayerKey } from "./layer-key";
 
 const layers = [
   {
@@ -193,10 +194,7 @@ export function SkillStack() {
               aria-controls={`layer-${layer.id}`}
               onClick={() => setActive(i)}
             >
-              <svg className="stack-key" viewBox="0 0 28 16" aria-hidden="true">
-                <path d="M0 6.5v3L14 16l14-6.5v-3L14 13Z" />
-                <path d="M14 0l14 6.5L14 13 0 6.5Z" />
-              </svg>
+              <LayerKey />
               {layer.title}
               <Plus size={20} strokeWidth={1.6} aria-hidden="true" />
             </button>

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { groupId, libraryGroups, libraryIndex, libraryPages } from "../navigation";
+import { LayerKey } from "../../components/layer-key";
+import { groupId, layerOf, libraryGroups, libraryIndex, libraryPages } from "../navigation";
 
 export const metadata: Metadata = {
   title: libraryIndex.title,
@@ -14,21 +15,22 @@ export default function Library() {
     <>
       <section className="doc-section">
         <p>
-          Design Skill is {libraryPages.length} files: one entry point, focused
-          references and two CSS kits. Your assistant loads only the ones a task
-          needs; every page below is generated from the installed source, so
-          the site and the skill never drift apart.
+          {libraryPages.length} files in five layers. An assistant starts at SKILL.md,
+          reads the few guides that fit the task, and ends every visual task with
+          the reject gate and verification. These pages are generated from the
+          installed files.
         </p>
       </section>
       {libraryGroups.map((group) => (
-        <section id={groupId(group)} className="doc-section" key={group}>
+        <section id={groupId(group)} className="doc-section doc-layer" data-layer={layerOf(group)} key={group}>
           <h2>
             <a href={"#" + groupId(group)}>
+              <LayerKey />
               {group}
               <span aria-hidden="true">#</span>
             </a>
           </h2>
-          <div className="doc-link-grid">
+          <div className="doc-rows">
             {libraryPages
               .filter((x) => x.group === group)
               .map((x) => (

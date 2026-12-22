@@ -1,4 +1,5 @@
 import { DocsFrame } from "../components/docs-frame";
+import "./docs.css";
 export default function DocsLayout({
   children,
 }: {

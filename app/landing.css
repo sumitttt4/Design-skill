@@ -1,242 +1,4 @@
-/* Landing and /llms: printed-paper ground, a band of blue light, night sections.
-   Light and dark token blocks are read by scripts/check-contrast.py; keep text colors as opaque hex. */
-body:has(.landing) {
-  --l-bg: #efeeea;
-  --l-fg: #05080f;
-  --l-muted: #4d5059;
-  --l-raised: #e5e4df;
-  --l-card: #f8f7f4;
-  --l-line: rgba(5, 8, 15, 0.16);
-  --l-strong: rgba(5, 8, 15, 0.42);
-  --l-accent: #1238d6;
-  --l-action: #1238d6;
-  --l-action-hover: #0b27a3;
-  --l-on-action: #ffffff;
-  --l-signal: #a53306;
-  --l-cobalt: #1238d6;
-  --l-cobalt-bg: rgba(18, 56, 214, 0.09);
-  --l-ok: #0a5c44;
-  --l-ok-bg: rgba(10, 92, 68, 0.1);
-  --l-fail: #a81f16;
-  --l-fail-bg: rgba(168, 31, 22, 0.08);
-  --l-display-font: "Archivo Variable", system-ui, -apple-system, sans-serif;
-  --l-font: "Archivo Variable", system-ui, -apple-system, sans-serif;
-  --l-num-font: "Archivo Variable", system-ui, -apple-system, sans-serif;
-  --l-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --l-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --l-shadow-hero: 0 40px 90px -30px rgba(0, 0, 0, 0.7);
-  --l-gutter: max(32px, calc((100vw - 1140px) / 2));
-  --l-band: linear-gradient(#0a1690, #0f3fd0 30%, #2b8be2 56%, #a9d5ee 76%, transparent);
-  --l-press-hi: rgba(255, 255, 255, 0.85);
-  --l-press-lo: rgba(5, 8, 15, 0.3);
-  /* Shown at its drawn size: scaling the tile leaves rough and smooth patches. */
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.16 0 0 0 -.062'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23g)'/%3E%3C/svg%3E");
-  --grain-night: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.1 0 0 0 -.039'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23g)'/%3E%3C/svg%3E");
-  background: var(--grain), var(--l-bg);
-  color: var(--l-fg);
-  font-family: var(--l-font);
-  caret-color: var(--l-accent);
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-:root[data-theme="dark"] body:has(.landing) {
-  --l-bg: #101216;
-  --l-fg: #eceef2;
-  --l-muted: #a2a7b2;
-  --l-raised: #1b1e24;
-  --l-card: #15181d;
-  --l-line: rgba(236, 238, 242, 0.15);
-  --l-strong: rgba(236, 238, 242, 0.38);
-  --l-accent: #8fb4ff;
-  --l-action: #1f50f0;
-  --l-action-hover: #3a66f5;
-  --l-on-action: #ffffff;
-  --l-signal: #ff8a5c;
-  --l-cobalt: #8fb4ff;
-  --l-cobalt-bg: rgba(80, 130, 255, 0.16);
-  --l-ok: #62d3ad;
-  --l-ok-bg: rgba(98, 211, 173, 0.13);
-  --l-fail: #ff9a8f;
-  --l-fail-bg: rgba(255, 154, 143, 0.12);
-  --l-band: linear-gradient(#0a1690, #1147dc 32%, #2380dd 56%, rgba(80, 160, 230, 0.35) 78%, transparent);
-  --grain: var(--grain-night);
-  --l-press-hi: rgba(255, 255, 255, 0.13);
-  --l-press-lo: rgba(0, 0, 0, 0.9);
-}
-/* The same dark in both themes: the hero panel, the workflow and the install panel. */
-.landing .l-night {
-  --l-bg: #04070d;
-  --l-fg: #d9e9ff;
-  --l-muted: #93a5c0;
-  --l-raised: #0e141f;
-  --l-card: #080c15;
-  --l-line: rgba(190, 220, 255, 0.2);
-  --l-strong: rgba(190, 220, 255, 0.45);
-  --l-accent: #8fc2ff;
-  --l-action: #1f50f0;
-  --l-action-hover: #3a66f5;
-  --l-on-action: #ffffff;
-  --l-signal: #ff8a5c;
-  --l-cobalt: #8fc2ff;
-  --l-cobalt-bg: rgba(80, 140, 255, 0.16);
-  --l-ok: #62d3ad;
-  --l-ok-bg: rgba(98, 211, 173, 0.13);
-  background: var(--grain-night), var(--l-bg);
-  color: var(--l-fg);
-}
-
-body:has(.landing) ::selection {
-  background: var(--l-action);
-  color: var(--l-on-action);
-}
-body:has(.landing) a:focus-visible,
-body:has(.landing) button:focus-visible,
-body:has(.landing) summary:focus-visible {
-  outline: 2px solid var(--l-accent);
-  outline-offset: 3px;
-}
-
-/* Small uppercase type is Archivo's own narrow width, used for controls and column labels only. */
-.l-btn,
-.l-cap,
-body:has(.landing) .site-header nav a,
-body:has(.landing) .github-link,
-.footer-end {
-  font-family: var(--l-font);
-  font-size: 14px;
-  font-weight: 500;
-  font-stretch: 82%;
-  line-height: 1.2;
-  letter-spacing: 0.005em;
-  text-transform: uppercase;
-}
-
-/* Header: links left, mark centred */
-body:has(.landing) .site-header {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  height: 68px;
-  padding: 0 var(--l-gutter);
-  background: var(--grain), var(--l-bg);
-  border-bottom: 0;
-}
-body:has(.landing) .site-header nav {
-  order: -1;
-  margin: 0;
-  gap: 26px;
-}
-body:has(.landing) .site-header nav a:hover {
-  color: var(--l-accent);
-}
-body:has(.landing) .site-header .brand {
-  color: var(--l-fg);
-}
-body:has(.landing) .header-end {
-  justify-self: end;
-}
-body:has(.landing) .github-link {
-  min-height: 38px;
-  padding: 0 11px;
-  border-color: var(--l-strong);
-  border-radius: 0;
-  color: var(--l-fg);
-  font-variant-numeric: tabular-nums;
-}
-body:has(.landing) .github-link:hover {
-  background: var(--l-card);
-}
-body:has(.landing) .gh-stars {
-  padding: 0;
-  background: none;
-  color: inherit;
-}
-body:has(.landing) .gh-stars svg {
-  color: var(--l-signal);
-  fill: currentColor;
-}
-body:has(.landing) .theme-toggle {
-  width: 38px;
-  height: 38px;
-  border-color: var(--l-strong);
-  border-radius: 0;
-  color: var(--l-fg);
-}
-
-/* Band of light under the header, with the paper's grain printed over it */
-.l-band {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 190px;
-  overflow: hidden;
-  mask-image: linear-gradient(#000 55%, transparent);
-  pointer-events: none;
-  z-index: -1;
-}
-.l-band::before {
-  content: "";
-  position: absolute;
-  inset: -34px -24px 10px;
-  background: var(--l-band);
-  filter: blur(13px);
-}
-.l-band::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--grain-night);
-}
-
-/* Horizon: a lit edge rising behind the product window */
-.l-horizon {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  z-index: -1;
-  pointer-events: none;
-}
-.l-horizon::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: var(--rise, 84px);
-  width: max(2100px, 150vw);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  translate: -50% 0;
-  background: #04070d;
-  box-shadow:
-    0 -2px 5px #e2f3ff,
-    0 -7px 22px #57aeff,
-    0 -22px 70px #1552f0,
-    0 -60px 150px rgba(14, 50, 214, 0.75),
-    inset 0 34px 90px -20px rgba(41, 118, 255, 0.75);
-}
-.l-horizon::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--grain-night);
-}
-.l-horizon svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  color: #8fc2ff;
-  opacity: 0.32;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .l-horizon::before {
-    animation: l-rise 1.5s var(--l-ease-out) both;
-  }
-  @keyframes l-rise {
-    from {
-      transform: translateY(90px);
-      opacity: 0.3;
-    }
-  }
-}
-
+/* Landing and /llms. The ground, header and layer colours come from paper.css. */
 .landing h1,
 .landing h2,
 .landing h3,
@@ -260,13 +22,6 @@ body:has(.landing) .theme-toggle {
   font-size: clamp(32px, 3.2vw, 44px);
   line-height: 1;
   letter-spacing: -0.045em;
-}
-.l-btn-primary {
-  background: var(--l-action);
-  color: var(--l-on-action);
-}
-.l-btn-primary:hover {
-  background: var(--l-action-hover);
 }
 
 .l-hero {
@@ -354,191 +109,12 @@ body:has(.landing) .theme-toggle {
   text-align: center;
 }
 
-/* Footer: the name pressed into the paper */
-body:has(.landing) .site-footer {
-  display: block;
-  padding: 64px var(--l-gutter) 24px;
-  border-top: 0;
-  background: none;
-  overflow: hidden;
-}
-.site-footer .footer-title {
-  width: min(1140px, 100%);
-  margin: 0 auto 20px;
-  font-size: 24px;
-  font-weight: 450;
-  letter-spacing: -0.04em;
-}
-.footer-projects {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-  width: min(1140px, 100%);
-  margin: 0 auto;
-  padding: 0;
-  list-style: none;
-}
-.footer-projects a {
-  display: block;
-  text-decoration: none;
-}
-.footer-projects img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 2 / 1;
-  object-fit: cover;
-  object-position: top;
-  border: 1px solid var(--l-strong);
-  transition: transform 260ms var(--l-ease-out);
-}
-.footer-projects strong {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 12px;
-  font-size: 18px;
-  font-weight: 500;
-  letter-spacing: -0.032em;
-}
-.footer-projects strong svg {
-  transition: transform 200ms var(--l-ease-out);
-}
-.footer-projects span {
-  display: block;
-  margin-top: 2px;
-  font-size: 14.5px;
-  line-height: 1.5;
-  color: var(--l-muted);
-}
-@media (hover: hover) {
-  .footer-projects a:hover img {
-    transform: translateY(-4px);
-  }
-  .footer-projects a:hover strong svg {
-    transform: translate(2px, -2px);
-  }
-}
-body:has(.landing) .site-footer .footer-word {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.1em;
-  margin: 52px 0 40px;
-  color: color-mix(in srgb, var(--l-bg) 94%, #05080f);
-  font-size: min(13.4vw, 150px);
-  font-weight: 560;
-  line-height: 0.95;
-  letter-spacing: -0.06em;
-  white-space: nowrap;
-  filter: drop-shadow(0 1.5px 0.6px var(--l-press-hi)) drop-shadow(0 -1.5px 1px var(--l-press-lo));
-  user-select: none;
-}
-.footer-word .mark {
-  width: 0.84em;
-  height: 0.84em;
-}
-.footer-end,
-.footer-end nav {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 26px;
-}
-.footer-end {
-  justify-content: space-between;
-  color: var(--l-muted);
-}
-.site-footer .footer-end span a {
-  display: inline;
-}
-.footer-end nav a {
-  color: var(--l-fg);
-  text-decoration: none;
-}
-.footer-end nav a:hover {
-  color: var(--l-accent);
-}
-
 .landing {
   overflow-x: clip;
 }
 .l-wrap {
   width: min(1120px, calc(100% - 96px));
   margin-inline: auto;
-}
-
-/* Tactile controls (Apple instant press + Emil exponential ease-out) */
-.l-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  height: 40px;
-  padding: 0 18px;
-  border: 1px solid transparent;
-  font: 500 14px/1 var(--l-font);
-  letter-spacing: -0.005em;
-  white-space: nowrap;
-  text-decoration: none;
-  cursor: pointer;
-  transition:
-    background-color 160ms var(--l-ease-out),
-    border-color 160ms var(--l-ease-out),
-    color 160ms var(--l-ease-out),
-    transform 110ms var(--l-ease-out);
-}
-.l-btn:active {
-  transform: scale(0.975);
-}
-.l-btn-secondary {
-  background: var(--l-card);
-  border-color: var(--l-line);
-  color: var(--l-fg);
-}
-.l-btn-secondary:hover {
-  background: var(--l-raised);
-  border-color: var(--l-strong);
-}
-.l-btn-lg {
-  height: 44px;
-  padding: 0 20px;
-  font-size: 14.5px;
-}
-
-.copy-inline {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  height: 44px;
-  padding: 0 14px;
-  border: 1px solid var(--l-line);
-  background: var(--l-card);
-  color: var(--l-fg);
-  font-size: 13.5px;
-  transition:
-    border-color 160ms var(--l-ease-out),
-    background-color 160ms var(--l-ease-out),
-    transform 110ms var(--l-ease-out);
-}
-.copy-inline:hover {
-  border-color: var(--l-strong);
-  background: var(--l-raised);
-}
-.copy-inline:active {
-  transform: scale(0.98);
-}
-.copy-prompt,
-.copy-icon {
-  color: var(--l-muted);
-  display: inline-flex;
-  align-items: center;
-}
-.copy-inline code {
-  font-family: var(--l-mono);
-  font-size: 13px;
-  background: none;
-  padding: 0;
 }
 
 /* 1. Editorial Asymmetric Hero */
@@ -1219,31 +795,6 @@ body:has(.landing) .site-footer .footer-word {
   }
 }
 /* One colour per layer, shared by its plate and its marker in the list. */
-[data-layer="contract"] {
-  --plate: #ff5f33;
-  --plate-side: #c43a14;
-  --plate-ink: #2b0a02;
-}
-[data-layer="direction"] {
-  --plate: #ffbe3d;
-  --plate-side: #cc8a0c;
-  --plate-ink: #2e1c00;
-}
-[data-layer="craft"] {
-  --plate: #1f50f0;
-  --plate-side: #0a2496;
-  --plate-ink: #ffffff;
-}
-[data-layer="states"] {
-  --plate: #ffa9c4;
-  --plate-side: #d66f91;
-  --plate-ink: #3a0619;
-}
-[data-layer="verify"] {
-  --plate: #2fb37c;
-  --plate-side: #17774f;
-  --plate-ink: #02261a;
-}
 .plate-face {
   fill: var(--plate);
 }
@@ -1290,12 +841,6 @@ body:has(.landing) .site-footer .footer-word {
   flex-shrink: 0;
   width: 28px;
   height: 16px;
-}
-.stack-key path:first-child {
-  fill: var(--plate-side);
-}
-.stack-key path:last-child {
-  fill: var(--plate);
 }
 .stack-list button > svg:last-child {
   flex-shrink: 0;
@@ -2024,15 +1569,6 @@ body:has(.landing) .site-footer .footer-word {
     padding: 0 6px;
     font-size: 11px;
   }
-  .copy-inline {
-    width: 100%;
-    justify-content: space-between;
-  }
-  .copy-inline code {
-    font-size: 12px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
 }
 
 /* Square, printed variants of the older component styles */
@@ -2046,14 +1582,6 @@ body:has(.landing) .site-footer .footer-word {
 .l-hero-grid {
   align-items: end;
 }
-.copy-inline {
-  border-color: var(--l-strong);
-}
-.l-btn {
-  height: 44px;
-  font-size: 15px;
-}
-.l-btn-secondary,
 .l-cta .l-btn-secondary {
   background: transparent;
   border-color: var(--l-strong);
@@ -2119,9 +1647,6 @@ body:has(.landing) .site-footer .footer-word {
   .l-hero {
     padding-top: 170px;
   }
-  body:has(.landing) .site-header nav .how-link {
-    display: none;
-  }
   .l-section {
     padding: 88px 0;
   }
@@ -2141,27 +1666,8 @@ body:has(.landing) .site-footer .footer-word {
   }
 }
 @media (max-width: 640px) {
-  body:has(.landing) {
-    --l-gutter: 18px;
-  }
   .l-wrap {
     width: calc(100% - 36px);
-  }
-  body:has(.landing) .site-header nav {
-    gap: 16px;
-  }
-  body:has(.landing) .site-header .brand strong {
-    display: none;
-  }
-  body:has(.landing) .github-link {
-    font-size: 0;
-    gap: 0;
-  }
-  body:has(.landing) .gh-stars {
-    font-size: 14px;
-  }
-  .l-band {
-    height: 140px;
   }
   .l-hero {
     padding-top: 128px;
@@ -2183,9 +1689,6 @@ body:has(.landing) .site-footer .footer-word {
   }
   .l-hero-panel .l-horizon {
     --rise: 48px;
-  }
-  .l-horizon::before {
-    width: 1100px;
   }
   .ds-win-finishes {
     margin-left: 0;
@@ -2245,18 +1748,5 @@ body:has(.landing) .site-footer .footer-word {
   }
   .l-cta {
     padding: 88px 0 150px;
-  }
-  .footer-projects {
-    grid-template-columns: 1fr;
-    gap: 36px;
-  }
-  .footer-end {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
-  }
-  body:has(.landing) .site-footer .footer-word {
-    margin: 56px 0 44px;
-    filter: drop-shadow(0 0.75px 0.3px var(--l-press-hi)) drop-shadow(0 -0.75px 0.5px var(--l-press-lo));
   }
 }

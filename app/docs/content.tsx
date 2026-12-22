@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen, Download, Info, Terminal } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { CopyCode } from "../components/controls";
 import { FileExplorer } from "../components/file-explorer";
 import files from "../generated/skill-files.json";
@@ -27,7 +27,7 @@ function Section({
 function Note({ children }: { children: React.ReactNode }) {
   return (
     <div className="doc-callout">
-      <Info size={17} />
+      <strong>Note</strong>
       <div>{children}</div>
     </div>
   );
@@ -88,15 +88,13 @@ export function DocContent({ slug }: { slug: string }) {
             </dl>
           </Section>
           <Section id="next-steps" title="Start building">
-            <div className="doc-link-grid">
+            <div className="doc-rows">
               <Link href="/docs/installation">
-                <Download size={19} />
                 <strong>Install Design Skill</strong>
                 <span>Add the skill to your assistant.</span>
                 <ArrowRight size={16} />
               </Link>
               <Link href="/docs/workflow">
-                <BookOpen size={19} />
                 <strong>Learn the workflow</strong>
                 <span>From a brief to a verified interface.</span>
                 <ArrowRight size={16} />

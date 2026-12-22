@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "@fontsource-variable/archivo/wdth.css";
 import "./globals.css";
+import "./paper.css";
 
 const siteUrl = "https://designskill.site";
 

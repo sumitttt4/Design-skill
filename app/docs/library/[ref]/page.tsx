@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { FileCode2 } from "lucide-react";
 import library from "../../../generated/library.json";
 
 type Entry = { slug: string; title: string; description: string; file: string; html: string };
@@ -51,13 +50,6 @@ export default async function LibraryPage({ params }: { params: Promise<{ ref: s
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
       />
-      <a
-        className="doc-source-link"
-        href={`https://github.com/sumitttt4/Design-skill/blob/main/${page.file}`}
-      >
-        <FileCode2 size={14} aria-hidden="true" />
-        <code>{page.file}</code>
-      </a>
       <div className="doc-section doc-md" dangerouslySetInnerHTML={{ __html: page.html }} />
     </>
   );

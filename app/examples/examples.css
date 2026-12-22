@@ -5,18 +5,18 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  min-height: 40px;
-  padding: 6px 20px;
-  background: #0b0b0c;
-  color: #c9cbd1;
-  font: 12.5px/1.4 var(--sans);
+  min-height: 44px;
+  padding: 4px 20px;
+  background: #04070d;
+  color: #93a5c0;
+  font: 14px/1.4 var(--sans);
 }
 .ex-bar a {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: 32px;
-  color: #fff;
+  gap: 8px;
+  min-height: 36px;
+  color: #d9e9ff;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -28,55 +28,43 @@
   text-align: center;
 }
 .ex-bar b {
-  color: #fff;
+  color: #d9e9ff;
   font-weight: 500;
 }
+/* paper-panel supplies the ground and tokens */
 .ex-notes {
-  background: #f4f4f1;
-  color: #16171a;
-  padding: 88px 24px;
-  font-family: var(--sans);
-  border-top: 1px solid #e2e2dd;
-}
-.ex-notes-inner {
-  max-width: 860px;
-  margin: 0 auto;
-}
-.ex-notes-kicker {
-  font: 500 12px/1 ui-monospace, SFMono-Regular, Consolas, monospace;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #1f49d6;
+  padding: 88px var(--l-gutter);
+  font-size: 16px;
+  line-height: 1.6;
 }
 .ex-notes h2 {
-  margin: 14px 0 10px;
-  font: 500 2.4rem/1.05 var(--sans);
-  letter-spacing: -0.04em;
+  font-family: var(--l-font);
+  font-size: clamp(32px, 3.2vw, 44px);
+  font-weight: 420;
+  line-height: 1;
+  letter-spacing: -0.045em;
 }
 .ex-notes-lede {
-  color: #55585f;
-  margin: 0 0 36px;
+  max-width: 58ch;
+  margin: 16px 0 36px;
+  color: var(--l-muted);
 }
 .ex-notes dl {
   margin: 0;
-  border-top: 1px solid #16171a;
+  border-bottom: 1px solid var(--l-line);
 }
 .ex-notes dl > div {
   display: grid;
-  grid-template-columns: 200px 1fr;
+  grid-template-columns: 220px minmax(0, 72ch);
   gap: 24px;
-  padding: 16px 0;
-  border-bottom: 1px solid #deded8;
+  padding: 15px 0;
+  border-top: 1px solid var(--l-line);
 }
 .ex-notes dt {
-  font: 500 12px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: #55585f;
+  font-weight: 560;
 }
 .ex-notes dd {
   margin: 0;
-  font-size: 0.98rem;
 }
 .ex-notes ul {
   margin: 0;
@@ -88,14 +76,12 @@
 .ex-notes-files {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 4px 20px;
 }
 .ex-notes-files code {
-  font-size: 0.8rem;
-  padding: 3px 8px;
-  border-radius: 5px;
-  background: #e6ebf7;
-  color: #1c2f5c;
+  padding: 0;
+  background: none;
+  font: 14px/1.6 var(--l-mono);
 }
 .ex-notes-back {
   display: inline-flex;
@@ -103,8 +89,8 @@
   gap: 8px;
   min-height: 44px;
   margin-top: 28px;
+  color: var(--l-accent);
   font-weight: 500;
-  color: #1f49d6;
 }
 @media (max-width: 700px) {
   .ex-bar span {
@@ -114,13 +100,10 @@
     justify-content: space-between;
   }
   .ex-notes {
-    padding: 64px 18px;
-  }
-  .ex-notes h2 {
-    font-size: 2rem;
+    padding-block: 64px;
   }
   .ex-notes dl > div {
     grid-template-columns: 1fr;
-    gap: 6px;
+    gap: 4px;
   }
 }

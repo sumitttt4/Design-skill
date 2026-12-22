@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { Mark } from "../components/shell";
 import { getExample } from "./data";
 import "./examples.css";
 export function ExampleBar({ slug }: { slug: string }) {
@@ -7,7 +8,7 @@ export function ExampleBar({ slug }: { slug: string }) {
   return (
     <div className="ex-bar">
       <Link href="/#examples">
-        <ArrowLeft size={14} /> Design Skill
+        <Mark size={18} /> Design Skill
       </Link>
       <span>
         Example built with Design Skill · <b>{e.name}</b> is a fictional product
@@ -28,9 +29,8 @@ export function DesignNotes({ slug }: { slug: string }) {
     ["Visual", e.visual],
   ];
   return (
-    <section id="design-notes" className="ex-notes" aria-labelledby="notes-title">
+    <section id="design-notes" className="ex-notes paper-panel" aria-labelledby="notes-title">
       <div className="ex-notes-inner">
-        <span className="ex-notes-kicker">Built with Design Skill</span>
         <h2 id="notes-title">Design notes</h2>
         <p className="ex-notes-lede">
           The decisions behind this page, following the Design Skill workflow and its

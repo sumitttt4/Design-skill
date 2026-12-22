@@ -44,15 +44,15 @@ export function Header({
             Glaze UI <ArrowUpRight size={13} aria-hidden="true" />
           </a>
         </nav>
-        {search}
         <div className="header-end">
+          {search}
           <a
             className="github-link"
             href="https://github.com/sumitttt4/Design-skill"
             target="_blank"
             rel="noopener noreferrer"
           >
-            GitHub <GitHubStars />
+            <span className="gh-label">GitHub</span> <GitHubStars />
           </a>
           <ThemeControl />
         </div>

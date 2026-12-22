@@ -16,7 +16,7 @@
   max-width: 58ch;
   margin: 20px 0 40px;
   color: var(--l-muted);
-  font-size: 17px;
+  font-size: 18px;
   line-height: 1.55;
 }
 .dg-intro code,
@@ -86,7 +86,7 @@
 .dg-bar .g-logo {
   font-family: var(--g-display);
   text-transform: var(--g-display-case);
-  font-size: 17px;
+  font-size: 18px;
 }
 /* Demo visuals. Everything about layout comes from starter.css. */
 .dg-sample .g-wrap {

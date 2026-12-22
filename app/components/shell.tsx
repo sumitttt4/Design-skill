@@ -20,9 +20,11 @@ export function Brand() {
 }
 export function Header({
   docs = false,
+  page = docs ? "docs" : undefined,
   search,
 }: {
   docs?: boolean;
+  page?: "docs" | "blog";
   search?: React.ReactNode;
 }) {
   return (
@@ -37,8 +39,11 @@ export function Header({
           <Link href="/#workflow" className="how-link">
             How it works
           </Link>
-          <Link href="/docs" aria-current={docs ? "page" : undefined}>
+          <Link href="/docs" aria-current={page === "docs" ? "page" : undefined}>
             Docs
+          </Link>
+          <Link href="/blog" aria-current={page === "blog" ? "page" : undefined}>
+            Blog
           </Link>
           <a href="https://glazeui.xyz" className="how-link" target="_blank" rel="noopener noreferrer">
             Glaze UI <ArrowUpRight size={13} aria-hidden="true" />
@@ -108,6 +113,7 @@ export function Footer() {
         </span>
         <nav aria-label="Footer">
           <Link href="/docs">Docs</Link>
+          <Link href="/blog">Blog</Link>
           <Link href="/examples/directions">Directions</Link>
           <Link href="/llms">llms.txt</Link>
           <a href="https://glazeui.xyz">Glaze UI</a>

@@ -1,3 +1,4 @@
+import { posts } from "../blog/posts";
 import { groupId, libraryGroups, libraryPages } from "../docs/navigation";
 
 export const dynamic = "force-static";
@@ -39,6 +40,10 @@ export function GET() {
         .map((p) => `- [${p.title}](${raw}${p.file}): ${p.description} Docs: ${site}/docs/${p.slug}`),
       "",
     ]),
+    "## Blog",
+    "",
+    ...posts.map((p) => `- [${p.title}](${site}/blog/${p.slug}): ${p.description}`),
+    "",
     "## Ecosystem and optional links",
     "",
     `- [Skill library index](${site}/docs/library#${groupId(libraryGroups[0])}): every skill file rendered as searchable documentation`,

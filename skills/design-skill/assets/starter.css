@@ -903,6 +903,7 @@
   --g-radius-lg: 12px;
 }
 .g[data-direction="dark-technical"] .g-hero {
+  padding-bottom: 72px;
   border-bottom: 1px solid var(--g-line);
 }
 .g[data-direction="dark-technical"] .g-pill,

@@ -21,8 +21,8 @@ for path,page in pages.items():
   if u.scheme or u.netloc:continue
   target=root/unquote(u.path.lstrip('/')) if u.path.startswith('/') else path.parent/unquote(u.path)
   if not u.path:target=path
-  if target.is_dir():target=target/'index.html'
-  if not target.is_file() and target.suffix=='':target=target/'index.html'
+  if target==root:target=root/'index.html'
+  if not target.is_file() and Path(str(target)+'.html').is_file():target=Path(str(target)+'.html')
   count+=1
   if not target.is_file():errors.append(f'{path.relative_to(root)}: missing {url}')
   elif u.fragment and target in pages and unquote(u.fragment) not in pages[target].ids:errors.append(f'{path.relative_to(root)}: missing anchor {url}')

@@ -112,7 +112,7 @@ const headingId = (text) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 function linkFor(href, from) {
-  if (/^[a-z]+:|^#/.test(href)) return href;
+  if (/^[a-z]+:|^[#/]/.test(href)) return href;
   const [target, hash] = href.split("#");
   const resolved = path.posix.normalize(path.posix.join(path.posix.dirname(from), target));
   const file = path.posix.basename(resolved);
@@ -200,7 +200,32 @@ for (const [group, layer, list] of [...groups, ["More references", "craft", []]]
     library.push({ ...entry, html });
   }
 }
+// Blog posts: content/blog/*.md, newest first. `order` below breaks ties on the same day.
+const order = [
+  "we-audited-our-own-design-skill",
+  "stop-ai-agents-making-generic-ui",
+  "design-md-keep-your-fonts",
+  "design-skills-explained",
+  "css-paper-grain",
+  "box-shadow-glow-seams",
+  "ui-checklist-before-you-ship",
+];
+const blogDir = path.join(root, "content/blog");
+const posts = [];
+for (const name of (await readdir(blogDir)).filter((n) => n.endsWith(".md"))) {
+  const text = await readFile(path.join(blogDir, name), "utf8");
+  const [, front, body] = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
+  const meta = Object.fromEntries(
+    front.split(/\r?\n/).map((line) => [line.slice(0, line.indexOf(":")), line.slice(line.indexOf(":") + 1).trim().replace(/^"(.*)"$/, "$1")]),
+  );
+  for (const key of ["title", "description", "date", "topic"]) if (!meta[key]) throw new Error(`${name}: missing ${key}`);
+  const { html, sections } = render({ name: `content/blog/${name}`, text: body });
+  const words = body.replace(/```[\s\S]*?```/g, "").split(/\s+/).length;
+  posts.push({ slug: name.replace(/\.md$/, ""), ...meta, minutes: Math.max(1, Math.round(words / 220)), sections, html });
+}
+posts.sort((a, b) => b.date.localeCompare(a.date) || order.indexOf(a.slug) - order.indexOf(b.slug));
 await mkdir(path.join(root, "app/generated"), { recursive: true });
+await writeFile(path.join(root, "app/generated/blog.json"), JSON.stringify(posts) + "\n");
 await writeFile(
   path.join(root, "app/generated/skill-files.json"),
   JSON.stringify(files, null, 2) + "\n",
@@ -214,5 +239,5 @@ await writeFile(
   JSON.stringify(library) + "\n",
 );
 console.log(
-  `Prepared ${files.length} source files and ${library.length} library pages for the docs.`,
+  `Prepared ${files.length} source files and ${library.length} library pages and ${posts.length} posts.`,
 );

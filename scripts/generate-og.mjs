@@ -1,8 +1,9 @@
 // Render the social card from scripts/og/card.html: the headline over
-// the landing page's horizon. Run after `npm install`: node scripts/generate-og.mjs
+// the landing page's horizon,
+// plus one card per blog post. Run after `npm install`: node scripts/generate-og.mjs
 import { createRequire } from "node:module";
 import { createServer } from "node:http";
-import { readFile } from "node:fs/promises";
+import { mkdir, readFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 const { chromium } = createRequire(import.meta.url)("playwright");
@@ -21,15 +22,19 @@ const server = createServer(async (req, res) => {
 }).listen(0, "127.0.0.1");
 await new Promise((r) => server.once("listening", r));
 const { port } = server.address();
-const out = join(root, "public/og.png");
+const posts = JSON.parse(await readFile(join(root, "app/generated/blog.json"), "utf8"));
+const cards = [["public/og.png", ""], ...posts.map((p) => [`public/blog/og/${p.slug}.png`, `?title=${encodeURIComponent(p.title)}`])];
+await mkdir(join(root, "public/blog/og"), { recursive: true });
 const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
 page.on("pageerror", (e) => console.error(e));
-await page.goto(`http://127.0.0.1:${port}/scripts/og/card.html`);
-await page.evaluate(() => document.fonts.ready);
-await page.waitForSelector("body[data-ready]");
-await page.waitForTimeout(300);
-await page.screenshot({ path: out });
+for (const [file, query] of cards) {
+  await page.goto(`http://127.0.0.1:${port}/scripts/og/card.html${query}`);
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForSelector("body[data-ready]");
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: join(root, file) });
+  console.log("wrote", file);
+}
 await browser.close();
 server.close();
-console.log("wrote", out);

@@ -1,8 +1,6 @@
-<a href="https://designskill.site/video/design-skill-launch.mp4"><img src=".github/media/launch-video.webp" alt="The launch video: install Design Skill, ask for a page, see three sample sites and thirteen directions, watch the checker find eight failures, then gold sand fills the name" width="100%"></a>
+<a href="https://designskill.site"><img src=".github/media/design-skill.jpg" alt="Design Skill, the name filled with gold sand. Real interface craft for coding agents." width="100%"></a>
 
 <p align="center">
-  <b>Real interface craft for coding agents.</b><br>
-  <a href="https://designskill.site/video/design-skill-launch.mp4">Watch the launch video with sound (36 seconds)</a> ·
   <a href="https://designskill.site">Website</a> ·
   <a href="https://designskill.site/docs">Docs</a> ·
   <a href="https://designskill.site/examples/directions">13 directions</a> ·

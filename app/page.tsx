@@ -3,7 +3,6 @@ import { ArrowUpRight } from "lucide-react";
 import { Header, Footer } from "./components/shell";
 import { CopyCode, CopyInline } from "./components/controls";
 import { BeforeAfter } from "./components/before-after";
-import { DitherCard } from "./components/dither-card";
 import { SkillStack } from "./components/skill-stack";
 import { SkillWindow } from "./components/skill-window";
 import { examples } from "./examples/data";
@@ -82,32 +81,23 @@ const structuredData = {
   ],
 };
 
-const pillars = [
-  {
-    title: "Selective context",
-    detail:
-      "SKILL.md routes each task to one to four guides, plus the two it always reads, so most of the library stays out of context.",
-    meta: "1 to 4 guides per task",
-  },
-  {
-    title: "Paired with Glaze UI",
-    detail:
-      "On new React projects it can use 160+ free shadcn/ui components in Normal, Glass, Frost and Aurora finishes.",
-    meta: "glazeui.xyz",
-    href: "https://glazeui.xyz",
-  },
-  {
-    title: "Four request modes",
-    detail:
-      "Start with /design-skill design, audit, vibe or prompt, or describe what you want in plain language.",
-    meta: "design, audit, vibe, prompt",
-  },
-  {
-    title: "A checker for the result",
-    detail:
-      "One Node script measures contrast, focus, overflow and common generated-page habits on the rendered page.",
-    meta: "check-ui.mjs",
-  },
+const points = [
+  [
+    "Selective context",
+    "Each task reads one to four guides, plus the two that always apply. The rest of the library stays out of context.",
+  ],
+  [
+    "Paired with Glaze UI",
+    "New React projects can use 160+ free shadcn/ui components in Normal, Glass, Frost and Aurora finishes.",
+  ],
+  [
+    "Four request modes",
+    "Start with /design-skill design, audit, vibe or prompt, or say what you want in plain language.",
+  ],
+  [
+    "A checker for the result",
+    "One Node script measures contrast, focus, overflow and common generated-page habits on the rendered page.",
+  ],
 ];
 
 // Faint construction lines behind the product window.
@@ -190,7 +180,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="workflow" className="l-section l-night">
+        <section id="workflow" className="l-section">
           <div className="l-wrap">
             <div className="l-head-split" id="glaze">
               <h2 className="l-h2">Five layers, loaded on demand.</h2>
@@ -202,24 +192,12 @@ export default function Home() {
 
             <SkillStack />
 
-            <div className="l-pillars">
-              {pillars.map((item, i) => (
-                <DitherCard key={item.title} as="article" className="l-pillar" shapeIndex={i}>
-                  <h3>{item.title}</h3>
-                  <p>{item.detail}</p>
-                  {item.href ? (
-                    <a
-                      className="l-pillar-meta"
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {item.meta} <ArrowUpRight size={12} aria-hidden="true" />
-                    </a>
-                  ) : (
-                    <span className="l-pillar-meta">{item.meta}</span>
-                  )}
-                </DitherCard>
+            <div className="points">
+              {points.map(([title, detail]) => (
+                <div key={title}>
+                  <h3>{title}</h3>
+                  <p>{detail}</p>
+                </div>
               ))}
             </div>
           </div>

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { ThemeControl } from "./controls";
 import { GitHubStars } from "./github-stars";
+import { SnowControl } from "./snow";
 import { FooterWord } from "./footer-word";
 import { Mark } from "./mark";
 
@@ -54,6 +55,7 @@ export function Header({
           >
             <span className="gh-label">GitHub</span> <GitHubStars />
           </a>
+          <SnowControl />
           <ThemeControl />
         </div>
       </header>

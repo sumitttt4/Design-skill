@@ -596,3 +596,66 @@ body:has(.paper) .site-footer .footer-word {
   flex-wrap: wrap;
   gap: 10px;
 }
+
+/* Christmas snow. The button only exists while <html> carries data-snow. */
+.snow {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+html:not([data-snow]) .snow-toggle {
+  display: none !important;
+}
+.snow-toggle {
+  position: relative;
+}
+html[data-snow="off"] .snow-toggle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 22px;
+  height: 2px;
+  background: currentColor;
+  box-shadow: 0 2px 0 var(--l-bg, var(--bg));
+  rotate: -45deg;
+  translate: -50% -50%;
+}
+@media print {
+  .snow {
+    display: none;
+  }
+}
+/* Four controls do not fit beside the menu on a phone; GitHub is also in the footer. */
+@media (max-width: 480px) {
+  html[data-snow] body:has(.paper) .header-end {
+    gap: 6px;
+  }
+  html[data-snow] body:has(.paper) .site-header nav {
+    gap: 12px;
+  }
+  html[data-snow] body:has(.paper) .docs-header .github-link {
+    display: none;
+  }
+}
+@media (max-width: 375px) {
+  html[data-snow] body:has(.paper) .site-header .github-link {
+    display: none;
+  }
+  body:has(.paper) .docs-header .github-link {
+    display: none;
+  }
+}
+@media (max-width: 370px) {
+  html[data-snow] body:has(.paper) .docs-header nav {
+    gap: 9px;
+  }
+}
+@media (max-width: 350px) {
+  body:has(.paper) .docs-header nav a[href="/#examples"] {
+    display: none;
+  }
+}

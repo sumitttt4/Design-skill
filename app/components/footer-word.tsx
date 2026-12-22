@@ -30,6 +30,7 @@ export function FooterWord() {
       stop();
       const frame = root.getBoundingClientRect();
       width = frame.width;
+      if (!width || !frame.height) return;
       const dpr = Math.min(devicePixelRatio || 1, 2);
       const W = (view.width = Math.round(frame.width * dpr));
       const H = (view.height = Math.round(frame.height * dpr));
@@ -247,7 +248,10 @@ export function FooterWord() {
     }
 
     let ready = false;
+    let gone = false;
     document.fonts.ready.then(() => {
+      // The visitor may have left this page while the fonts loaded.
+      if (gone) return;
       ready = true;
       build();
     });
@@ -256,7 +260,7 @@ export function FooterWord() {
     });
     resize.observe(root);
     return () => {
-      ready = false;
+      gone = true;
       resize.disconnect();
       stop();
     };

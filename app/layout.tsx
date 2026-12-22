@@ -77,6 +77,9 @@ export const metadata: Metadata = {
 
 const themeScript = `(function(){try{var t=localStorage.getItem('ds-theme');document.documentElement.dataset.theme=t==='light'||t==='dark'?t:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'}catch(e){document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'}})()`;
 
+// Snow falls from 1 December to 6 January, unless the visitor turned it off or prefers less motion.
+const snowScript = `(function(){var n=new Date(),m=n.getMonth();if(m!==11&&!(m===0&&n.getDate()<7))return;var s=null;try{s=localStorage.getItem('ds-snow')}catch(e){}document.documentElement.dataset.snow=s==='on'||s==='off'?s:matchMedia('(prefers-reduced-motion:reduce)').matches?'off':'on'})()`;
+
 export default function RootLayout({
   children,
 }: {
@@ -85,7 +88,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: themeScript + ";" + snowScript }} />
       </head>
       <body>{children}</body>
     </html>

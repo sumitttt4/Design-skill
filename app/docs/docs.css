@@ -274,6 +274,9 @@
   margin: 8px 0;
   padding-left: 4px;
 }
+.doc-md ul:has(> li:first-child > strong:first-child) > li {
+  padding-left: 0;
+}
 .doc-section li::marker {
   color: var(--l-muted);
 }
@@ -716,7 +719,10 @@
     height: 76px;
   }
   .docs-mast {
-    padding-block: 48px 84px;
+    padding-block: 48px 132px;
+  }
+  .docs-mast .l-horizon {
+    --rise: calc(100% - 92px);
   }
   .docs-layout {
     display: block;

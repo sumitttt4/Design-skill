@@ -208,22 +208,34 @@ body:has(.paper) .theme-toggle:hover {
   z-index: -1;
   pointer-events: none;
 }
+/* Painted as one gradient: a blurred shadow this large renders in tiles with visible seams. */
 .l-horizon::before {
+  --halo: 210px;
+  --rim: calc(100% - var(--halo));
   content: "";
   position: absolute;
   left: 50%;
-  top: var(--rise, 84px);
-  width: max(2100px, 150vw);
+  top: calc(var(--rise, 84px) - var(--halo));
+  width: calc(var(--disc, max(2100px, 150vw)) + 2 * var(--halo));
   aspect-ratio: 1;
   border-radius: 50%;
   translate: -50% 0;
-  background: #04070d;
-  box-shadow:
-    0 -2px 5px #e2f3ff,
-    0 -7px 22px #57aeff,
-    0 -22px 70px #1552f0,
-    0 -60px 150px rgba(14, 50, 214, 0.75),
-    inset 0 34px 90px -20px rgba(41, 118, 255, 0.75);
+  background: radial-gradient(
+    circle closest-side,
+    #04070d calc(var(--rim) - 110px),
+    #061634 calc(var(--rim) - 60px),
+    #0a2658 calc(var(--rim) - 22px),
+    #0f3474 calc(var(--rim) - 1px),
+    #d9efff var(--rim),
+    #a9d6ff calc(var(--rim) + 2px),
+    #4a9cfb calc(var(--rim) + 7px),
+    #1c5cea calc(var(--rim) + 17px),
+    rgba(18, 66, 226, 0.76) calc(var(--rim) + 32px),
+    rgba(15, 54, 216, 0.44) calc(var(--rim) + 62px),
+    rgba(14, 50, 214, 0.2) calc(var(--rim) + 104px),
+    rgba(14, 50, 214, 0.06) calc(var(--rim) + 156px),
+    rgba(14, 50, 214, 0) 100%
+  );
 }
 .l-horizon::after {
   content: "";
@@ -498,8 +510,8 @@ body:has(.paper) .site-footer .footer-word {
   color: var(--l-fg);
 }
 @media (max-width: 640px) {
-  .l-horizon::before {
-    width: 1100px;
+  .l-horizon {
+    --disc: 1100px;
   }
   .footer-projects {
     grid-template-columns: 1fr;

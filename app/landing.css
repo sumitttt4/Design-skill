@@ -1125,39 +1125,135 @@ body:has(.landing) .site-footer .footer-word {
 }
 .plate {
   cursor: pointer;
-  transition: transform 620ms var(--l-ease-out);
+  transition: transform 640ms cubic-bezier(0.34, 1.32, 0.5, 1);
 }
-.plate-face,
-.plate-side {
-  stroke: var(--l-fg);
-  stroke-width: 1.3;
-  stroke-linejoin: round;
-  transition: fill 260ms var(--l-ease-out), stroke 260ms var(--l-ease-out);
+/* Drop in one by one from the bottom plate up, then drift out of step. */
+.plate-body {
+  animation:
+    plate-drop 760ms cubic-bezier(0.3, 1.25, 0.5, 1) calc(var(--n) * 90ms) backwards,
+    plate-drift 3.6s ease-in-out calc(900ms + var(--n) * -620ms) infinite alternate;
+}
+.is-waiting .plate-body {
+  animation: none;
+  opacity: 0;
+}
+.is-away .plate-body {
+  animation-play-state: paused;
+}
+@keyframes plate-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-190px);
+  }
+  45% {
+    opacity: 1;
+  }
+}
+@keyframes plate-drift {
+  from {
+    translate: 0 -4px;
+  }
+  to {
+    translate: 0 5px;
+  }
+}
+/* The open plate plays its own drawing once: lines write in, a direction is picked, a switch turns on, a tick lands. */
+.stack-art:not(.is-waiting) .is-on .p-draw {
+  stroke-dasharray: 1;
+  animation: p-draw 1100ms cubic-bezier(0.45, 0, 0.2, 1) 260ms backwards;
+}
+.stack-art:not(.is-waiting) .is-on .p-tick {
+  animation-duration: 520ms;
+  animation-delay: 620ms;
+}
+.stack-art:not(.is-waiting) .is-on .p-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: p-pop 460ms cubic-bezier(0.34, 1.5, 0.5, 1) 820ms backwards;
+}
+.stack-art:not(.is-waiting) .is-on .p-pick {
+  animation: p-pick 1300ms cubic-bezier(0.5, 0, 0.2, 1) 220ms backwards;
+}
+.stack-art:not(.is-waiting) .is-on .p-type {
+  animation: p-type 720ms var(--l-ease-out) 220ms backwards;
+}
+.stack-art:not(.is-waiting) .is-on .p-knob {
+  animation: p-knob 420ms cubic-bezier(0.34, 1.4, 0.5, 1) 900ms backwards;
+}
+@keyframes p-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes p-pop {
+  from {
+    transform: scale(0);
+  }
+}
+@keyframes p-pick {
+  0%,
+  12% {
+    transform: translate(-94px, -63px);
+  }
+  30%,
+  38% {
+    transform: translate(47px, -63px);
+  }
+  56%,
+  64% {
+    transform: translate(-47px, 63px);
+  }
+}
+@keyframes p-type {
+  from {
+    opacity: 0;
+    transform: translateX(-46px);
+  }
+}
+@keyframes p-knob {
+  from {
+    transform: translateX(-28px);
+  }
+}
+/* One colour per layer, shared by its plate and its marker in the list. */
+[data-layer="contract"] {
+  --plate: #ff5f33;
+  --plate-side: #c43a14;
+  --plate-ink: #2b0a02;
+}
+[data-layer="direction"] {
+  --plate: #ffbe3d;
+  --plate-side: #cc8a0c;
+  --plate-ink: #2e1c00;
+}
+[data-layer="craft"] {
+  --plate: #1f50f0;
+  --plate-side: #0a2496;
+  --plate-ink: #ffffff;
+}
+[data-layer="states"] {
+  --plate: #ffa9c4;
+  --plate-side: #d66f91;
+  --plate-ink: #3a0619;
+}
+[data-layer="verify"] {
+  --plate: #2fb37c;
+  --plate-side: #17774f;
+  --plate-ink: #02261a;
 }
 .plate-face {
-  fill: var(--l-card);
+  fill: var(--plate);
 }
 .plate-side {
-  fill: var(--l-raised);
+  fill: var(--plate-side);
 }
 .plate-ink {
-  color: var(--l-fg);
-  opacity: 0.5;
-  transition: opacity 260ms var(--l-ease-out), color 260ms var(--l-ease-out);
+  color: var(--plate-ink);
+  opacity: 0.6;
+  transition: opacity 260ms var(--l-ease-out);
 }
-.plate:hover .plate-ink {
-  opacity: 0.9;
-}
-.plate.is-on .plate-face {
-  fill: var(--l-action);
-  stroke: var(--l-action);
-}
-.plate.is-on .plate-side {
-  fill: #0a2496;
-  stroke: #0a2496;
-}
+.plate:hover .plate-ink,
 .plate.is-on .plate-ink {
-  color: #fff;
   opacity: 1;
 }
 .stack-list {
@@ -1172,7 +1268,6 @@ body:has(.landing) .site-footer .footer-word {
 .stack-list button {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 16px;
   width: 100%;
   padding: 20px 0;
@@ -1188,15 +1283,27 @@ body:has(.landing) .site-footer .footer-word {
 .stack-list button[aria-expanded="true"] {
   color: var(--l-fg);
 }
-.stack-list button svg {
+.stack-list button .stack-key {
   flex-shrink: 0;
+  width: 28px;
+  height: 16px;
+}
+.stack-key path:first-child {
+  fill: var(--plate-side);
+}
+.stack-key path:last-child {
+  fill: var(--plate);
+}
+.stack-list button > svg:last-child {
+  flex-shrink: 0;
+  margin-left: auto;
   transition: transform 220ms var(--l-ease-out);
 }
-.stack-list button[aria-expanded="true"] svg {
+.stack-list button[aria-expanded="true"] > svg:last-child {
   transform: rotate(45deg);
 }
 .stack-body {
-  padding: 0 48px 26px 0;
+  padding: 0 48px 26px 44px;
 }
 .stack-body p {
   margin: 0 0 18px;
@@ -1258,10 +1365,19 @@ body:has(.landing) .site-footer .footer-word {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .plate-body,
+  .stack-art .plate-ink * {
+    animation: none !important;
+  }
+  .is-waiting .plate-body {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
   .footer-projects img,
   .footer-projects strong svg,
   .plate,
-  .stack-list button svg {
+  .stack-list button > svg:last-child {
     transition: none;
   }
 }

@@ -12,7 +12,7 @@ assignees: ""
 
 ## Steps to Reproduce
 
-1. Installed Design Skill using: `npx skills add sumitttt4/Glyph-Skill`
+1. Installed Design Skill using: `npx skills add sumitttt4/Design-skill`
 2. Opened [agent name] (e.g., Claude Code, Cursor, Codex)
 3. Used this prompt: 
 4. Observed: 

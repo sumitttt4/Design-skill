@@ -7,7 +7,7 @@ Website and docs: https://designskill.site
 ## Install
 
 ```bash
-npx skills add sumitttt4/Glyph-Skill
+npx skills add sumitttt4/Design-skill
 ```
 
 Select `design-skill` if the installer asks. The project was previously named Glyph; the skill is now `design-skill` and its request conventions start with `/design-skill`. Agent support and installation location depend on the installer and host agent; inspect the current installer help rather than assuming blanket compatibility.
@@ -15,7 +15,7 @@ Select `design-skill` if the installer asks. The project was previously named Gl
 For a local checkout:
 
 ```bash
-npx skills add /absolute/path/to/Glyph-Skill
+npx skills add /absolute/path/to/Design-skill
 ```
 
 Alternatively copy the complete `skills/design-skill/` directory into your agent's documented skills location. Keep the entry, references, LICENSE and notices together. Ask the agent to load Design Skill and inspect a reference to confirm access. No Design Skill API key or background service is required. Do not execute unreviewed dependency scripts blindly.

@@ -7,7 +7,7 @@ import { DitherCard } from "../components/dither-card";
 import { libraryGroups, libraryPages } from "../docs/navigation";
 import "../landing.css";
 
-const raw = "https://raw.githubusercontent.com/sumitttt4/Glyph-Skill/main/";
+const raw = "https://raw.githubusercontent.com/sumitttt4/Design-skill/main/";
 
 export const metadata: Metadata = {
   title: "LLMs & Agents",
@@ -68,7 +68,7 @@ export default function LlmsPage() {
               />
               <CopyCode
                 label="2. Or install locally into your repo"
-                text="npx skills add sumitttt4/Glyph-Skill"
+                text="npx skills add sumitttt4/Design-skill"
               />
             </div>
 

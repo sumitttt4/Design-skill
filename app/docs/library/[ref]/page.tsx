@@ -53,7 +53,7 @@ export default async function LibraryPage({ params }: { params: Promise<{ ref: s
       />
       <a
         className="doc-source-link"
-        href={`https://github.com/sumitttt4/Glyph-Skill/blob/main/${page.file}`}
+        href={`https://github.com/sumitttt4/Design-skill/blob/main/${page.file}`}
       >
         <FileCode2 size={14} aria-hidden="true" />
         <code>{page.file}</code>

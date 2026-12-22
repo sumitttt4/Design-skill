@@ -1,5 +1,5 @@
-// Render the social card from scripts/og/card.html: the headline beside three of
-// the landing page's fictional brands. Run after `npm install`: node scripts/generate-og.mjs
+// Render the social card from scripts/og/card.html: the headline over
+// the landing page's horizon. Run after `npm install`: node scripts/generate-og.mjs
 import { createRequire } from "node:module";
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";

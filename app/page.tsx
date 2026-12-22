@@ -1,25 +1,16 @@
 import Link from "next/link";
-import "@fontsource/anton/400.css";
-import "@fontsource/instrument-serif/400.css";
-import "@fontsource-variable/fraunces";
-import "@fontsource-variable/figtree";
-import "@fontsource-variable/public-sans";
-import "@fontsource-variable/geist";
-import "@fontsource-variable/geist-mono";
+import { ArrowUpRight } from "lucide-react";
 import { Header, Footer } from "./components/shell";
-import { CopyInline } from "./components/controls";
-import { DirectionStage } from "./components/direction-stage";
-import { GateDemo } from "./components/gate-demo";
-import { PromptList } from "./components/prompt-list";
-import { CtaShader } from "./components/shaders";
-import { examples, productExample } from "./examples/data";
+import { CopyCode, CopyInline } from "./components/controls";
+import { BeforeAfter } from "./components/before-after";
+import { DitherCard } from "./components/dither-card";
+import { SkillStack } from "./components/skill-stack";
+import { SkillWindow } from "./components/skill-window";
+import { examples } from "./examples/data";
 import libraryNav from "./generated/library-nav.json";
-import routes from "./generated/routes.json";
-import "../skills/design-skill/assets/starter.css";
 import "./landing.css";
-import "./components/direction-stage.css";
 
-const install = "npx skills add sumitttt4/Glyph-Skill";
+const install = "npx skills add sumitttt4/Design-skill";
 const glazeInstall = "npx shadcn@latest add sumitttt4/glazeui/glaze#main";
 const referenceCount = libraryNav.filter((x) => x.file.includes("/references/")).length;
 const kitCount = libraryNav.filter((x) => x.file.endsWith(".css")).length;
@@ -68,7 +59,7 @@ const structuredData = {
       applicationCategory: "DeveloperApplication",
       operatingSystem: "Cross-platform",
       url: "https://designskill.site/",
-      downloadUrl: "https://github.com/sumitttt4/Glyph-Skill",
+      downloadUrl: "https://github.com/sumitttt4/Design-skill",
       license: "https://opensource.org/licenses/MIT",
       isAccessibleForFree: true,
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
@@ -91,7 +82,45 @@ const structuredData = {
   ],
 };
 
-const thousands = (n: number) => `${(n / 1000).toFixed(1)}k`;
+const pillars = [
+  {
+    title: "Selective context",
+    detail:
+      "SKILL.md routes each task to one to four guides, plus the two it always reads, so most of the library stays out of context.",
+    meta: "1 to 4 guides per task",
+  },
+  {
+    title: "Paired with Glaze UI",
+    detail:
+      "On new React projects it can use 160+ free shadcn/ui components in Normal, Glass, Frost and Aurora finishes.",
+    meta: "glazeui.xyz",
+    href: "https://glazeui.xyz",
+  },
+  {
+    title: "Four request modes",
+    detail:
+      "Start with /design-skill design, audit, vibe or prompt, or describe what you want in plain language.",
+    meta: "design, audit, vibe, prompt",
+  },
+  {
+    title: "A checker for the result",
+    detail:
+      "One Node script measures contrast, focus, overflow and common generated-page habits on the rendered page.",
+    meta: "check-ui.mjs",
+  },
+];
+
+// Faint construction lines behind the product window.
+function Drawing() {
+  return (
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMin slice" fill="none" stroke="currentColor" aria-hidden="true">
+      <path d="M720 0V900M0 84H1440M80 0V900M1360 0V900" strokeDasharray="2 7" />
+      <circle cx="720" cy="1134" r="1120" />
+      <circle cx="720" cy="1134" r="1010" strokeDasharray="1 9" />
+      <path d="M72 84h16M80 76v16M1352 84h16M1360 76v16M712 84h16" />
+    </svg>
+  );
+}
 
 export default function Home() {
   return (
@@ -103,168 +132,182 @@ export default function Home() {
       <Header />
       <main id="main" className="landing">
         <section className="l-hero">
+          <div className="l-band" aria-hidden="true" />
           <div className="l-wrap">
-            <h1 className="l-display">Interfaces that don’t look generated.</h1>
-            <div className="l-hero-row">
-              <p className="l-lede">
-                Design Skill is a free frontend design skill for Claude Code, Cursor, Codex and
-                other coding assistants. It picks a direction that suits the product, builds it with
-                real content, then checks the rendered page.
-              </p>
-              <div className="l-hero-actions">
-                <CopyInline text={install} />
-                <Link className="l-btn l-btn-primary l-btn-lg" href="/docs">
-                  Read the docs
-                </Link>
+            <div className="l-hero-grid">
+              <div>
+                <h1 className="l-display">Real interface craft for coding agents.</h1>
+                <div className="l-hero-actions">
+                  <CopyInline text={install} />
+                  <Link className="l-btn l-btn-primary" href="/docs">
+                    Read the docs
+                  </Link>
+                </div>
+              </div>
+              <div className="l-hero-aside">
+                <p className="l-lede">
+                  One Markdown entry point and {referenceCount} focused guides that help Claude
+                  Code, Cursor, Codex and Antigravity build interfaces with care, paired with{" "}
+                  <a href="https://glazeui.xyz" target="_blank" rel="noopener noreferrer">
+                    Glaze UI
+                  </a>
+                  .
+                </p>
               </div>
             </div>
-            <DirectionStage />
-            <p className="stage-foot">
-              Fictional brands, built for this page on the skill&apos;s own <code>starter.css</code>.{" "}
-              <Link href="/examples/directions">See all thirteen directions</Link>
-            </p>
+            <dl className="l-spec-strip" aria-label="What is in the skill">
+              <div>
+                <dt className="l-cap">Focused guides</dt>
+                <dd>{referenceCount}</dd>
+              </div>
+              <div>
+                <dt className="l-cap">Style directions</dt>
+                <dd>13</dd>
+              </div>
+              <div>
+                <dt className="l-cap">Glaze UI parts</dt>
+                <dd>160+</dd>
+              </div>
+              <div>
+                <dt className="l-cap">License</dt>
+                <dd>MIT</dd>
+              </div>
+            </dl>
+          </div>
+          <div className="l-hero-panel">
+            <div className="l-horizon" aria-hidden="true">
+              <Drawing />
+            </div>
+            <div className="l-wrap">
+              <SkillWindow referenceCount={referenceCount} kitCount={kitCount} />
+            </div>
           </div>
         </section>
 
-        <section id="gate" className="l-section">
+        <section id="compare" className="l-section">
           <div className="l-wrap">
-            <h2 className="l-h2">It checks its own work.</h2>
-            <p>
-              A script ships with the skill. It scans the source for generated-page habits, then
-              measures contrast, overflow and keyboard focus on the page itself.
-            </p>
-            <GateDemo />
-            <p className="gate-note">
-              Both pages are written by hand for the same brief, to show what the checker catches.
-              They are not model output or a benchmark. The findings are the script&apos;s real report.
-            </p>
+            <BeforeAfter />
           </div>
         </section>
 
-        <section id="workflow" className="l-section">
+        <section id="workflow" className="l-section l-night">
           <div className="l-wrap">
-            <h2 className="l-h2">It reads what the job needs.</h2>
-            <p>
-              The library holds {referenceCount} guides. <code>SKILL.md</code> sends the assistant to
-              one to four of them, so the rest never touches your context window.
-            </p>
-            <table className="routes">
-              <thead>
-                <tr>
-                  <th scope="col">You ask for</th>
-                  <th scope="col">It reads</th>
-                  <th scope="col">Tokens, roughly</th>
-                </tr>
-              </thead>
-              <tbody>
-                {routes.routes.map((r) => (
-                  <tr key={r.task}>
-                    <td>{r.task}</td>
-                    <td>
-                      {r.read.map((f, i) => (
-                        <span key={f.file}>
-                          {i > 0 && ", "}
-                          <Link href={f.href}>{f.label}</Link>
-                        </span>
-                      ))}
-                    </td>
-                    <td className="routes-cost">
-                      <span
-                        className="routes-bar"
-                        aria-hidden="true"
-                        style={{ "--w": `${(r.tokens / routes.all) * 100}%` } as React.CSSProperties}
-                      />
-                      {thousands(r.tokens)}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-              <tfoot>
-                <tr>
-                  <td>Everything, for comparison</td>
-                  <td />
-                  <td className="routes-cost">
-                    <span className="routes-bar" aria-hidden="true" style={{ "--w": "100%" } as React.CSSProperties} />
-                    {thousands(routes.all)}
-                  </td>
-                </tr>
-              </tfoot>
-            </table>
-            <p className="gate-note">
-              Each row includes the entry point and the two closing checks. Estimated at four
-              characters a token; optional extras add more.
-            </p>
+            <div className="l-head-split" id="glaze">
+              <h2 className="l-h2">Five layers, loaded on demand.</h2>
+              <p>
+                Pick a layer to see which guides the assistant loads, or point your agent at{" "}
+                <Link href="/llms">/llms</Link>.
+              </p>
+            </div>
+
+            <SkillStack />
+
+            <div className="l-pillars">
+              {pillars.map((item, i) => (
+                <DitherCard key={item.title} as="article" className="l-pillar" shapeIndex={i}>
+                  <h3>{item.title}</h3>
+                  <p>{item.detail}</p>
+                  {item.href ? (
+                    <a
+                      className="l-pillar-meta"
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {item.meta} <ArrowUpRight size={12} aria-hidden="true" />
+                    </a>
+                  ) : (
+                    <span className="l-pillar-meta">{item.meta}</span>
+                  )}
+                </DitherCard>
+              ))}
+            </div>
           </div>
         </section>
 
         <section id="examples" className="l-section">
           <div className="l-wrap">
-            <h2 className="l-h2">Four full examples to pick apart.</h2>
-            <p>
-              Each is a working page with its brief, the directions it rejected and the checks it
-              passed. The products are fictional.
-            </p>
+            <div className="l-head-split">
+              <h2 className="l-h2">Three products, one craft floor.</h2>
+              <div className="l-head-links">
+                <p>Fictional products, each taken from a brief to a checked page with the skill.</p>
+                <div className="l-inline-links">
+                  <Link href="/examples/directions">13 starter directions</Link>
+                  <Link href="/examples/console">Relay dispatch console</Link>
+                </div>
+              </div>
+            </div>
+
             <div className="l-showcase">
-              {[...examples, productExample].map((e) => (
+              {examples.map((e, i) => (
                 <article key={e.slug} className="l-show-card">
                   <Link className="l-show-shot" href={`/examples/${e.slug}`} tabIndex={-1} aria-hidden="true">
-                    <img src={`/examples/${e.slug}.webp`} alt="" width={1200} height={800} loading="lazy" />
+                    <img
+                      src={`/examples/${e.slug}${i === 0 ? "-tall" : ""}.webp`}
+                      alt=""
+                      width={i === 0 ? 1000 : 1200}
+                      height={i === 0 ? 1094 : 800}
+                      loading="lazy"
+                    />
                   </Link>
-                  <h3>
-                    <Link href={`/examples/${e.slug}`}>{e.name}</Link>
-                    <span>{e.kind}</span>
-                  </h3>
-                  <p>{e.chosen}</p>
+                  <div className="l-show-body">
+                    <span className="l-show-kind">{e.kind}</span>
+                    <h3>
+                      <Link href={`/examples/${e.slug}`}>{e.name}</Link>
+                    </h3>
+                    <p>{e.chosen}</p>
+                    <div className="l-show-links">
+                      <Link href={`/examples/${e.slug}`}>
+                        Open example <ArrowUpRight size={14} aria-hidden="true" />
+                      </Link>
+                      <Link href={`/examples/${e.slug}#design-notes`}>Design notes</Link>
+                    </div>
+                  </div>
                 </article>
               ))}
             </div>
           </div>
         </section>
 
-        <section id="faq" className="l-section">
-          <div className="l-wrap">
-            <div className="l-faq-grid">
-              <div className="l-faq-lead">
-                <h2 className="l-h2">Questions</h2>
-              </div>
-              <div className="l-faq">
-                {faqs.map(([q, a]) => (
-                  <details key={q}>
-                    <summary>{q}</summary>
-                    <p>{a}</p>
-                  </details>
-                ))}
-              </div>
+        <section id="faq" className="l-section l-faq-section">
+          <div className="l-wrap l-faq-grid">
+            <div className="l-faq-lead">
+              <h2 className="l-h2">Questions</h2>
+              <p>
+                Everything is plain Markdown under the MIT license. Read the{" "}
+                <Link href="/docs">full library</Link> or the files on GitHub.
+              </p>
+            </div>
+            <div className="l-faq">
+              {faqs.map(([q, a]) => (
+                <details key={q}>
+                  <summary>{q}</summary>
+                  <p>{a}</p>
+                </details>
+              ))}
             </div>
           </div>
         </section>
 
-        <section id="install" className="l-section">
+        <section id="install" className="l-cta l-night">
+          <div className="l-horizon" aria-hidden="true" />
           <div className="l-wrap">
-            <div className="l-start">
-              <div className="l-start-art" aria-hidden="true">
-                <CtaShader />
-              </div>
-              <div className="l-start-lead">
-                <h2 className="l-h2">Try it on a real screen.</h2>
-                <p>Install once, then ask in plain words. No API key and nothing running in the background.</p>
-                <CopyInline text={install} />
-                <p className="l-start-guide">
-                  <Link href="/docs/installation">Installation guide</Link>
-                </p>
-              </div>
-              <PromptList />
+            <h2 className="l-h2">Give your next build real taste.</h2>
+            <p className="l-lede">
+              One command installs the skill. Add the Glaze UI theme if your React project needs
+              components.
+            </p>
+            <div className="l-cta-cmds">
+              <CopyCode label="Install Design Skill" text={install} />
+              <CopyCode label="Optional: add the Glaze UI theme" text={glazeInstall} />
             </div>
-            <div className="l-glaze" id="glaze">
-              <div>
-                <h3>Building in React?</h3>
-                <p>
-                  <a href="https://glazeui.xyz" target="_blank" rel="noopener noreferrer">Glaze UI</a>{" "}
-                  is our free shadcn/ui registry: interface, AI and voice components in four finishes.
-                  The skill knows how to use it, and works just as well without it.
-                </p>
-              </div>
-              <CopyInline text={glazeInstall} />
+            <div className="l-actions">
+              <Link className="l-btn l-btn-primary" href="/docs/installation">
+                Installation guide
+              </Link>
+              <a className="l-btn l-btn-secondary" href="https://glazeui.xyz" target="_blank" rel="noopener noreferrer">
+                Explore Glaze UI <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
             </div>
           </div>
         </section>

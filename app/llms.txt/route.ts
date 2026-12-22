@@ -3,7 +3,7 @@ import { groupId, libraryGroups, libraryPages } from "../docs/navigation";
 export const dynamic = "force-static";
 
 const site = "https://designskill.site";
-const raw = "https://raw.githubusercontent.com/sumitttt4/Glyph-Skill/main/";
+const raw = "https://raw.githubusercontent.com/sumitttt4/Design-skill/main/";
 
 export function GET() {
   const refCount = libraryPages.filter((p) => p.file.includes("/references/")).length;
@@ -16,9 +16,9 @@ export function GET() {
     "",
     "- Author: Sumit Sharma (https://sumit-pfp.vercel.app/, @sumitthq)",
     "- License: MIT (free, open source, zero API keys or background services)",
-    "- Repository: https://github.com/sumitttt4/Glyph-Skill",
+    "- Repository: https://github.com/sumitttt4/Design-skill",
     `- Bundle size: 1 entry point (SKILL.md), ${refCount} focused references, 2 CSS starter kits (13 style directions), 1 checker script`,
-    "- Install command: `npx skills add sumitttt4/Glyph-Skill` (skill name: `design-skill`)",
+    "- Install command: `npx skills add sumitttt4/Design-skill` (skill name: `design-skill`)",
     "- Checker: `node <skill>/scripts/check-ui.mjs <source paths> <page URLs>`; source scan always, rendered checks when the project has Playwright",
     "- Request modes: `/design-skill design`, `/design-skill audit`, `/design-skill vibe`, `/design-skill prompt`",
     "- Sister component library: Glaze UI (https://glazeui.xyz) with ~65 UI components, ~26 AI and voice components, ~65 animated icons and ~12 blocks in four finishes (Normal, Glass, Frost, Aurora)",

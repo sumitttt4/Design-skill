@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import "@fontsource-variable/manrope/wght.css";
-import "@fontsource-variable/inter/opsz.css";
+import "@fontsource-variable/archivo/wdth.css";
 import "./globals.css";
 
 const siteUrl = "https://designskill.site";
@@ -65,7 +64,7 @@ export const metadata: Metadata = {
     creator: "@sumitthq",
     title: "Design Skill: Frontend Design Judgment for AI Coding Assistants",
     description:
-      "Interfaces that don’t look generated. A free design skill for coding assistants, with a checker for the rendered page.",
+      "Real interface craft for coding agents. A free design skill for coding assistants, with a checker for the rendered page.",
     images: [
       {
         url: "/og.png",

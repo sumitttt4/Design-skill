@@ -4,10 +4,6 @@ import { Dithering } from "@paper-design/shaders-react";
 import { useScene } from "./shaders";
 
 const shapes = ["warp", "dots", "ripple", "sphere"] as const;
-const colors = {
-  light: "#1a45e8",
-  dark: "#6d95ff",
-} as const;
 
 export function DitherCard({
   as = "article",
@@ -21,7 +17,7 @@ export function DitherCard({
   children: React.ReactNode;
 }) {
   const ref = useRef<HTMLElement>(null);
-  const { dark, still } = useScene();
+  const { still } = useScene();
   const [mounted, setMounted] = useState(false);
   const [hovered, setHovered] = useState(false);
 
@@ -73,8 +69,8 @@ export function DitherCard({
           <Dithering
             className="shader"
             style={{ width: "100%", height: "100%" }}
-            colorBack={dark ? "#0d0e12" : "#ffffff"}
-            colorFront={colors[dark ? "dark" : "light"]}
+            colorBack="#00000000"
+            colorFront="#2f62ff"
             shape={shapes[shapeIndex % shapes.length]}
             type="4x4"
             size={2}

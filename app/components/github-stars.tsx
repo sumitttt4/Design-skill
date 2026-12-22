@@ -2,9 +2,9 @@
 import { useEffect, useState } from "react";
 import { Star } from "lucide-react";
 
-const REPO = "sumitttt4/Glyph-Skill";
-const FALLBACK = 17;
-const KEY = "ds-gh-stars";
+const REPO = "sumitttt4/Design-skill";
+const FALLBACK = 20;
+const KEY = "ds-gh-stars-2";
 
 // Shows the live star count; falls back to the last known number offline.
 export function GitHubStars() {

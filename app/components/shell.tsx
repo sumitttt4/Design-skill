@@ -2,13 +2,19 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { ThemeControl } from "./controls";
 import { GitHubStars } from "./github-stars";
+// The mark: a D with an S cut through it. Same path as public/mark.svg and app/icon.svg.
+export function Mark({ size = 28 }: { size?: number }) {
+  return (
+    <svg className="mark" width={size} height={size} viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+      <path d="M8 8H32A24 24 0 0 1 50.32 16.5H28A9.75 9.75 0 0 0 28 36H36A1.75 1.75 0 0 1 36 39.5H8ZM54.8 24.5H28A1.75 1.75 0 0 0 28 28H36A9.75 9.75 0 0 1 36 47.5H8V56H32A24 24 0 0 0 54.8 24.5Z" />
+    </svg>
+  );
+}
 export function Brand() {
   return (
     <Link className="brand" href="/" aria-label="Design Skill home">
-      <img src="/mark.svg" width="30" height="30" alt="" />
-      <strong>
-        Design <span>Skill</span>
-      </strong>
+      <Mark />
+      <strong>Design Skill</strong>
     </Link>
   );
 }
@@ -42,7 +48,7 @@ export function Header({
         <div className="header-end">
           <a
             className="github-link"
-            href="https://github.com/sumitttt4/Glyph-Skill"
+            href="https://github.com/sumitttt4/Design-skill"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -57,26 +63,33 @@ export function Header({
 export function Footer() {
   return (
     <footer className="site-footer">
-      <div>
-        <Brand />
-        <p>Better decisions. More considered interfaces.</p>
+      <div className="footer-links">
+        <nav aria-label="Footer">
+          <Link href="/docs">Docs</Link>
+          <Link href="/examples/directions">Directions</Link>
+          <Link href="/llms">llms.txt</Link>
+        </nav>
+        <nav aria-label="Elsewhere">
+          <a href="https://github.com/sumitttt4/Design-skill">
+            GitHub <ArrowUpRight size={13} aria-hidden="true" />
+          </a>
+          <a href="https://glazeui.xyz">
+            Glaze UI <ArrowUpRight size={13} aria-hidden="true" />
+          </a>
+          <a href="https://x.com/sumitthq">
+            @sumitthq <ArrowUpRight size={13} aria-hidden="true" />
+          </a>
+        </nav>
       </div>
-      <div>
-        <a href="https://github.com/sumitttt4/Glyph-Skill">
-          GitHub <ArrowUpRight size={13} />
-        </a>
-        <a href="https://sumit-pfp.vercel.app/">
-          Built by Sumit Sharma <ArrowUpRight size={13} />
-        </a>
-        <a href="https://x.com/sumitthq">
-          @sumitthq <ArrowUpRight size={13} />
-        </a>
-        <a href="https://glazeui.xyz">
-          Glaze UI components <ArrowUpRight size={13} />
-        </a>
-        <Link href="/docs">Documentation</Link>
-        <Link href="/llms.txt">llms.txt</Link>
-        <small>Open source · MIT</small>
+      <p className="footer-word" aria-hidden="true">
+        <Mark />
+        Design Skill
+      </p>
+      <div className="footer-end">
+        <span>
+          Built by <a href="https://sumit-pfp.vercel.app/">Sumit Sharma</a>
+        </span>
+        <span>Open source, MIT</span>
       </div>
     </footer>
   );

@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { Marked } from "marked";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const base = "skills/design-skill";
-const repo = "https://github.com/sumitttt4/Glyph-Skill/blob/main";
+const repo = "https://github.com/sumitttt4/Design-skill/blob/main";
 const refs = (await readdir(path.join(root, base, "references")))
   .filter((x) => x.endsWith(".md"))
   .sort();
@@ -188,33 +188,7 @@ for (const [group, list] of [...groups, ["More references", []]]) {
     library.push({ ...entry, html });
   }
 }
-// What each kind of task makes an assistant read, taken from the routing table
-// in SKILL.md. Tokens are estimated at four characters each.
-const tokens = (file) => Math.round(file.text.length / 4);
-const byName = (n) => files.find((f) => path.posix.basename(f.name) === n);
-const entryFile = byName("SKILL.md");
-const always = ["anti-slop-rules.md", "verification.md"].map(byName);
-const routeTable = entryFile.text.split("## Route the task")[1].split("\n## ")[0];
-const routes = routeTable
-  .split("\n")
-  .filter((l) => l.startsWith("| ") && !/^\| (Task|---)/.test(l))
-  .map((l) => {
-    const [, task, first] = l.split(/(?<!\\)\|/).map((c) => c.trim());
-    const read = [...first.matchAll(/\[([^\]]+)\]\(references\/([\w-]+\.md)\)/g)].map((m) => ({
-      label: m[1],
-      href: `/docs/library/${slugFor(m[2])}`,
-      file: m[2],
-    }));
-    const missing = read.filter((r) => !byName(r.file));
-    if (!read.length || missing.length) throw new Error(`SKILL.md route "${task}" has no readable references`);
-    return { task, read, tokens: [entryFile, ...always, ...read.map((r) => byName(r.file))].reduce((n, f) => n + tokens(f), 0) };
-  });
-const allTokens = [entryFile, ...files.filter((f) => f.name.includes("/references/"))].reduce((n, f) => n + tokens(f), 0);
 await mkdir(path.join(root, "app/generated"), { recursive: true });
-await writeFile(
-  path.join(root, "app/generated/routes.json"),
-  JSON.stringify({ entry: tokens(entryFile), all: allTokens, routes }, null, 2) + "\n",
-);
 await writeFile(
   path.join(root, "app/generated/skill-files.json"),
   JSON.stringify(files, null, 2) + "\n",

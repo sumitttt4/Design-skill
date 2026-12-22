@@ -53,31 +53,35 @@
   },
   {
     "slug": "library/landing-page-research",
-    "title": "Landing-page reference research",
+    "title": "Working from a reference",
     "group": "Brief and contract",
     "layer": "contract",
-    "description": "Load when exploring reference libraries or real landing pages to inform a composition.",
+    "description": "Load when the user shares a site, screenshot or video (\"like this\", \"take inspiration from\"), or when you look for references yourself.",
     "file": "skills/design-skill/references/landing-page-research.md",
     "sections": [
       [
-        "research-the-question-not-the-trend",
-        "Research the question, not the trend"
+        "look-properly",
+        "Look properly"
       ],
       [
-        "translate-observation-into-a-decision",
-        "Translate observation into a decision"
+        "write-down-what-makes-it-work",
+        "Write down what makes it work"
       ],
       [
-        "compose-around-evidence",
-        "Compose around evidence"
+        "transfer-the-cause-not-the-parts",
+        "Transfer the cause, not the parts"
       ],
       [
-        "keep-rights-separate-from-inspiration",
-        "Keep rights separate from inspiration"
+        "keep-what-they-like-already",
+        "Keep what they like already"
       ],
       [
-        "optional-research-sources",
-        "Optional research sources"
+        "agree-with-a-picture",
+        "Agree with a picture"
+      ],
+      [
+        "finding-references-yourself",
+        "Finding references yourself"
       ]
     ]
   },
@@ -116,11 +120,29 @@
     ]
   },
   {
+    "slug": "library/feedback-and-record",
+    "title": "Feedback and the design record",
+    "group": "Brief and contract",
+    "layer": "contract",
+    "description": "Load when the user reacts to work you showed (\"too big\", \"looks bad\", \"did you change the font?\"), and at the end of any task that set or changed the look.",
+    "file": "skills/design-skill/references/feedback-and-record.md",
+    "sections": [
+      [
+        "reading-feedback",
+        "Reading feedback"
+      ],
+      [
+        "the-design-record",
+        "The design record"
+      ]
+    ]
+  },
+  {
     "slug": "library/category-playbook",
     "title": "Category playbook",
     "group": "Direction and anti-slop gate",
     "layer": "direction",
-    "description": "Load at the start of any landing, marketing or brand page.",
+    "description": "Load at the start of a landing, marketing or brand page to see what this kind of visitor needs.",
     "file": "skills/design-skill/references/category-playbook.md",
     "sections": [
       [
@@ -146,10 +168,6 @@
       [
         "events-community-and-causes",
         "Events, community and causes"
-      ],
-      [
-        "combining-rows",
-        "Combining rows"
       ]
     ]
   },
@@ -158,7 +176,7 @@
     "title": "Style directions",
     "group": "Direction and anti-slop gate",
     "layer": "direction",
-    "description": "Load after the category playbook suggests directions, or whenever a page needs a defined look.",
+    "description": "Load when a page needs a look and the project has none.",
     "file": "skills/design-skill/references/style-directions.md",
     "sections": [
       [
@@ -217,35 +235,27 @@
   },
   {
     "slug": "library/anti-slop-rules",
-    "title": "Avoid unconsidered defaults and AI slop",
+    "title": "Avoid unconsidered defaults",
     "group": "Direction and anti-slop gate",
     "layer": "direction",
-    "description": "Load when choosing a visual direction, whenever output risks looking generic, and as a mandatory pre-ship gate before finishing.",
+    "description": "Load as the last gate before reporting visual work as done, and whenever a page risks looking generic.",
     "file": "skills/design-skill/references/anti-slop-rules.md",
     "sections": [
       [
-        "reject-default-purple-and-blue-ai-slop",
-        "Reject default purple-and-blue AI slop"
+        "replace-these",
+        "Replace these"
       ],
       [
-        "reject-random-rainbow-decoration",
-        "Reject random rainbow decoration"
+        "the-second-generation",
+        "The second generation"
       ],
       [
-        "notice-the-second-generation-defaults",
-        "Notice the second-generation defaults"
+        "the-swap-test",
+        "The swap test"
       ],
       [
-        "show-something-true",
-        "Show something true"
-      ],
-      [
-        "earn-the-decoration",
-        "Earn the decoration"
-      ],
-      [
-        "mandatory-pre-ship-reject-gate",
-        "Mandatory pre-ship reject gate"
+        "never",
+        "Never"
       ]
     ]
   },
@@ -258,28 +268,28 @@
     "file": "skills/design-skill/references/landing-composition.md",
     "sections": [
       [
-        "pick-one-hero-pattern",
-        "Pick one hero pattern"
+        "budget-the-first-screen",
+        "Budget the first screen"
       ],
       [
-        "hero-anatomy",
-        "Hero anatomy"
+        "lead-with-what-only-this-product-has",
+        "Lead with what only this product has"
       ],
       [
-        "section-library",
-        "Section library"
+        "order-sections-by-the-visitor-39-s-questions",
+        "Order sections by the visitor&#39;s questions"
       ],
       [
-        "bento-grids",
-        "Bento grids"
+        "give-sections-different-shapes",
+        "Give sections different shapes"
       ],
       [
         "keep-it-honest",
         "Keep it honest"
       ],
       [
-        "structure-public-pages-for-search-and-answer-engines-seo-and-aeo",
-        "Structure public pages for search and answer engines (SEO and AEO)"
+        "make-public-pages-findable",
+        "Make public pages findable"
       ]
     ]
   },
@@ -310,40 +320,40 @@
     "title": "Visual craft baseline",
     "group": "Type, spacing and SVG",
     "layer": "craft",
-    "description": "Load for any marketing page, landing page, portfolio or product screen where visual quality matters, and whenever the project has no established design system.",
+    "description": "Load for any screen where visual quality matters.",
     "file": "skills/design-skill/references/visual-craft.md",
     "sections": [
       [
-        "1-typography",
-        "1. Typography"
+        "type",
+        "Type"
       ],
       [
-        "2-space-and-layout",
-        "2. Space and layout"
+        "space",
+        "Space"
       ],
       [
-        "3-surfaces",
-        "3. Surfaces"
+        "surfaces",
+        "Surfaces"
       ],
       [
-        "4-colour",
-        "4. Colour"
+        "colour",
+        "Colour"
       ],
       [
-        "5-controls",
-        "5. Controls"
+        "controls",
+        "Controls"
       ],
       [
-        "6-the-visual",
-        "6. The visual"
+        "the-main-visual",
+        "The main visual"
       ],
       [
-        "7-motion-detail",
-        "7. Motion detail"
+        "motion",
+        "Motion"
       ],
       [
-        "8-craft-checklist-before-shipping",
-        "8. Craft checklist before shipping"
+        "look-at-it",
+        "Look at it"
       ]
     ]
   },
@@ -397,19 +407,19 @@
   },
   {
     "slug": "library/background-rules",
-    "title": "Backgrounds and surfaces",
+    "title": "Materials, light and depth",
     "group": "Type, spacing and SVG",
     "layer": "craft",
-    "description": "Load when choosing page surfaces, background imagery, gradients or textures.",
+    "description": "Load when a surface should feel like something: paper, light, print, glass, stacked plates.",
     "file": "skills/design-skill/references/background-rules.md",
     "sections": [
       [
-        "choose-from-the-content",
-        "Choose from the content"
+        "recipes",
+        "Recipes"
       ],
       [
-        "layer-without-obscuring",
-        "Layer without obscuring"
+        "check",
+        "Check"
       ]
     ]
   },
@@ -534,6 +544,40 @@
     ]
   },
   {
+    "slug": "library/brand-marks",
+    "title": "Logos and marks",
+    "group": "Type, spacing and SVG",
+    "layer": "craft",
+    "description": "Load when asked for a logo, app icon, favicon or social image.",
+    "file": "skills/design-skill/references/brand-marks.md",
+    "sections": [
+      [
+        "start-from-one-idea",
+        "Start from one idea"
+      ],
+      [
+        "offer-real-choices",
+        "Offer real choices"
+      ],
+      [
+        "draw-it-properly",
+        "Draw it properly"
+      ],
+      [
+        "check-it-is-not-someone-else-39-s",
+        "Check it is not someone else&#39;s"
+      ],
+      [
+        "set-the-lockup",
+        "Set the lockup"
+      ],
+      [
+        "ship-the-set",
+        "Ship the set"
+      ]
+    ]
+  },
+  {
     "slug": "library/starter-kit",
     "title": "Starter kit",
     "group": "Type, spacing and SVG",
@@ -576,7 +620,7 @@
     "title": "starter.css",
     "group": "Type, spacing and SVG",
     "layer": "craft",
-    "description": "Landing-page kit: tokens, header, hero, frames, bento, pricing, FAQ, footer and twelve direction presets.",
+    "description": "Landing-page kit: tokens, header, hero, frames, bento, pricing, FAQ, footer and a layout for each of thirteen directions.",
     "file": "skills/design-skill/assets/starter.css",
     "sections": [
       [

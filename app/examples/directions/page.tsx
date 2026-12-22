@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { ArrowRight } from "lucide-react";
 import { Header, Footer } from "../../components/shell";
 import "@fontsource-variable/inter/opsz.css";
 import "@fontsource-variable/geist";
@@ -33,22 +32,137 @@ type Row = {
   secondary: string;
   steps: [string, string][];
   note?: string;
+  photo?: string;
 };
 const rows: Row[] = [
   { dir: "", name: "Clean product", category: "B2B SaaS", brand: "Planwise", pill: "Quarterly planning, now with goals", title: "Plan the quarter in one shared place.", lede: "Roadmaps, owners and progress that the whole team can read without a meeting.", primary: "Start free", secondary: "Book a demo", steps: [["Draft", "Turn goals into projects with owners."], ["Align", "Share one plan across teams."], ["Track", "See progress without status meetings."]] },
   { dir: "dark-technical", name: "Dark technical", category: "Developer tool", brand: "Relay", pill: "v2.4 · cold starts under 50ms", title: "Deploy edge functions in one command.", lede: "Write a handler, run relay deploy, and it is live in 30 regions with logs and rollbacks.", primary: "Get started", secondary: "Read the docs", steps: [["Write", "Plain TypeScript handlers."], ["Deploy", "One command, every region."], ["Observe", "Logs and traces built in."]] },
   { dir: "luminous", name: "Luminous AI", category: "Consumer AI", brand: "Muse", pill: "Now on iPhone and Mac", title: "Your ideas, sorted while you think.", lede: "Speak or scribble. Muse turns loose thoughts into notes, tasks and drafts you can use.", primary: "Try Muse free", secondary: "See examples", steps: [["Capture", "Voice, text or photos."], ["Sort", "Notes, tasks and drafts."], ["Use", "Share or send anywhere."]] },
-  { dir: "editorial", name: "Editorial", category: "Design studio", brand: "Atelier North", pill: "Now booking projects for spring", title: "We design quiet brands for loud markets.", lede: "Identity, packaging and websites for independent companies that would rather be remembered than noticed.", primary: "Start a project", secondary: "Selected work", steps: [["Listen", "Two weeks inside your business."], ["Shape", "One clear idea, many expressions."], ["Launch", "Everything ready to use."]] },
-  { dir: "warm-organic", name: "Warm organic", category: "Bakery", brand: "Crumb & Co.", pill: "Open daily from 7am", title: "Sourdough, baked before you wake.", lede: "Slow-fermented loaves and pastries from a small oven on Mill Lane. Order ahead or drop by.", primary: "Order for pickup", secondary: "See the menu", steps: [["Mix", "Flour from a local mill."], ["Rest", "Thirty-six hours of fermentation."], ["Bake", "Out of the oven at 6am."]], note: "Needs real photography of bread and the shop." },
-  { dir: "luxury", name: "Luxury refined", category: "Jewellery", brand: "MAISON VALE", pill: "The Heirloom Collection", title: "Fine jewellery, made to be inherited.", lede: "Recycled gold and ethically sourced stones, set by hand in our Paris atelier.", primary: "Book an appointment", secondary: "Explore the collection", steps: [["Design", "Drawn by hand."], ["Craft", "Set in our atelier."], ["Keep", "Lifetime care included."]], note: "Needs editorial photography." },
-  { dir: "bold", name: "Bold expressive", category: "Festival", brand: "NORTHERN LIGHTS", pill: "14–16 August · Riverside Park", title: "Three nights. Forty acts. One city.", lede: "Weekend passes on sale now. Day tickets from Friday.", primary: "Get tickets", secondary: "See the lineup", steps: [["Friday", "Electronic and late sets."], ["Saturday", "Headliners on two stages."], ["Sunday", "Daytime and family stage."]] },
+  { dir: "editorial", name: "Editorial", category: "Design studio", brand: "Atelier North", pill: "Now booking projects for spring", title: "We design quiet brands for loud markets.", lede: "Identity, packaging and websites for independent companies that would rather be remembered than noticed.", primary: "Start a project", secondary: "Selected work", photo: "Selected work, one project at full width", steps: [["Listen", "Two weeks inside your business."], ["Shape", "One clear idea, many expressions."], ["Launch", "Everything ready to use."]] },
+  { dir: "warm-organic", name: "Warm organic", category: "Bakery", brand: "Crumb & Co.", pill: "Open daily from 7am", title: "Sourdough, baked before you wake.", lede: "Slow-fermented loaves and pastries from a small oven on Mill Lane. Order ahead or drop by.", primary: "Order for pickup", secondary: "See the menu", photo: "Loaves cooling on the counter", steps: [["Mix", "Flour from a local mill."], ["Rest", "Thirty-six hours of fermentation."], ["Bake", "Out of the oven at 6am."]], note: "Needs real photography of bread and the shop." },
+  { dir: "luxury", name: "Luxury refined", category: "Jewellery", brand: "MAISON VALE", pill: "The Heirloom Collection", title: "Fine jewellery, made to be inherited.", lede: "Recycled gold and ethically sourced stones, set by hand in our Paris atelier.", primary: "Book an appointment", secondary: "Explore the collection", photo: "A ring on bare skin, close and dim", steps: [["Design", "Drawn by hand."], ["Craft", "Set in our atelier."], ["Keep", "Lifetime care included."]], note: "Needs editorial photography." },
+  { dir: "bold", name: "Bold expressive", category: "Festival", brand: "NORTHERN LIGHTS", pill: "14–16 August · Riverside Park", title: "Three nights. Forty acts. One city.", lede: "Weekend passes on sale now. Day tickets from Friday.", primary: "Get tickets", secondary: "See the lineup", photo: "The crowd from the main stage", steps: [["Friday", "Electronic and late sets."], ["Saturday", "Headliners on two stages."], ["Sunday", "Daytime and family stage."]] },
   { dir: "playful", name: "Playful", category: "Kids app", brand: "Doodlebug", pill: "Ages 4 to 8", title: "Little stories, big imaginations.", lede: "Kids draw a character and Doodlebug turns it into a bedtime story they can read along with.", primary: "Download free", secondary: "For parents", steps: [["Draw", "Any character, any style."], ["Listen", "A new story each night."], ["Read", "Words light up as they read."]] },
   { dir: "brutalist", name: "Brutalist raw", category: "Indie studio", brand: "INDEX/STUDIO", pill: "Est. 2019 · two people", title: "Software, sites and other experiments.", lede: "We build tools for ourselves and sometimes for you. Everything we ship is listed below.", primary: "Index", secondary: "Contact", steps: [["Tools", "Things we use daily."], ["Client sites", "Kept simple and fast."], ["Experiments", "Some of them broken."]] },
-  { dir: "retro", name: "Retro nostalgic", category: "Record shop", brand: "Side B Records", pill: "New arrivals every Thursday", title: "Second-hand vinyl, first-hand stories.", lede: "Crates of soul, jazz and the odd oddity, graded honestly and played before they are priced.", primary: "Browse the crates", secondary: "Sell your records", steps: [["Dig", "Thousands of records in store."], ["Listen", "Every record played first."], ["Trade", "Fair prices for collections."]] },
+  { dir: "retro", name: "Retro nostalgic", category: "Record shop", brand: "Side B Records", pill: "New arrivals every Thursday", title: "Second-hand vinyl, first-hand stories.", lede: "Crates of soul, jazz and the odd oddity, graded honestly and played before they are priced.", primary: "Browse the crates", secondary: "Sell your records", photo: "A worn record sleeve", steps: [["Dig", "Thousands of records in store."], ["Listen", "Every record played first."], ["Trade", "Fair prices for collections."]] },
   { dir: "trust", name: "Trust and clarity", category: "Clinic", brand: "Harbor Health", pill: "Accepting new patients", title: "Same-week appointments with a family doctor.", lede: "Book online, see a doctor who knows your history, and get results explained in plain language.", primary: "Book an appointment", secondary: "Check your insurance", steps: [["Book", "Choose a time online."], ["Visit", "In person or video."], ["Follow up", "Results within two days."]] },
-  { dir: "cinematic", name: "Cinematic immersive", category: "Mountain lodges", brand: "ALTITUDE", pill: "Winter season opens 1 December", title: "Sleep above the clouds.", lede: "Six cabins at 2,100 metres, reached by a ten-minute cable car.", primary: "Check availability", secondary: "The cabins", steps: [["Arrive", "Cable car from the village."], ["Stay", "Six cabins, wood-fired."], ["Wake", "Above the cloud line."]], note: "Needs real landscape photography or video; gradient shown as a stand-in." },
-  { dir: "commerce", name: "Commerce catalog", category: "DTC product", brand: "Kettle One", pill: "Free shipping over £50", title: "The kettle that holds 80° for an hour.", lede: "Set the exact temperature for green tea or pour-over and keep it there.", primary: "Add to cart · £129", secondary: "Compare models", steps: [["Set", "Choose 40° to 100°."], ["Hold", "Keeps temperature for 60 min."], ["Pour", "Gooseneck spout for control."]], note: "Needs consistent product photography." },
+  { dir: "cinematic", name: "Cinematic immersive", category: "Mountain lodges", brand: "ALTITUDE", pill: "Winter season opens 1 December", title: "Sleep above the clouds.", lede: "Six cabins at 2,100 metres, reached by a ten-minute cable car.", primary: "Check availability", secondary: "The cabins", photo: "The cabins above the cloud line", steps: [["Arrive", "Cable car from the village."], ["Stay", "Six cabins, wood-fired."], ["Wake", "Above the cloud line."]], note: "Needs real landscape photography or video; gradient shown as a stand-in." },
+  { dir: "commerce", name: "Commerce catalog", category: "DTC product", brand: "Kettle One", pill: "Free shipping over £50", title: "The kettle that holds 80° for an hour.", lede: "Set the exact temperature for green tea or pour-over and keep it there.", primary: "Add to cart · £129", secondary: "Compare models", photo: "The kettle, side on, plain background", steps: [["Set", "Choose 40° to 100°."], ["Hold", "Keeps temperature for 60 min."], ["Pour", "Gooseneck spout for control."]], note: "Needs consistent product photography." },
 ];
+function Photo({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="dg-photo">
+      <span>Photograph: {children}</span>
+    </div>
+  );
+}
+// A small piece of the real thing for the directions that can show their product in code.
+const visuals: Record<string, React.ReactNode> = {
+  "": (
+    <table className="dg-plan">
+      <thead>
+        <tr>
+          <th scope="col">Project</th>
+          <th scope="col">Owner</th>
+          <th scope="col">Due</th>
+          <th scope="col">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Usage-based billing</td>
+          <td>Priya</td>
+          <td>14 Mar</td>
+          <td>Waiting on legal</td>
+        </tr>
+        <tr>
+          <td>Shared inbox beta</td>
+          <td>Tom</td>
+          <td>21 Mar</td>
+          <td>On track</td>
+        </tr>
+        <tr>
+          <td>EU data region</td>
+          <td>Ana</td>
+          <td>30 Mar</td>
+          <td>On track</td>
+        </tr>
+      </tbody>
+    </table>
+  ),
+  "dark-technical": (
+    <pre className="dg-code">
+      <code>{`// hello.ts
+export default async (req: Request) => {
+  const city = req.headers.get("x-city");
+  return Response.json({ hello: city });
+};
+
+$ relay deploy
+  uploaded   hello.ts  1.2 kB
+  live in    30 regions, 4.1 s
+  rollback   relay rollback 2f9c`}</code>
+    </pre>
+  ),
+  luminous: (
+    <div className="dg-note">
+      <p>“Call Sam about the venue, and I had an idea for the intro, start with the storm.”</p>
+      <ul>
+        <li>
+          <b>Task</b> Call Sam about the venue
+        </li>
+        <li>
+          <b>Draft</b> Intro: open on the storm
+        </li>
+      </ul>
+    </div>
+  ),
+  playful: (
+    <div className="dg-story">
+      <b>Tonight’s story</b>
+      <p>
+        Zog had three legs and one very big <mark>secret</mark>.
+      </p>
+    </div>
+  ),
+  brutalist: (
+    <table className="dg-plan">
+      <tbody>
+        <tr>
+          <td>2026</td>
+          <td>Tidy, a file renamer</td>
+          <td>works</td>
+        </tr>
+        <tr>
+          <td>2025</td>
+          <td>Site for a ferry company</td>
+          <td>live</td>
+        </tr>
+        <tr>
+          <td>2024</td>
+          <td>Radio that only plays rain</td>
+          <td>broken</td>
+        </tr>
+      </tbody>
+    </table>
+  ),
+  trust: (
+    <div className="dg-slots">
+      <b>Next available</b>
+      <ul>
+        <li>
+          Tue 10:20 <span>Dr. Okafor</span>
+        </li>
+        <li>
+          Wed 14:00 <span>Dr. Lind</span>
+        </li>
+        <li>
+          Thu 09:40 <span>Dr. Okafor</span>
+        </li>
+      </ul>
+    </div>
+  ),
+};
 export default function Directions() {
   return (
     <>
@@ -58,8 +172,8 @@ export default function Directions() {
         <section className="dg-intro" id="index">
           <h1>One kit, thirteen directions.</h1>
           <p>
-            Every sample below is the same <code>starter.css</code> and the same markup. Only the{" "}
-            <code>data-direction</code> value and its fonts change. The brands are fictional.
+            Every sample below uses the same markup. The <code>data-direction</code> value changes the layout, type,
+            colour and surfaces. The brands are fictional, and striped areas mark where a real photograph belongs.
           </p>
           <nav aria-label="Directions">
             {rows.map((r) => (
@@ -85,11 +199,9 @@ export default function Directions() {
                 {r.primary}
               </a>
             </div>
-            <div className="g-hero dg-hero">
+            <div className="g-hero">
               <div className="g-wrap">
-                <span className="g-pill">
-                  <b>●</b> {r.pill}
-                </span>
+                <span className="g-pill">{r.pill}</span>
                 <h2 className="g-display">{r.title}</h2>
                 <p className="g-lede">{r.lede}</p>
                 <div className="g-actions">
@@ -97,9 +209,10 @@ export default function Directions() {
                     {r.primary}
                   </a>
                   <a className="g-btn g-btn-secondary g-btn-lg" href={`#${r.dir || "clean"}`}>
-                    {r.secondary} <ArrowRight size={15} />
+                    {r.secondary}
                   </a>
                 </div>
+                <div className="g-frame">{visuals[r.dir] ?? <Photo>{r.photo}</Photo>}</div>
               </div>
             </div>
             <div className="g-wrap dg-steps">

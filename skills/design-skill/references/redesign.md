@@ -5,7 +5,7 @@ Load when asked to improve, modernise, polish or redesign something that already
 ### Look before touching anything
 * **Confidence Level**: Requirement
 * **Purpose**: Fix the real problems instead of restyling at random.
-* **Constraint**: Run it. Capture the main screens at 390px and 1440px in each theme, and keep them as the "before". Run `scripts/check-ui.mjs` on the source and the page. Click through the primary task. Read the tokens, components and recent commits, which often record what the owner already chose on purpose.
+* **Constraint**: Run it. Capture the main screens at 390×844 and 1440×780 in each theme, and keep them as the "before". Run `scripts/check-ui.mjs` on the source and the page. Click through the primary task. Read `DESIGN.md` if there is one, then the tokens, components and recent commits: they record what the owner already chose on purpose.
 * **Example**:
   * **Bad**: Reading one component, then swapping fonts and radii everywhere.
   * **Good**: "The sign-up button sits below a 900px illustration on phones" is found in the first screenshot.
@@ -53,3 +53,5 @@ Load when asked to improve, modernise, polish or redesign something that already
 * **Confidence Level**: Requirement
 * **Purpose**: Let the owner judge the change.
 * **Constraint**: Capture the same views after. Report what changed and why, what you deliberately kept, checker results before and after, and anything not checked. Do not claim better conversion or performance without measurements.
+
+When they react to it, follow [feedback and record](feedback-and-record.md).

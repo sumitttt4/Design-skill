@@ -1,157 +1,112 @@
 # Style directions
 
-Load after the [category playbook](category-playbook.md) suggests directions, or whenever a page needs a defined look.
+Load when a page needs a look and the project has none. Read the picker, choose one direction, and use that section only.
 
-Clean is one direction, not the default for everything. A restaurant, a festival, a luxury hotel and a developer tool should not look alike. Each direction below is a complete recipe: pick one (occasionally blend two, for example Editorial + Warm organic), then apply its recipe on top of the [visual craft baseline](visual-craft.md). The baseline's spacing, contrast, control and honesty rules still apply in every direction.
+A bakery, a festival and a developer tool should not share a page. Each direction sets a **layout** as well as a palette. If you could swap the colours of two of your pages and nobody would notice, you changed the paint and kept the template.
 
-### Choose a direction deliberately
-* **Confidence Level**: Pattern
-* **Purpose**: Match the look to what is sold and who buys it.
-* **Reasoning**: Templates that feel right for their category share a recognisable direction; mismatches (a law firm in neon, a festival in grey Inter) feel wrong before a word is read.
-* **Constraint**: State the chosen direction and why in the design decision. Use only the fonts listed for that direction or the baseline list, unless the brand supplies its own. Fonts listed are SIL OFL unless marked.
-* **Exceptions**: An existing brand system overrides the recipe; keep its identity and borrow only structure.
+| If the product is | Start with |
+| --- | --- |
+| Software people use at work | 1 Clean product, 2 Dark technical |
+| An assistant or a consumer AI app | 3 Luminous AI |
+| A studio, publication, architect or adviser | 4 Editorial, 9 Brutalist raw |
+| Food, craft, wellness | 5 Warm organic |
+| Jewellery, fashion, private service | 6 Luxury refined |
+| A festival, sport or campaign | 7 Bold expressive |
+| Kids, creators, community | 8 Playful |
+| Records, games, vintage | 10 Retro nostalgic |
+| Health, money, law, public service | 11 Trust and clarity |
+| Travel, hardware, film | 12 Cinematic immersive |
+| Anything with a price and a basket | 13 Commerce catalog |
 
----
+**Pattern.** Name the direction and why it suits this product, plus the one you rejected. Blend two at most, with one leading. A brand's own fonts and colours replace the recipe; keep its identity and borrow the structure. Fonts below are SIL OFL. `data-direction` in the [starter kit](starter-kit.md) builds each layout.
 
 ## 1. Clean product
-**Feels** calm, precise, trustworthy. **Fits** B2B SaaS, productivity, fintech, analytics, HR, ops tools.
-- **Type**: Inter, Geist, Instrument Sans, Hanken Grotesk, Onest. Display 64–72px weight 500, −0.045em.
-- **Colour**: white or #FAFAF9; ink #0A0A0A; one restrained accent (ink black, forest green, burnt sienna, deep teal, cobalt alone, or the brand's own hue) for the primary action. Never mix purple and blue.
-- **Surfaces**: 16–24px radius, 1px 8% borders, soft shadows, raised #F5F5F4 panels.
-- **Visual**: real product UI in a window frame over a soft mesh gradient; bento cards with UI fragments.
-- **Motion**: fade-rise entrances, subtle hover.
-- **Buttons**: 40px, 10px radius or pill, solid ink or accent.
-- **Signature**: announcement pill, framed product screenshot, logo strip, three-tier pricing.
-- **Avoid**: illustration mascots, multiple accents, heavy gradients on text.
+**Layout**: headline left, supporting line and actions right on the same row, then the real product at full width. Sections are ruled columns rather than cards.
+**Type**: Inter, Geist, Instrument Sans, Hanken Grotesk. 56–64px, weight 500.
+**Colour**: white or #FAFAF9, ink #0A0A0A, one accent for the main action.
+**Shows**: the actual screen with a believable day's data in it.
+**Avoid**: centring everything, a pill above the headline, three icon cards, a stock three-tier price table.
 
 ## 2. Dark technical
-**Feels** powerful, engineered, fast. **Fits** developer tools, APIs, infrastructure, AI platforms, security, data.
-- **Type**: Geist + Geist Mono, Inter + JetBrains Mono, Space Grotesk (for character) + Space Mono.
-- **Colour**: #000–#0A0A0A background, #FAFAFA text, #A1A1AA muted; one clear accent (crisp white on obsidian, amber, emerald, cyan, or burnt orange) for actions and live states. Never default to purple-on-blue dark mode glows.
-- **Surfaces**: near-black cards #0A0A0B with 1px rgba(255,255,255,.08) borders; inner glows; 12–16px radius.
-- **Visual**: terminal or code blocks with real syntax, product UI, dot grids, beams, shader fields (MeshGradient, GodRays, Dithering) kept dark and slow.
-- **Motion**: typing or stepping sequences, gradient borders that move slowly, cursor-reactive light only on desktop.
-- **Buttons**: white solid primary (#fff on #000) or accent; ghost secondary with 8% white fill.
-- **Signature**: copyable install command in the hero, changelog link pill, metric strip in mono.
-- **Avoid**: pure neon on pure black for body text; unreadable 10px mono.
+**Layout**: copy beside working code or a log, on visible hairline columns. Facts sit in joined cells, not floating cards.
+**Type**: Geist with Geist Mono; mono for code, versions and measurements only.
+**Colour**: #000–#0A0A0A, text #FAFAFA, muted #A1A1AA, one signal colour for live states.
+**Shows**: the install command, real output, real latency.
+**Avoid**: neon glows, a terminal that prints nonsense, mono for prose.
 
 ## 3. Luminous AI
-**Feels** soft, optimistic, intelligent. **Fits** consumer AI, assistants, AI productivity, wellness apps.
-- **Type**: Inter Display, Geist, Sora, Outfit; optional Instrument Serif for one phrase.
-- **Colour**: light, airy neutrals with subtle mist, warm sand, soft sage or pale sky washes in light; deep charcoal with restrained slate or warm amber light in dark. Never default to purple-blue or navy-to-violet gradients.
-- **Surfaces**: frosted glass panels (backdrop blur, 70–85% surface), large 24–32px radii.
-- **Visual**: product conversation or output over MeshGradient/GrainGradient; floating chips showing results.
-- **Motion**: slow shader drift, gentle float on chips (2–4px), staggered message reveals.
-- **Buttons**: pill buttons; primary ink or gradient-free accent.
-- **Signature**: prompt box in the hero, example outputs, "how it thinks" step cards.
-- **Avoid**: glowing brain orbs and robots; vague "AI-powered" claims without showing output.
+**Layout**: the one centred page. Everything narrows to an input, then shows what comes out.
+**Type**: Inter Display, Sora or Outfit. Pill controls, 28–32px radii.
+**Colour**: near-white with one pale wash (sage, sand or sky) rising from the bottom edge.
+**Shows**: a real prompt and its real result, including the messy input.
+**Avoid**: orbs, sparkles, purple-blue haze, "AI-powered" without an output.
 
 ## 4. Editorial
-**Feels** considered, literate, confident. **Fits** studios, agencies, publications, newsletters, professional services, architecture, culture.
-- **Type**: Instrument Serif, Newsreader, Gloock or Libre Caslon for display; Inter, Hanken Grotesk or Work Sans for text. Serif display may go large (80–140px) at weight 400.
-- **Colour**: paper whites (#F7F5F0) or ink black; one muted accent (oxblood, forest, ink blue).
-- **Surfaces**: few cards; hairline rules, columns and generous margins carry structure.
-- **Visual**: strong photography, large type as image, numbered lists, pull quotes.
-- **Motion**: minimal; text reveals by line, image fades.
-- **Buttons**: understated text links with arrows, or small solid ink buttons.
-- **Signature**: asymmetric grid, issue/section numbers, captions, index of work.
-- **Avoid**: SaaS bento and gradient blobs; more than one serif.
+**Layout**: the headline is the picture: 90–124px, edge to edge. A caption row beneath holds date, summary and action. Lists become an index with rules.
+**Type**: Instrument Serif, Newsreader or Gloock at weight 400, with a quiet grotesk for text.
+**Colour**: paper #F7F5F0 or white, ink, one deep accent used once or twice.
+**Shows**: the work, large, one piece at a time.
+**Avoid**: cards, shadows, a second serif.
 
 ## 5. Warm organic
-**Feels** human, tactile, honest. **Fits** food and drink, cafés, bakeries, wellness, skincare, craft, sustainability, local makers.
-- **Type**: Fraunces (soft) or Young Serif for display; Figtree, DM Sans or Plus Jakarta Sans for text.
-- **Colour**: oat, clay, sage, olive, terracotta; ink brown text (#2B1E17).
-- **Surfaces**: rounded 20–28px, soft textures (PaperTexture shader, grain), no hard borders.
-- **Visual**: real photography of product and people (supplied or licensed) is essential; hand-drawn marks only if supplied by an illustrator.
-- **Motion**: gentle, slow; no techy effects.
-- **Buttons**: pill, earthy accent.
-- **Signature**: ingredient or process story, maker portrait, location and hours, menu or product cards with prices.
-- **Avoid**: cold greys, neon, generic stock smiles, self-drawn SVG objects.
+**Layout**: photograph first and tall, with copy tucked beside it. Hours, address and prices come before the story.
+**Type**: Fraunces or Young Serif, with Figtree or DM Sans.
+**Colour**: oat, clay, olive, ink brown #2B1E17. Take the accent from the product itself.
+**Shows**: the food, the hands, the room.
+**Avoid**: shipping without photographs, drawn SVG loaves and pots.
 
 ## 6. Luxury refined
-**Feels** quiet, expensive, exclusive. **Fits** fashion, jewelry, watches, premium hotels, high-end real estate, perfume, private services.
-- **Type**: Cormorant Garamond, Bodoni Moda or Gloock for display at light weights and generous tracking (+0.02 to +0.1em for small caps labels); Inter or Hanken Grotesk light for text.
-- **Colour**: black, ivory, stone, champagne; almost no accent colour.
-- **Surfaces**: square or 2px radius, thin rules, vast whitespace.
-- **Visual**: full-bleed editorial photography or video; product isolated on plain backgrounds.
-- **Motion**: slow crossfades, long durations (800–1200ms), no bounce.
-- **Buttons**: thin outlined rectangles, uppercase small labels with tracking.
-- **Signature**: centered wordmark, collection names, minimal copy, appointment or reservation CTA.
-- **Avoid**: discounts shouting, emoji, rounded pill-heavy UI, busy grids.
+**Layout**: a full-width picture, then a small centred headline (32–46px) and a great deal of space. Quiet is the point.
+**Type**: Cormorant Garamond or Bodoni Moda, light. Small tracked labels.
+**Colour**: ivory, black, stone. No accent.
+**Shows**: one object, close.
+**Avoid**: large type, filled buttons, discounts, grids of six.
 
 ## 7. Bold expressive
-**Feels** loud, energetic, unmissable. **Fits** festivals, concerts, sports, youth brands, streetwear drops, product launches, campaigns.
-- **Type**: Anton, Bebas Neue or Big Shoulders Display (condensed) or Archivo/Bricolage Grotesque at heavy weights; pair with Inter or Space Grotesk for text. Display may be 120–220px.
-- **Colour**: two or three saturated colours with black or white; colour blocks as layout.
-- **Surfaces**: full-bleed colour sections, stickers, rotated labels, marquees.
-- **Visual**: photography or video of people and moments, cut-outs, big numbers (date, price, countdown).
-- **Motion**: marquees, scroll-linked scale, snappy 200–300ms transitions; respect reduced motion.
-- **Buttons**: large (48–56px), high-contrast, sometimes with hard shadows.
-- **Signature**: date/venue/price above the fold, lineup or drop grid, ticket CTA repeated.
-- **Avoid**: shouting every element; condensed caps for body text; low-contrast neon on photos.
+**Layout**: type wall to wall at 120–190px, then a strip with date, place and ticket button. Colour blocks are the grid.
+**Type**: Anton, Bebas Neue or Archivo at heavy widths; Inter for facts.
+**Colour**: black or white plus one or two saturated colours used in full blocks.
+**Shows**: people, the line-up, the number that matters.
+**Avoid**: shouting in every section, thin accents on black.
 
 ## 8. Playful
-**Feels** friendly, fun, approachable. **Fits** consumer apps, kids, games, creator tools, community products, pets.
-- **Type**: Bricolage Grotesque, Syne, Unbounded (sparingly), Outfit, Figtree; rounded geometric feel.
-- **Colour**: bright but harmonious palette of 3–4 hues on white or a pastel base; categorical colour per feature.
-- **Surfaces**: chunky 24–32px radii, thick 2px borders or hard offset shadows (4px 4px 0) in ink.
-- **Visual**: app screenshots in tilted phones, stickers, 3D emoji-style renders (supplied or licensed), colourful UI fragments.
-- **Motion**: springy hovers, wiggle on success, bouncy but short.
-- **Buttons**: chunky pills with hard shadow, press-down on active.
-- **Signature**: feature cards in different colours, mascot only if one exists, social proof as fun counters.
-- **Avoid**: corporate stock photos; more than one novelty display face.
+**Layout**: a coloured block with the product leaning out of it. Each feature owns a colour and keeps it.
+**Type**: Bricolage Grotesque or Outfit at 700.
+**Colour**: three or four clear hues on cream, with ink outlines and hard 3–6px shadows.
+**Shows**: the thing a child or creator makes with it.
+**Avoid**: pastel gradients, a mascot nobody supplied.
 
 ## 9. Brutalist raw
-**Feels** honest, unpolished on purpose, opinionated. **Fits** indie studios, art, culture, experimental products, indie developers.
-- **Type**: Space Grotesk, Space Mono, Archivo, JetBrains Mono; system fonts are valid.
-- **Colour**: pure black/white with one primary (red, blue, yellow) or the browser defaults.
-- **Surfaces**: 0 radius, visible 1–2px black borders, exposed grid, no shadows.
-- **Visual**: raw screenshots, lists, tables, ASCII, unretouched photos.
-- **Motion**: none or instant state changes.
-- **Buttons**: rectangles with borders, underlined links.
-- **Signature**: visible structure, index lists, timestamps.
-- **Avoid**: accidental mess; it must still be legible, accessible and aligned.
+**Layout**: one ruled sheet. Headline, summary, actions and index are cells that share borders.
+**Type**: Space Grotesk, Archivo or the system font. Links are underlined.
+**Colour**: black, white and one primary.
+**Shows**: the list of work, with dates and states.
+**Avoid**: misalignment passed off as attitude.
 
 ## 10. Retro nostalgic
-**Feels** warm, familiar, characterful. **Fits** games, record shops, cafés, vintage goods, streetwear, creator brands.
-- **Type**: Young Serif, DM Serif Display, Space Mono, Bricolage Grotesque; one pixel or slab face only if the brand calls for it.
-- **Colour**: faded palettes (mustard, teal, tomato, cream) or CRT darks with phosphor accents.
-- **Surfaces**: grain (GrainGradient, PaperTexture), halftone (HalftoneDots), stamps, badges.
-- **Visual**: dithered imagery (ImageDithering, Dithering), scanned textures, product photos with film grain.
-- **Motion**: stepped or frame-based, short.
-- **Buttons**: badge-like, bordered, slight hard shadows.
-- **Signature**: era references used sparingly, catalogue numbers, sticker labels.
-- **Avoid**: pastiche of a specific existing brand; illegible pixel text for body copy.
+**Layout**: a square sleeve on one side, a stamped label and headline on the other. Catalogue numbers do the navigation.
+**Type**: DM Serif Display or Young Serif, with Space Mono for numbers.
+**Colour**: mustard, tomato and cream, or a dark screen with one phosphor colour.
+**Shows**: the object, worn. Grain and halftone belong here ([materials](background-rules.md)).
+**Avoid**: copying one real brand's era, pixel type for reading.
 
 ## 11. Trust and clarity
-**Feels** safe, competent, accessible. **Fits** healthcare, insurance, banking, government, legal, education, nonprofits, senior audiences.
-- **Type**: Public Sans, Inter, IBM Plex Sans, Source Sans-like neutrals; body 17–18px.
-- **Colour**: white, soft blue or green tints, high-contrast text, semantic colours used clearly.
-- **Surfaces**: 12–16px radius, visible borders, clear sections.
-- **Visual**: real people photography (licensed), simple icons, step diagrams, credentials.
-- **Motion**: almost none.
-- **Buttons**: large (44–48px), clear labels ("Book an appointment").
-- **Signature**: credentials, plain-language FAQ, contact options, accessibility statement.
-- **Avoid**: jargon, low-contrast greys, decorative motion, dark patterns.
+**Layout**: the task is on the first screen: slots, a quote form, a phone number. Headline at 40–52px beside it.
+**Type**: Public Sans or IBM Plex Sans; body 17–18px.
+**Colour**: white and one tint, one clear accent, 7:1 text where possible.
+**Shows**: real names, credentials, opening hours, fees.
+**Avoid**: jargon, decoration, anything that moves.
 
 ## 12. Cinematic immersive
-**Feels** epic, sensory, aspirational. **Fits** hardware, automotive, travel, hospitality, architecture, film, outdoor gear.
-- **Type**: Inter Display or Hanken Grotesk light at large sizes; Cormorant for premium travel; minimal text.
-- **Colour**: taken from the imagery; overlays and scrims for legibility.
-- **Surfaces**: full-bleed sections, few cards.
-- **Visual**: high-resolution video or photography (supplied or licensed), 3D product renders, scroll-driven sequences.
-- **Motion**: scroll-linked reveals, slow parallax on media (not text), video loops.
-- **Buttons**: minimal, often white outline on imagery.
-- **Signature**: specs as large numbers, feature callouts pinned to imagery, booking or configure CTA.
-- **Avoid**: shipping without real imagery; this direction fails with placeholders.
+**Layout**: the picture is the page. Words hold the bottom-left corner over a scrim, with the action opposite.
+**Type**: Inter Display or Hanken Grotesk at weight 300, 64–88px.
+**Colour**: taken from the photograph.
+**Shows**: the place or object at full bleed; specifications as large numbers.
+**Avoid**: this direction entirely when there is no real imagery.
 
 ## 13. Commerce catalog
-**Feels** shoppable, clear, desirable. **Fits** DTC brands, e-commerce, marketplaces, food delivery.
-- **Type**: Inter, Figtree, Hanken Grotesk; brand display face for the logo and hero only.
-- **Colour**: neutral canvas so products carry colour; accent for "Add to cart" and badges.
-- **Surfaces**: product cards with 8–16px radius, consistent image ratios (4:5 or 1:1).
-- **Visual**: consistent product photography, lifestyle images, UGC only if real.
-- **Motion**: image swap on hover, quick add feedback.
-- **Buttons**: full-width add-to-cart on mobile, sticky purchase bar.
-- **Signature**: bestsellers grid, reviews with counts (real), shipping and returns facts, bundles.
-- **Avoid**: hiding price; fake scarcity timers; inconsistent product image crops.
+**Layout**: gallery and buy column. Name, price, options and the button are visible together. On phones the button stays reachable.
+**Type**: Inter or Figtree; the headline is a product name at 32–42px.
+**Colour**: neutral, so the products carry it.
+**Shows**: consistent product shots at one ratio, delivery and returns beside the price.
+**Avoid**: hidden prices, countdown timers, a brand film above the product.

@@ -5,10 +5,10 @@ Load when defining colour roles, palettes, contrast or light and dark themes.
 ### Choose roles before counts and keep accents restrained
 * **Confidence Level**: Pattern
 * **Purpose**: Make color communicate coherent meaning instead of decorative noise.
-* **Reasoning**: Mixing multiple competing brand hues (especially purple + blue together) or coloring every badge randomly breaks visual hierarchy and makes interfaces look AI-generated.
-* **Constraint**: Keep 85-95% of surfaces in calibrated light or dark neutrals (canvas, cards, hairlines, primary and muted ink). Pick ONE primary accent hue suited to the product for primary actions and focus rings. Never mix purple/violet and blue together as co-equal accents or gradient washes unless the user explicitly provides those brand colors. Reserve semantic colors (green, amber, red) strictly for real status signals, and allow categorical palettes only in data charts or labeled categories where colors encode real data.
+* **Reasoning**: Competing hues and randomly coloured badges break hierarchy and look generated.
+* **Constraint**: Keep 85-95% of surfaces in calibrated light or dark neutrals (canvas, cards, hairlines, primary and muted ink). Pick ONE primary accent hue suited to the product for primary actions and focus rings. Reserve semantic colors (green, amber, red) strictly for real status signals, and allow categorical palettes in charts and for named categories that keep their colour everywhere.
 * **Example**:
-  * **Bad**: Purple eyebrow pills, blue primary buttons, violet-blue hero glow, and green/amber decorative badges on neutral feature cards.
+  * **Bad**: Three button colours, a tinted glow, and green and amber badges that signal nothing.
   * **Good**: Neutral canvas and borders, one clear action hue suited to the domain (such as ink black, forest green, warm terracotta, cobalt alone, or amber), with semantic hues reserved strictly for status.
 * **Exceptions**: Supplied brand systems that explicitly specify multiple brand hues, or data visualizations requiring categorical legends.
 

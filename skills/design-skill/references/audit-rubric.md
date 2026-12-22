@@ -8,7 +8,7 @@ Load for `/design-skill audit`, design reviews, pre-launch checks and "why does 
 * **Confidence Level**: Requirement
 * **Purpose**: Report observed issues, not guesses from source code.
 * **Reasoning**: Many failures (overflow, contrast over images, focus clipping, font fallback) only appear in a render.
-* **Constraint**: Start with the [checker](verification.md) for measured failures, then render the interface at 1440px and 390px (plus 1024px for product UI), in each supported theme. Exercise the primary task with mouse, keyboard only and touch emulation. Trigger loading, empty, error and success states where possible. Read the source for semantics, tokens and states. Note what you could not inspect.
+* **Constraint**: Start with the [checker](verification.md) for measured failures, then render the interface at 1440×780 and 390×844 (plus 1024px for product UI), in each supported theme. Exercise the primary task with mouse, keyboard only and touch emulation. Trigger loading, empty, error and success states where possible. Read the source for semantics, tokens and states. Note what you could not inspect.
 * **Exceptions**: When only screenshots are available, say so and limit findings to what is visible.
 
 ### Preserve intent
@@ -42,9 +42,9 @@ Score each area 0–3 (0 broken, 1 weak, 2 solid, 3 excellent) and list findings
 | Severity | Meaning | Examples |
 | --- | --- | --- |
 | Critical | Blocks a task, excludes a group of users, or misleads | Form cannot be submitted by keyboard; text fails 3:1; fake testimonials; page overflows at 390px hiding the CTA |
-| Major | Clearly harms usability, trust or perceived quality | Missing error states; three button styles; unrequested purple-and-blue AI-slop palette or rainbow badge soup; hero visual is clip-art; body text 13px grey on grey |
-| Minor | Polish issues a careful user notices | Uneven section padding; orphan word in headline; icon misaligned by 1px |
-| Suggestion | Optional improvements or taste calls | Try the serif accent on one phrase; tighten the KPI strip |
+| Major | Clearly harms usability, trust or perceived quality | Missing error states; three button styles; an unrequested stock palette; hero visual is clip-art; body text 13px grey on grey |
+| Minor | Polish issues a careful user notices | Uneven section padding; orphan word in headline; more than ten text sizes |
+| Suggestion | Optional improvements or taste calls | Swap the third card for a table; tighten the KPI strip |
 
 Mark each finding as **measured** (contrast ratio, computed size, observed overflow) or **judgment** (taste hypothesis), and never present a judgment as a measured failure.
 
@@ -67,7 +67,7 @@ Assets 1 · Accessibility 1 · Responsive 2 · Motion 3 · Performance 2 · Dist
 
 2. [Major · judgment] Feature section is three identical icon cards
    Where: /#features
-   Fix: replace icons with product fragments (the inbox row, the rule editor, the chart) per visual-craft §6.
+   Fix: replace icons with product fragments (the inbox row, the rule editor, the chart).
 
 ## Not inspected
 Screen reader output, physical touch device, slow-network loading.
@@ -84,4 +84,4 @@ When time is short, check only these, in order:
 4. Is the primary action the most prominent element?
 5. Are loading, empty and error states present for the main data?
 6. Is anything fabricated (logos, testimonials, metrics)?
-7. Is there an obvious unconsidered AI-slop tell (unrequested purple+blue mix, sparkle icons, gradient headline text, rainbow decorative badges, em-dash copy, identical icon cards)?
+7. Does the first screen pass the [swap test](anti-slop-rules.md#the-swap-test)?

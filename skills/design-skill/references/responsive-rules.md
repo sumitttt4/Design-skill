@@ -6,7 +6,7 @@ Load when making layouts work across widths, zoom levels, touch and long content
 * **Confidence Level**: Pattern
 * **Purpose**: Keep the important task usable at every width.
 * **Reasoning**: Device labels do not predict long strings, zoom or translations.
-* **Constraint**: Choose breakpoints when the composition needs them. Reorder only with a sensible reading and focus order. Inspect 320px reflow, small mobile and wide screens, long labels, zoom and landscape where relevant.
+* **Constraint**: Choose breakpoints when the composition needs them. Reorder only with a sensible reading and focus order. Inspect 320px reflow, small mobile, a short laptop (about 780px of visible height) and wide screens, long labels, zoom and landscape where relevant.
 * **Example**:
   * **Bad**: Keep four columns until labels break into letters.
   * **Good**: Collapse a grid once content no longer fits and retain the primary action.

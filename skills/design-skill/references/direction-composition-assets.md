@@ -29,4 +29,4 @@ Load when choosing a visual direction, comparing compositions or sourcing images
   * **Bad**: Reuse a reference's customer logos and trace its illustration.
   * **Good**: Create original explanatory graphics and accurately attributed real examples.
 
-For optional library selection and observation-to-decision notes, read [landing-page research](landing-page-research.md).
+For a site the user shared, read [working from a reference](landing-page-research.md).

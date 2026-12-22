@@ -1,65 +1,43 @@
 # Landing page composition
 
-Load when building or redesigning a landing, marketing, launch or waitlist page. Start from the [category playbook](category-playbook.md), then pair with a [style direction](style-directions.md), the [visual craft baseline](visual-craft.md) and [landing-page research](landing-page-research.md).
+Load when building or redesigning a landing, marketing, launch or waitlist page. The [style direction](style-directions.md) sets the layout; this guide decides what goes in it.
 
-Order sections by the visitor's questions: what is it, is it for me, how does it work, can I trust it, what does it cost, what do I do now. The library below covers those questions; choose and order what the product needs rather than using every section.
+### Budget the first screen
+**Requirement.** A common laptop shows about 1440×780 of page once the browser takes its share; many show less. At that size a visitor must see what this is, who it is for and the main action, plus the top of the thing itself. Check at 780px tall, not on a tall monitor.
 
-### Pick one hero pattern
-* **Confidence Level**: Pattern
-* **Purpose**: Start from a proven focal structure.
-* **Reasoning**: Strong templates reuse a small set of hero structures and vary content, visual and type, not the structure.
-* **Constraint**: Choose one and name it in your design decision.
+| Part | Budget at 780px tall |
+| --- | --- |
+| Header | 64px |
+| Space above the headline | 48–80px |
+| Headline | 1–2 lines, at most 200px. One very large line is fine when the type is the picture |
+| Supporting line and actions | 120–160px |
+| Product or picture | whatever remains, at least 160px visible |
 
-| Pattern | Structure | Fits |
+* **Bad**: 140px of padding, a pill, a three-line headline, and the button at 790px.
+* **Good**: headline and actions share a row, and the product starts at 420px.
+
+### Lead with what only this product has
+**Taste hypothesis.** List three things a competitor could not put on their page: real output, a real number with a source, a photograph, a decision you made. The first screen shows one of them. If the page still reads well with the name swapped for a competitor's, it is not finished.
+
+### Order sections by the visitor's questions
+**Pattern.** What is it, is it for me, how does it work, can I trust it, what does it cost, what now. Write the questions for this product, answer each once, and stop. Four strong sections beat nine.
+
+| Section | Earns its place when | Build it as |
 | --- | --- | --- |
-| A · Centered + product frame | Announcement pill → headline → sub → two buttons → proof line → large framed product UI below, often over a gradient or shader field | SaaS, AI tools, dev tools |
-| B · Split | Copy left (40–45%), visual right; visual can bleed off the edge | Apps, hardware, single-feature products |
-| C · Full-bleed visual | Shader, render or photograph fills the hero; copy sits in a calm corner with a scrim | Brand, launch, AI, studios |
-| D · Editorial type | Large display type (serif accent allowed), minimal visual, strong grid | Studios, portfolios, publications |
-| E · Waitlist | Centered headline, inline email field + button, social-proof count, visual behind | Pre-launch |
+| Demonstration | The product can be shown working | A usable or real-looking piece, not a picture of a dashboard |
+| Before and after | The change is visible | Same content both sides, same size |
+| How it works | Order matters | Steps with a result each; number them only then |
+| Features | There are more than two worth knowing | Vary the shapes: one large, a table, a short list |
+| Proof | It is real and attributable | Name, role, source |
+| Price | You have one | A plain figure first; tiers only if they exist |
+| Questions | People ask them | Native `<details>`, five or so |
+| Final action | The page is long | Repeat the first action, same words |
 
-* **Example**:
-  * **Bad**: A hero with copy, a separate illustration, floating stickers and a code block all competing.
-  * **Good**: Pattern A with a product window and nothing else in the first viewport.
-
-### Hero anatomy
-* **Confidence Level**: Pattern
-* **Constraint**:
-  - Announcement pill: 12–13px, subtle border, optional arrow, links somewhere real.
-  - Headline: display scale, two lines.
-  - Sub: 18px muted, max 560px.
-  - Actions: primary + secondary, 40–48px.
-  - Proof line (optional): only real ratings, counts or logos, or omit.
-  - Visual: starts 64–80px below the actions; frame radius 20–24px.
-  - The first viewport should show the headline, actions and the top of the visual.
-
-### Section library
-* **Confidence Level**: Pattern
-* **Constraint**: Each section uses: small eyebrow or pill (optional) → H2 (max two lines) → one-sentence intro (max 600px) → content. Keep headings aligned the same way across the page (all centred or all left).
-
-| Section | Anatomy | Notes |
-| --- | --- | --- |
-| Logo strip | 5–6 monochrome logos, 40% opacity, one row | Real customers only |
-| Feature bento | 3–6 cards in a 12-column grid (spans 7+5, 4+4+4, 6+6), each with a mini UI fragment on top | The core "what it does" section |
-| How it works | 3 numbered steps in a row, each with a small visual | Keep copy to one sentence each |
-| Feature rows | Alternating text / visual rows, visual in a frame | 2–3 rows maximum |
-| Metrics | 3–4 large numbers with labels | Only true or labelled figures |
-| Testimonials | Quote cards with name, role, avatar | Real only; otherwise omit |
-| Pricing | 2–3 tiers, recommended tier raised or outlined, monthly/yearly toggle if real | Same card height; feature lists aligned |
-| FAQ | 5–7 questions, accessible accordion, two-column on desktop | Answer objections |
-| Final CTA | Contained panel (radius 24px) with the hero visual language, headline, one primary action | Repeats the main action |
-| Footer | Logo + one-line description, 3–4 link columns, legal row | 14px links, muted |
-
-### Bento grids
-* **Confidence Level**: Pattern
-* **Constraint**: 12-column grid, 16px gap, cards 16–24px radius, 24–32px padding. Mix spans so the grid has one dominant card. Top half of each card is a visual fragment on a slightly raised surface; bottom is title (H3) and one sentence. Equal heights within a row.
+### Give sections different shapes
+**Pattern.** Never use the same skeleton (label, heading, intro, three cards) twice in a row. Alternate density: a wide demonstration, then a quiet ruled list, then a dark panel. No section should need more than about one and a half screens to read at 780px tall, unless it is a table or an article.
 
 ### Keep it honest
-* **Confidence Level**: Requirement
-* **Constraint**: Fictional products, people, logos, ratings and numbers must be labelled as samples or left out. Never invent testimonials or customer logos for a real product. A polished page with fake proof is still a failure.
+**Requirement.** Fictional products, people, logos, ratings and numbers are labelled as samples or left out. Never invent testimonials or customers.
 
-### Structure public pages for search and answer engines (SEO and AEO)
-* **Confidence Level**: Pattern
-* **Purpose**: Make public product and docs pages easy for both people and AI answer engines to parse accurately.
-* **Reasoning**: Pages built from generic divs, vague slogans and hidden client-only text rank poorly and get misquoted by search and AI systems.
-* **Constraint**: Use one `<h1>` and a clean heading hierarchy. Open with a plain 40 to 60 word summary of what the product does and who it serves. Use real HTML `<table>` markup for comparisons and native `<details>` for FAQs. Pair visible content with accurate JSON-LD structured data (`SoftwareApplication`, `FAQPage`, `WebSite`, `BreadcrumbList`), canonical URLs, `sitemap.xml`, crawler-friendly `robots.txt`, and `/llms.txt` for developer tools. Never fabricate claims in schema that do not exist visibly on the page.
+### Make public pages findable
+**Pattern.** One `<h1>`, a clean heading order and a plain 40–60 word description near the top. Real `<table>` for comparisons. A unique title and description per page, a canonical URL that does not redirect, a sitemap listing those same URLs, and structured data that matches what is visible (`SoftwareApplication`, `BlogPosting`, `BreadcrumbList`). Every page needs a social image at 1200×630.

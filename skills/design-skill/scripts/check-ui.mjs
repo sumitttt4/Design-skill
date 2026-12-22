@@ -9,6 +9,7 @@
  * Options: --json  --shots <dir>  --widths 390,1440  --themes light,dark
  * No dependencies for the static scan. Page checks use the project's own
  * Playwright if it has one; without it they are reported as skipped.
+ * If the folder you run it from has a DESIGN.md, fonts on the page are compared with it.
  * It only reads files and opens the URLs you pass. Exit code 1 means failures.
  *
  * Silence a deliberate choice with a comment on the same or previous line:
@@ -17,7 +18,7 @@
  *
  * Licence: MIT, as part of Design Skill.
  */
-import { readFileSync, readdirSync, statSync, mkdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync, mkdirSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 
@@ -166,11 +167,20 @@ function findPlaywright() {
   return null;
 }
 
+// Font names written down in the project's DESIGN.md, or null when it has none.
+function recordedFonts() {
+  if (!existsSync("DESIGN.md")) return null;
+  const names = [...readFileSync("DESIGN.md", "utf8").matchAll(/^\s*fontFamily:\s*(.+)$/gm)].flatMap((m) => m[1].split(","));
+  return names.length ? names.map((n) => n.replace(/["']/g, "").trim()) : null;
+}
+
 // Runs in the page.
-function measure() {
+function measure(recorded) {
   const out = [];
   const say = (level, rule, el, message) => out.push({ level, rule, el, message });
   const vw = document.documentElement.clientWidth;
+  const vh = innerHeight;
+  const desktop = vw > 900;
   const name = (el) => {
     const cls = typeof el.className === "string" && el.className.trim().split(/\s+/)[0];
     const label = (el.innerText || el.getAttribute("aria-label") || "").trim().replace(/\s+/g, " ").slice(0, 32);
@@ -221,6 +231,7 @@ function measure() {
   let unmeasured = 0;
   const seen = new Set();
   const families = new Set();
+  const sizes = new Map();
   for (const el of document.body.querySelectorAll("*")) {
     if (el.closest("svg, [aria-hidden='true'], script, style, noscript, :disabled") || !shown(el)) continue;
     const own = [...el.childNodes].filter((n) => n.nodeType === 3 && /[\p{L}\p{N}]/u.test(n.textContent));
@@ -228,6 +239,8 @@ function measure() {
     const s = getComputedStyle(el);
     const size = parseFloat(s.fontSize);
     families.add(s.fontFamily.split(",")[0].replace(/["']/g, ""));
+    const step = Math.round(size * 10) / 10;
+    sizes.set(step, (sizes.get(step) ?? 0) + 1);
     if (size < 11) say("warn", "tiny-text", name(el), `Text renders at ${Math.round(size * 10) / 10}px`);
     const bg = behind(el);
     if (!bg) {
@@ -246,6 +259,14 @@ function measure() {
     if (hides && el.scrollWidth > el.clientWidth + 2) say("warn", "clipped-text", name(el), "Text is cut off");
   }
   if (families.size > 4) say("warn", "font-count", "page", `${families.size} font families in use: ${[...families].join(", ")}`);
+
+  if (desktop && sizes.size > 12) say("warn", "type-sizes", "page", `${sizes.size} text sizes in use (${[...sizes.keys()].sort((a, b) => a - b).join(", ")})`);
+  if (recorded) {
+    const plain = (f) => f.toLowerCase().replace(/ variable$/, "").trim();
+    const known = new Set(recorded.map(plain));
+    const strays = [...families].filter((f) => !known.has(plain(f)) && !/^(ui-|system-ui|-apple-system|sans-serif|serif|monospace)/.test(plain(f)));
+    if (strays.length) say("warn", "font-drift", "page", `Font not in DESIGN.md: ${strays.join(", ")}`);
+  }
 
   const h1 = [...document.querySelectorAll("h1")].filter(shown);
   if (h1.length !== 1) say("warn", "h1-count", "page", `${h1.length} visible h1 headings`);
@@ -286,6 +307,56 @@ function measure() {
     const inline = getComputedStyle(el).display === "inline";
     if (!inline && !field && (r.height < 24 || r.width < 24) && crowded(el, r)) say("warn", "small-target", name(el), `Target is ${Math.round(r.width)}×${Math.round(r.height)}px, and too close to its neighbour (24×24 minimum)`);
   }
+
+  // What a visitor sees before scrolling, at a laptop's or phone's real height.
+  if (h1[0] && scrollY === 0) {
+    const low = h1[0].getBoundingClientRect().bottom;
+    const actions = controls.filter((el) => !el.closest("header, nav, footer") && !el.matches(".skip-link, [href='#main']"));
+    const first = Math.min(...actions.map((el) => el.getBoundingClientRect().bottom).filter((y) => y > 0));
+    if (low > vh) say("warn", "first-screen", name(h1[0]), `Headline ends ${Math.round(low - vh)}px below a ${vh}px tall screen`);
+    else if (Number.isFinite(first) && first > vh) say("warn", "first-screen", "page", `First action sits ${Math.round(first - vh)}px below a ${vh}px tall screen`);
+  }
+  if (desktop) {
+    const px = (v) => Math.round(parseFloat(v) || 0);
+    const sections = [...document.querySelectorAll("section")].filter((el) => shown(el) && !el.parentElement.closest("section, article"));
+    for (const el of sections) {
+      const height = el.getBoundingClientRect().height;
+      const words = (el.innerText.match(/\S+/g) ?? []).length;
+      if (height > vh * 2 && words < height / 6 && !el.querySelector("table")) say("warn", "tall-section", name(el), `Section is ${(height / vh).toFixed(1)} screens tall with ${words} words`);
+    }
+    const pads = new Set(sections.filter((el) => el.getBoundingClientRect().width > vw * 0.9).map((el) => px(getComputedStyle(el).paddingTop)).filter((v) => v >= 40));
+    const banded = sections.filter((el) => el.getBoundingClientRect().width > vw * 0.9 && px(getComputedStyle(el).paddingTop) >= 40).length;
+    if (pads.size > 3 || (pads.size === 3 && banded === 3)) say("warn", "section-rhythm", "page", `Sections start with ${pads.size} different paddings: ${[...pads].sort((a, b) => a - b).join(", ")}px`);
+    const drawn = (s) => rgba(s.backgroundColor)[3] > 0 || parseFloat(s.borderTopWidth) > 0;
+    const heights = new Set(controls.filter((el) => el.matches("a, button") && drawn(getComputedStyle(el))).map((el) => px(el.getBoundingClientRect().height)).filter((v) => v >= 30 && v <= 72));
+    if (heights.size > 4) say("warn", "control-heights", "page", `Buttons come in ${heights.size} heights: ${[...heights].sort((a, b) => a - b).join(", ")}px`);
+    // Neighbours that should match: buttons in one row, cards in one group.
+    const odd = new Set();
+    for (const el of document.body.querySelectorAll("*")) {
+      const next = el.nextElementSibling;
+      if (!next || el.tagName !== next.tagName || odd.has(el.parentElement) || el.closest("svg, [aria-hidden='true']") || !shown(el) || !shown(next)) continue;
+      const [s, t] = [getComputedStyle(el), getComputedStyle(next)];
+      const [b, c] = [el.getBoundingClientRect(), next.getBoundingClientRect()];
+      if (!drawn(s) || !drawn(t) || Math.min(b.height, c.height) < 30) continue;
+      const row = b.top < c.bottom && c.top < b.bottom;
+      const uneven = el.matches("a, button") && row && Math.abs(b.height - c.height) > 2 && el.innerText.trim() && next.innerText.trim();
+      const corners = Math.min(px(s.borderTopLeftRadius), b.height / 2) - Math.min(px(t.borderTopLeftRadius), c.height / 2);
+      const joined = b.right >= c.left - 1 && row;
+      if (uneven) say("warn", "control-heights", name(el), `Buttons side by side are ${px(b.height)}px and ${px(c.height)}px tall`);
+      else if (!joined && el.className && Math.abs(corners) > 4 && !s.borderTopLeftRadius.includes("%")) say("warn", "radius-mix", name(el), `Neighbours have ${px(s.borderTopLeftRadius)}px and ${px(t.borderTopLeftRadius)}px corners`);
+      else continue;
+      odd.add(el.parentElement);
+    }
+    const radii = new Set();
+    for (const el of document.body.querySelectorAll("*")) {
+      const b = el.getBoundingClientRect();
+      if (b.width < 80 || b.height < 34 || el.closest("svg, [aria-hidden='true']") || !shown(el)) continue;
+      const s = getComputedStyle(el);
+      const v = px(s.borderTopLeftRadius);
+      if (v && !s.borderTopLeftRadius.includes("%") && drawn(s)) radii.add(v >= b.height / 2 - 1 ? "pill" : v);
+    }
+    if (radii.size > 5) say("warn", "radius-mix", "page", `${radii.size} corner radii in use: ${[...radii].join(", ")}`);
+  }
   for (const img of document.images) {
     if (img.complete && !img.naturalWidth && shown(img)) say("fail", "broken-image", img.getAttribute("src"), "Image failed to load");
     if (!img.hasAttribute("alt")) say("fail", "img-alt", img.getAttribute("src"), "Image has no alt attribute");
@@ -300,11 +371,12 @@ async function checkPages(urls) {
     return;
   }
   if (flags.shots) mkdirSync(flags.shots, { recursive: true });
+  const recorded = recordedFonts();
   const browser = await chromium.launch();
   const jobs = urls.flatMap((url) => flags.themes.split(",").flatMap((theme) => flags.widths.split(",").map((w) => ({ url, theme, width: Number(w) }))));
   const run = async ({ url, theme, width }) => {
     const at = `${url} @${width} ${theme}`;
-    const context = await browser.newContext({ viewport: { width, height: width < 700 ? 844 : 900 }, colorScheme: theme, reducedMotion: "reduce" });
+    const context = await browser.newContext({ viewport: { width, height: width < 700 ? 844 : 780 }, colorScheme: theme, reducedMotion: "reduce" });
     const page = await context.newPage();
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
@@ -321,7 +393,7 @@ async function checkPages(urls) {
         await document.fonts.ready;
       });
       await page.waitForTimeout(250);
-      const { out, measured, unmeasured } = await page.evaluate(measure);
+      const { out, measured, unmeasured } = await page.evaluate(measure, recorded);
       for (const f of out) add(f.level, f.rule, at, `${f.message}: ${f.el}`);
       for (const e of new Set(errors)) add("fail", "console-error", at, e.split("\n")[0].slice(0, 160));
       const loops = await page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running" && a.effect?.getTiming().iterations === Infinity).length);

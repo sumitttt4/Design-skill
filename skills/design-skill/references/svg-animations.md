@@ -21,7 +21,7 @@ Inline SVG beats bloated no-code embeds and heavy canvas bundles for structured 
 
 - **Bind directly to CSS tokens**: Use `var(--fg)`, `var(--muted)`, `var(--line)`, `var(--card)`, and your single `var(--accent)` inside SVG attributes so light and dark themes switch with zero duplicate SVGs.
 - **One accent for focus, neutrals for structure**: Keep inactive nodes and plates in calibrated neutrals (`4%-10%` opacity fills and hairline borders). Reserve the single accent hue for the active layer, active connector, and focused state.
-- **Avoid rainbow layer coloring**: Do not color layer 1 blue, layer 2 purple, layer 3 green, layer 4 orange, layer 5 pink unless each color encodes a real semantic category used elsewhere in the product.
+- **Colour layers only when the colour names them**: If each layer is a real part of the product, it may own a colour, as long as the same colour follows it in lists, tabs and docs. Otherwise keep structure neutral.
 
 ## 4. Motion, performance and reduced motion
 

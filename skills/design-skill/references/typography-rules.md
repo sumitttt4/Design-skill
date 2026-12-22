@@ -6,7 +6,7 @@ Load when choosing typefaces, setting type hierarchy and rhythm, or loading font
 * **Confidence Level**: Taste hypothesis
 * **Purpose**: Make typography fit language, brand and reading.
 * **Reasoning**: Category-to-personality tables oversimplify type selection.
-* **Constraint**: Inspect existing branding, glyph/language support, numerals, x-height, weight range, licensing and actual strings. Pair faces only when the contrast helps. A single family may be enough. Poppins is valid when considered.
+* **Constraint**: Inspect existing branding, glyph/language support, numerals, x-height, weight range, licensing and actual strings. Pair faces only when the contrast helps. A single family may be enough. Keep the family the project already uses; changing it is a redesign and needs a yes.
 * **Example**:
   * **Bad**: All developer tools must use monospace headings.
   * **Good**: Compare the real product name, data table and multilingual content in candidate faces.

@@ -1,6 +1,6 @@
 # Starter kit
 
-Load when building a landing page, marketing page or product screen without an existing design system. The kit at [assets/starter.css](../assets/starter.css) implements the [visual craft baseline](visual-craft.md) as plain CSS, with presets for the [style directions](style-directions.md).
+Load when building a landing page, marketing page or product screen without an existing design system. The kit at [assets/starter.css](../assets/starter.css) implements the [visual craft baseline](visual-craft.md) as plain CSS, with a layout and tokens for each [style direction](style-directions.md).
 
 ### Start from the kit, then make it specific
 * **Confidence Level**: Pattern
@@ -21,7 +21,7 @@ Load when building a landing page, marketing page or product screen without an e
 | `--g-line`, `--g-border` | Border colour and width |
 | `--g-accent`, `--g-on-accent` | Primary action |
 | `--g-font`, `--g-display`, `--g-mono` | Text, display and mono families |
-| `--g-display-weight`, `--g-display-tracking`, `--g-display-case` | Display style |
+| `--g-display-size`, `--g-display-leading`, `--g-display-weight`, `--g-display-tracking`, `--g-display-case` | Display style |
 | `--g-btn-radius`, `--g-radius`, `--g-radius-lg` | Control, card and frame radii |
 | `--g-shadow`, `--g-btn-shadow` | Elevation (hard offset shadows in playful and retro) |
 
@@ -33,31 +33,37 @@ Layout `g-wrap`, `g-section`, `g-head`, `g-eyebrow`, `g-h2`; header `g-header`, 
 
 ## Hero markup
 
-Pattern A, centered with product frame:
+Write the parts in this order. `data-direction` arranges them: the same markup gives a split page, a wall of type, a full-bleed picture or a buy column.
 
 ```html
 <section class="g-hero"><div class="g-wrap">
-  <a class="g-pill" href="#new"><b>New</b> What changed →</a>
-  <h1 class="g-display">Headline in two balanced lines.</h1>
-  <p class="g-lede">One or two sentences that say what it does and for whom.</p>
+  <a class="g-pill" href="/changes">Optional: one real, current fact</a>
+  <h1 class="g-display">What it does, in two lines.</h1>
+  <p class="g-lede">Who it is for and what they get.</p>
   <div class="g-actions">
-    <a class="g-btn g-btn-primary g-btn-lg" href="#start">Get started</a>
-    <a class="g-btn g-btn-secondary g-btn-lg" href="#how">See how it works</a>
+    <a class="g-btn g-btn-primary g-btn-lg" href="/start">Get started</a>
+    <a class="g-btn g-btn-secondary g-btn-lg" href="/how">See how it works</a>
   </div>
-  <div class="g-frame" style="margin-top:72px;padding:64px 64px 0">
-    <div class="g-frame-art"><!-- gradient, shader or image --></div>
-    <div class="g-window"><div class="g-window-bar"><i></i><i></i><i></i></div><!-- product UI --></div>
-  </div>
+  <div class="g-frame"><!-- the product, a photograph or a form --></div>
 </div></section>
 ```
 
-Pattern B, split: put copy and visual in `<div class="g-wrap g-split">` inside `g-hero`. Pattern C, full-bleed: `<section class="g-fullbleed">` with an `<img>`, `<video>` or `g-frame-art` as the first child and copy in `g-wrap`. Pattern D, editorial: use `data-direction="editorial"` and let `g-display` run larger and left-aligned. Pattern E, waitlist: replace `g-actions` with a form using `g-input` and `g-btn-primary`, and put the visual in a `g-frame` below.
+| Direction | Where the frame goes |
+| --- | --- |
+| default, `editorial`, `bold`, `brutalist` | Below, full width |
+| `dark-technical`, `playful`, `trust` | Right of the copy |
+| `warm-organic`, `retro`, `commerce` | Left of the copy |
+| `luxury` | Above, edge to edge |
+| `cinematic` | Behind everything |
+| `luminous` | Below, centred |
+
+Drop `g-pill` unless it says something current. Change `--g-display-size` to resize the headline. For a custom arrangement use `g-wrap g-split` or `g-fullbleed` and place the parts yourself.
 
 ## Sections
 
 ```html
 <section class="g-section"><div class="g-wrap">
-  <div class="g-head"><span class="g-eyebrow">Features</span><h2 class="g-h2">Section headline.</h2><p>One-sentence intro.</p></div>
+  <div class="g-head"><h2 class="g-h2">Section headline.</h2><p>One-sentence intro.</p></div>
   <div class="g-bento">
     <article class="g-card g-span-7"><div class="g-card-visual"><!-- UI fragment --></div>
       <div class="g-card-body"><h3>Card title</h3><p>One sentence.</p></div></article>
@@ -97,7 +103,7 @@ The mobile sidebar needs a menu button in the top bar that toggles `data-open`, 
 
 ## Tailwind mapping
 
-Map tokens into the theme instead of hard-coding values (full approach in [design tokens](design-tokens.md)): `colors.bg = var(--g-bg)`, `colors.fg`, `colors.muted`, `colors.accent`; `borderRadius.card = var(--g-radius)`; `fontFamily.display = var(--g-display)`. Keep the kit's numbers: container 1200px, section padding 120/80px, controls h-10, card padding 7, gaps 4.
+Map tokens into the theme instead of hard-coding values (full approach in [design tokens](design-tokens.md)): `colors.bg = var(--g-bg)`, `colors.fg`, `colors.muted`, `colors.accent`; `borderRadius.card = var(--g-radius)`; `fontFamily.display = var(--g-display)`. Keep the kit's numbers: container 1200px, section padding 96/64px, controls h-10, card padding 7, gaps 4.
 
 ## After building
 Run the craft checklist in [visual craft](visual-craft.md) on real renders at desktop and mobile widths, in every theme the page supports.

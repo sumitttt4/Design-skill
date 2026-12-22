@@ -1,84 +1,50 @@
-# Avoid unconsidered defaults and AI slop
+# Avoid unconsidered defaults
 
-Load when choosing a visual direction, whenever output risks looking generic, and as a mandatory pre-ship gate before finishing.
+Load as the last gate before reporting visual work as done, and whenever a page risks looking generic.
 
-### Reject default purple-and-blue AI slop
-* **Confidence Level**: Requirement (default reject unless user explicitly supplies the brand colors)
-* **Purpose**: Eliminate the single strongest visual tell of unconsidered AI-generated interfaces.
-* **Reasoning**: Language models heavily default to mixing purple, violet, indigo and blue across backgrounds, hero glows, badges and buttons. Saying "purple gradients are allowed if considered" acts as a loophole that models exploit immediately.
-* **Constraint**: Do not combine purple/violet and blue together as co-equal accents, gradient washes, dark navy-to-purple backgrounds, or purple badges paired with blue CTAs. Keep 85-95% of the interface in calibrated light or dark neutrals and pick ONE domain-appropriate primary accent hue (for example ink black, deep forest green, warm terracotta, crisp cobalt alone, ochre, crimson, or slate). Only use purple or a purple-blue palette when the user explicitly provides those brand hex codes or specifically asks for them.
-* **Example**:
-  * **Bad**: Dark navy `#0b1026` background with violet mesh glow, purple-to-blue gradient headline, indigo badges and a blue primary CTA on a generic SaaS or developer tool.
-  * **Good**: Neutral `#ffffff` or `#09090b` canvas, crisp hairline borders, one clear primary action color (such as `#0a0a0a`, `#14532d`, or `#b45309`), and semantic colors reserved strictly for real status indicators.
-* **Exceptions**: An existing brand identity whose documented brand colors explicitly include purple or blue-purple, or a user who directly asks for purple/blue.
+A default is only a problem when nobody chose it. If the brand or the user asked for something below, keep it. Rows marked ✓ are found by the [checker](verification.md); the rest need your eyes.
 
-### Reject random rainbow decoration
-* **Confidence Level**: Pattern
-* **Purpose**: Make color carry clear hierarchy instead of turning neutral UI into confetti.
-* **Reasoning**: Assigning a different bright color (blue, purple, green, amber) to every step badge, eyebrow pill, feature icon or command tag breaks visual hierarchy and makes status colors meaningless.
-* **Constraint**: Keep eyebrows, step numbers, neutral pills and command chips uniform and neutral. Reserve bright semantic hues (green, amber, red) strictly for genuine status states (pass, warning, error) or data visualizations with a legend.
-* **Example**:
-  * **Bad**: Step 1 in blue, Step 2 in purple, Step 3 in green; blue/amber/violet/green pill chips on neutral commands.
-  * **Good**: Uniform neutral bordered step badges and monospace pills; one primary CTA color; green/amber/red used only on real status values.
-* **Exceptions**: Intentional categorical data charts or explicitly playful consumer brands (see [style directions](style-directions.md) §8).
+## Replace these
 
-### Notice the second-generation defaults
-* **Confidence Level**: Taste hypothesis
-* **Purpose**: Catch the look models reach for once purple gradients are banned.
-* **Reasoning**: Avoiding one cliché tends to produce the next one. Each item below is fine when chosen for a reason. Several together, on a product that did not ask for them, read as generated.
-* **Constraint**: If three or more of these appear, remove or replace until each survivor has a reason tied to this product:
-  - Cream background, serif headline and terracotta accent for a product that is not a bakery, a book or a studio.
-  - One italic serif phrase inside an otherwise sans headline.
-  - Small uppercase tracked label above every section heading.
-  - 01 / 02 / 03 numbering on things that have no order.
-  - A pill with a pulsing dot above the headline.
-  - Hairline grid boxes and a four-number stat strip where the numbers say little.
-  - Monospace for ordinary labels, to look technical.
-  - Cards with a coloured stripe down one side.
-  - A fake terminal or dashboard whose content means nothing when read.
-  - Copy in threes, or "Not X. Just Y." rhythm.
-  - Two-line headline of the form "Noun phrase. Opposite noun phrase."
-* **Example**:
-  * **Bad**: A payroll tool with a cream page, an italic serif accent, numbered sections and a stat strip reading "4 / 13 / 160+".
-  * **Good**: The same tool opening on an actual payslip with the deduction people always ask about explained in place.
-* **Exceptions**: A direction chosen for the category, such as Editorial for a publication, may use its own signatures in full.
-
-### Show something true
-* **Confidence Level**: Requirement
-* **Purpose**: Avoid fabricated proof.
-* **Reasoning**: A realistic-looking mockup can be mistaken for shipped results.
-* **Constraint**: Label illustrative samples, fictional data and concepts. Do not fabricate testimonials, ratings, customer logos, metrics or intentionally bad baselines. Keep claims and attribution accurate.
-* **Example**:
-  * **Bad**: A hand-built comparison is presented as a measured model benchmark.
-  * **Good**: A walkthrough says it is illustrative and lists what is untested.
-
-### Earn the decoration
-* **Confidence Level**: Taste hypothesis
-* **Purpose**: Make visual details support the whole composition.
-* **Reasoning**: Adding generic sparkles, floating badges or unrelated illustrations clutters the screen without explaining the product.
-* **Constraint**: Choose one personality carrier deliberately (typography, real product UI, photography, or one restrained interactive surface). Remove any decoration that competes with the primary task.
-* **Example**:
-  * **Bad**: Adding `Sparkles` icons next to headings and tilted floating pills around a hero card.
-  * **Good**: Showing real product UI or an interactive control that demonstrates what the product actually does.
-
-## Mandatory pre-ship reject gate
-
-Before reporting a UI as done, run the [checker](verification.md), inspect the rendered page and **replace** any of the following unless explicitly requested by the user. Rows the script can detect are marked ✓; the rest need your eyes.
-
-| Tell (default reject) | Replace with |
+| Tell | Do instead |
 | --- | --- |
-| ✓ Mixed purple + blue / violet + indigo gradients, glows, or buttons + badges | Neutral canvas (85-95%) + ONE chosen accent hue suited to the domain ([color](core-color-rules.md)) |
-| Rainbow-colored step numbers, eyebrows, or feature icon circles | Uniform neutral chrome; color reserved for primary CTA and real status |
-| ✓ `Sparkles`, magic wand, or glowing orb AI clichés | Concrete UI output, real status indicators, or plain typography |
-| ✓ Gradient text on headlines (`bg-clip-text text-transparent`) | Solid high-contrast ink; let type scale and spacing carry emphasis |
-| Centred hero, three equal icon cards, logo strip, testimonial carousel, CTA band | Composition chosen from [category playbook](category-playbook.md) and [landing composition](landing-composition.md) |
-| ✓ "Unlock", "seamless", "revolutionize", "next-level", "supercharge", "elevate" | Specific claim with a number, capability, or concrete example ([UX writing](ux-writing.md)) |
-| ✓ Em dashes in headlines, subtitles, UI copy, or metadata | Periods, colons, commas or parentheses for clean human cadence ([UX writing](ux-writing.md)) |
-| Glassmorphism, glow and noise plastered on every surface | One surface treatment, used only where depth layering means something |
-| `rounded-2xl` and `shadow-lg` on every element | One radius family and elevation only where something floats |
-| Fake logos, "10,000+ happy customers", five-star ratings without a source | Real proof, or none, or clearly labelled samples |
-| Dashboard of eight equal KPI tiles with sparklines | Lead with the exception queue or next decision ([product UI](product-ui.md)) |
-| Tilted floating status pills scattered around a hero card | Let the live interface frame carry the proof without sticker clutter |
-| Animated everything on scroll, bouncing buttons, parallax text | Motion only where it explains, transitions or confirms ([motion](motion-rules.md)) |
-| Dark mode made by inverting light mode | Designed dark tokens ([design tokens](design-tokens.md)) |
-| Hand-drawn SVG "illustrations" of real objects | Product UI, licensed photography or a restrained generative field |
+| ✓ Purple mixed with blue in gradients, glows, badges and buttons | One accent that suits the subject |
+| ✓ Gradient text | Solid ink; let size carry it |
+| ✓ Sparkles, wands, orbs | The actual output |
+| ✓ "Unlock", "seamless", "supercharge", "elevate" | A fact, a number or an example |
+| ✓ Em dashes through the copy | Full stops, commas, colons |
+| ✓ An action below the first screen on a laptop | The [first-screen budget](landing-composition.md#budget-the-first-screen) |
+| ✓ A dozen text sizes | The type table in [visual craft](visual-craft.md) |
+| Centred pill, headline, two buttons, framed screenshot | The layout of the chosen [direction](style-directions.md) |
+| Three equal icon cards, logo strip, testimonial carousel, closing band | Sections chosen from the visitor's questions |
+| Decorative colour: a new hue per badge or step | Neutral chrome, or colours that name real categories |
+| The same radius and shadow on everything | One radius family; shadow only when something floats |
+| Glass, glow or noise on every surface | One material, in one or two places |
+| Eight equal KPI tiles | The exception queue or the next decision |
+| Fake logos, ratings, "10,000+ customers" | Real proof, or none |
+| Tilted status pills round a screenshot | The product, large |
+| Everything fades up on scroll | Motion where it explains or confirms |
+| Dark mode by inversion | Designed dark tokens |
+| Drawn SVG "illustrations" of objects | Photographs, product, type |
+
+## The second generation
+
+**Taste hypothesis.** Ban one habit and the next appears. Each of these is fine alone, for a reason. Three together read as generated:
+
+- cream page, serif headline, terracotta accent, for a product that is none of those things
+- one italic serif phrase in a sans headline
+- small capitals above every heading
+- 01, 02, 03 on things with no order
+- a row of four statistics that say little
+- mono type for ordinary labels
+- a coloured stripe down one side of a card
+- a terminal or dashboard that means nothing when read
+- "Not X. Just Y." and lists of three in every sentence
+
+## The swap test
+
+**Taste hypothesis.** Replace the name and logo with a competitor's. If nothing on the first screen becomes false or odd, the page is generic however polished it is. Go back to [what only this product has](landing-composition.md#lead-with-what-only-this-product-has).
+
+## Never
+
+**Requirement.** Do not invent testimonials, customers, ratings, metrics or a deliberately bad "before". Label samples and concepts. Never present an illustration as a measured result.

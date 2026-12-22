@@ -33,7 +33,7 @@ Example brief: “Use Design Skill to build an operations dashboard for dispatch
 
 ## Bundle
 
-[skills/design-skill/SKILL.md](skills/design-skill/SKILL.md) is the sole installable entry point. It routes each task to one to four of 31 focused guides, which cover the whole frontend job:
+[skills/design-skill/SKILL.md](skills/design-skill/SKILL.md) is the sole installable entry point. It routes each task to one to four of 33 focused guides, which cover the whole frontend job:
 
 - **Direction and composition**: category playbook, style directions, landing composition, landing-page research, direction/assets, layout.
 - **Visual craft**: visual craft baseline, starter kit, Glaze UI pairing and material finishes (`glazeui.xyz`), typography, color, design tokens and dark mode, icons and imagery, background.

@@ -1,48 +1,42 @@
-# Landing-page reference research
+# Working from a reference
 
-Load when exploring reference libraries or real landing pages to inform a composition.
+Load when the user shares a site, screenshot or video ("like this", "take inspiration from"), or when you look for references yourself.
 
-### Research the question, not the trend
-* **Confidence Level**: Pattern
-* **Purpose**: Find a composition that explains this product.
-* **Reasoning**: Beautiful screenshots do not establish conversion or product fit.
-* **Constraint**: Write audience, promise, primary action, available evidence and visual problem before browsing. Compare a bounded set of meaningfully different approaches, then stop when the composition decision is supported. Skip fresh research for routine fixes.
-* **Example**:
-  * **Bad**: Search best SaaS and copy the first hero.
-  * **Good**: Compare a process demonstration, editorial explanation and real output gallery for an invisible design tool.
+People share a reference for a feeling they cannot name. Your job is to name it, then build that feeling out of this product's own material.
 
-### Translate observation into a decision
-* **Confidence Level**: Pattern
-* **Purpose**: Transfer reasoning rather than borrowed components.
-* **Reasoning**: A source's imagery and layout solve its own content problem.
-* **Constraint**: Inspect actual renders, not only snippets. Record URL/date, what was visible, focal hierarchy, section order, roles of type/color/assets/motion, what to transfer, what to reject and access limits. Archive screenshots do not demonstrate mobile behavior or live interaction.
-* **Example**:
-  * **Bad**: Use Raycast style and assume it converts better.
-  * **Good**: Transfer one focal hierarchy principle into an original explanation; reject the source palette, artwork and claims.
+### Look properly
+**Requirement.** Open the real page and take screenshots at desktop and phone width, or say plainly that you could not. Do not work from memory of a brand. If access is blocked, ask for a screenshot.
 
-### Compose around evidence
-* **Confidence Level**: Pattern
-* **Purpose**: Make the product understandable before decoration.
-* **Reasoning**: A compulsory section sequence can hide the primary task.
-* **Constraint**: Use actual product screens or a labeled illustrative walkthrough. Place installation or the primary action near its explanation. Choose remaining section order from visitor questions, not a mandatory hero/logos/bento/testimonials template. Do not invent proof.
-* **Example**:
-  * **Bad**: Hide install beneath scenery and fake reviews.
-  * **Good**: Show a concise promise, copyable command and interactive explanation.
+### Write down what makes it work
+**Pattern.** Measure before you interpret. Fill this in from the page:
 
-### Keep rights separate from inspiration
-* **Confidence Level**: Requirement
-* **Purpose**: Preserve originality and truthful reporting.
-* **Reasoning**: A public library is not a redistribution license.
-* **Constraint**: Do not bundle proprietary screenshots or copy artwork/code without permission. Check adaptation licenses and retain notices. Design preferences are hypotheses, not measured findings. Do not bypass access controls, buy a subscription or install a scraper as an implicit dependency.
-* **Example**:
-  * **Bad**: Download a paid gallery wholesale.
-  * **Good**: Keep source links and original notes; build original assets and report access limits.
+| Look at | Record |
+| --- | --- |
+| Ground | Colour values, texture, how strong |
+| Light and depth | Where it comes from, what it falls on |
+| Type | Family class, largest and smallest size, weight, tracking |
+| Structure | What sits on the first screen, column edges, how sections differ |
+| Density | Section padding, text per screen |
+| Colour | How many, where, how much area |
+| Movement | What moves, how fast, why |
+| Restraint | What it leaves out |
 
-## Optional research sources
+Then finish one sentence: "It feels ___ because ___." That sentence is what you transfer.
 
-| Source | Useful for | Limits to check |
-| --- | --- | --- |
-| [Mobbin](https://mobbin.com/) | App screens, flows and site references matched to a task | Access and integrations vary. Use an authorized connector when available; never claim gated screens were inspected. |
-| [Lapa Ninja](https://www.lapa.ninja/) | Landing compositions, section discovery and archived versions | Check archive dates; a screenshot may differ from the live product. |
+### Transfer the cause, not the parts
+**Requirement.** Take two or three causes: "print texture under very large light type", "one bright event on a quiet page". Leave the logo, artwork, copy, exact palette and layout. Make the visual from this product's subject. Someone who knows the reference should see a relative, not a copy.
 
-These are starting points, not endorsements, rankings, copied rules or bundled integrations. Other lawful libraries and supplied/live references may serve the task. Verify destinations and capabilities when used. No account, subscription or external template is required by Design Skill.
+* **Bad**: the same planet, the same headline position, a similar blue.
+* **Good**: the same printed calm, carrying this product's real tool window and its own colours.
+
+### Keep what they like already
+**Requirement.** "Take inspiration" rarely means "start again". Say what stays (structure, name, content, fonts) and what the reference changes. If the current structure was liked, keep it and change the surface.
+
+### Agree with a picture
+**Pattern.** For a large change, build the first screen, show it, and only then do the rest. One screenshot settles more than a page of description.
+
+## Finding references yourself
+
+Write the audience, the promise and the visual problem first. Compare three that solve it differently, then stop. Useful places: [Mobbin](https://mobbin.com/) for product flows, [Lapa Ninja](https://www.lapa.ninja/) for landing pages, and the live sites of products the audience already trusts. A gallery screenshot shows neither phone layout nor behaviour, and may be out of date.
+
+**Requirement.** Visible is not licensed. Do not reuse images, code, logos or claims without permission, bypass a login, or report a page as inspected when it was not. Record the link and date.

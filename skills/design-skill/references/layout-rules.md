@@ -15,7 +15,7 @@ Load when setting hierarchy, proportions, density and depth on any screen.
 * **Confidence Level**: Pattern
 * **Purpose**: Keep a product consistent without stamping a template.
 * **Reasoning**: A marketing introduction and a reading tool serve different tasks.
-* **Constraint**: Reuse meaningful type, action, spacing and semantic roles. Allow different section layouts, densities, radii and composition when functions differ. No compulsory max-width tiers, 120px padding, or KPI row.
+* **Constraint**: Reuse meaningful type, action, spacing and semantic roles. Allow different section layouts, densities, radii and composition when functions differ. The numbers in [visual craft](visual-craft.md) are defaults for when nothing else decides; no width, padding or KPI row is compulsory.
 * **Example**:
   * **Bad**: Force the docs into a marketing hero and identical bento cards.
   * **Good**: Use a quiet reading column and navigation for docs, with richer art direction on the landing.

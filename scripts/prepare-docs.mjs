@@ -34,7 +34,7 @@ const groups = [
   [
     "Brief and contract",
     "contract",
-    ["SKILL.md", "direction-composition-assets.md", "landing-page-research.md", "redesign.md"],
+    ["SKILL.md", "direction-composition-assets.md", "landing-page-research.md", "redesign.md", "feedback-and-record.md"],
   ],
   [
     "Direction and anti-slop gate",
@@ -59,6 +59,7 @@ const groups = [
       "iconography-imagery.md",
       "svg-animations.md",
       "motion-rules.md",
+      "brand-marks.md",
       "starter-kit.md",
       "starter.css",
     ],
@@ -94,7 +95,7 @@ const groups = [
 ];
 const descriptions = {
   "SKILL.md": "The entry point: workflow, instruction roles, what to load when and the four request modes.",
-  "starter.css": "Landing-page kit: tokens, header, hero, frames, bento, pricing, FAQ, footer and twelve direction presets.",
+  "starter.css": "Landing-page kit: tokens, header, hero, frames, bento, pricing, FAQ, footer and a layout for each of thirteen directions.",
   "product.css": "Product kit: app shell, forms, tables, badges, alerts, tabs, dialogs, toasts, density modes and dark tokens.",
   "check-ui.mjs": "The checker: scans source for generated-look tells and measures contrast, overflow, focus and names on the rendered page.",
   "THIRD_PARTY_NOTICES.md": "Attribution and licences for adapted guidance and referenced libraries.",
@@ -149,7 +150,7 @@ function render(file, lead = "") {
     ? `## How to use\n\n${
         kit === "product.css"
           ? "Load after `starter.css` for apps, dashboards, admin and settings screens. It reuses the same `--g-*` tokens, so direction presets still apply, and adds status tokens, density modes and dark tokens. Class reference and markup: [starter kit](../references/starter-kit.md#product-kit); guidance: [product UI](../references/product-ui.md)."
-          : "Copy into the project, wrap the page in `class=\"g\"` and optionally set `data-direction` to one of the twelve presets. Class reference and markup: [starter kit](../references/starter-kit.md); recipes: [style directions](../references/style-directions.md)."
+          : "Copy into the project, wrap the page in `class=\"g\"` and optionally set `data-direction` to a direction; each one arranges the same markup differently. Class reference and markup: [starter kit](../references/starter-kit.md); recipes: [style directions](../references/style-directions.md)."
       }\n\n## Source\n\n\`\`\`css\n${file.text}\n\`\`\``
     : isScript
       ? `## How to use\n\nRun it from your project root. Options, rules and limits: [verification](../references/verification.md).\n\n\`\`\`bash\nnode <skill>/scripts/${kit} src/ http://localhost:3000 --shots .design-check\n\`\`\`\n\n## Source\n\n\`\`\`js\n${file.text}\n\`\`\``

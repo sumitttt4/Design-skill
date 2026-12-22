@@ -91,7 +91,7 @@ export function Footer() {
             <a href={project.href}>
               <img src={project.image} alt="" width={960} height={600} loading="lazy" />
               <strong>
-                {project.name} <ArrowUpRight size={20} strokeWidth={1.6} aria-hidden="true" />
+                {project.name} <ArrowUpRight size={17} strokeWidth={1.7} aria-hidden="true" />
               </strong>
               <span>{project.text}</span>
             </a>

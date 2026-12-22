@@ -1,6 +1,6 @@
 # Visual craft baseline
 
-Load for any marketing page, landing page, portfolio or product screen where visual quality matters, and whenever the project has no established design system. Ready-made tokens and components implementing this baseline live in the [starter kit](starter-kit.md). Requirement = correctness/accessibility obligation; Pattern = adaptable starting point; Taste hypothesis = design judgment to validate in context.
+Load for any marketing page, landing page, portfolio or product screen where visual quality matters, and whenever the project has no established design system. Ready-made tokens and components implementing this baseline live in the [starter kit](starter-kit.md).
 
 This is a quality floor, not a house style. An existing brand, design system or user instruction wins. When none exists, build to these specs instead of improvising. The values come from measuring well-regarded commercial site templates (Framer and Figma community) and describe how polished pages are actually built: one calm type family, small precise controls, generous space and one high-fidelity visual.
 

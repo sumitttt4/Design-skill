@@ -1,6 +1,6 @@
 # Color roles and contrast
 
-Load when defining colour roles, palettes, contrast or light and dark themes. Requirement = correctness/accessibility obligation; Pattern = adaptable starting point; Taste hypothesis = design judgment to validate in context.
+Load when defining colour roles, palettes, contrast or light and dark themes.
 
 ### Choose roles before counts and keep accents restrained
 * **Confidence Level**: Pattern
@@ -30,7 +30,6 @@ Load when defining colour roles, palettes, contrast or light and dark themes. Re
 * **Example**:
   * **Bad**: Invert all colors and assume dark charts remain readable.
   * **Good**: Check every semantic and code color against its actual dark surface.
-* **Exceptions**: Patterns may change when the product, user constraints or observed evidence justify it. Requirements remain.
 
 ### Build palettes systematically
 * **Confidence Level**: Pattern

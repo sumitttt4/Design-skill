@@ -1,6 +1,6 @@
 # Product UI: apps, dashboards and tools
 
-Load for any logged-in product surface: web apps, dashboards, admin panels, internal tools, settings, editors, developer tools and data-heavy screens. Landing pages use [visual craft](visual-craft.md) and [landing composition](landing-composition.md) instead; ready-made product components live in [assets/product.css](../assets/product.css) (see the [starter kit](starter-kit.md)). Requirement = correctness/accessibility obligation; Pattern = adaptable starting point; Taste hypothesis = design judgment to validate in context.
+Load for any logged-in product surface: web apps, dashboards, admin panels, internal tools, settings, editors, developer tools and data-heavy screens. Landing pages use [visual craft](visual-craft.md) and [landing composition](landing-composition.md) instead; ready-made product components live in [assets/product.css](../assets/product.css) (see the [starter kit](starter-kit.md)).
 
 Product UI is used daily, for hours, by people trying to finish work. Optimise for speed of recognition, density that matches the task, predictable placement and recoverable actions. Expressiveness belongs in onboarding, empty states and moments of success, not in every panel.
 

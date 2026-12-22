@@ -1,6 +1,6 @@
 # Components and interaction states
 
-Load when designing or reviewing individual components and their interaction states. Requirement = correctness/accessibility obligation; Pattern = adaptable starting point; Taste hypothesis = design judgment to validate in context.
+Load when designing or reviewing individual components and their interaction states.
 
 ### Choose structure from the task
 * **Confidence Level**: Pattern
@@ -10,7 +10,6 @@ Load when designing or reviewing individual components and their interaction sta
 * **Example**:
   * **Bad**: Every screen starts with the same cards and footer.
   * **Good**: An operations screen leads with exceptions; a reading tool leads with navigable text.
-* **Exceptions**: Patterns may change when the product, user constraints or observed evidence justify it. Requirements remain.
 
 ### State behavior is part of design
 * **Confidence Level**: Requirement
@@ -20,7 +19,6 @@ Load when designing or reviewing individual components and their interaction sta
 * **Example**:
   * **Bad**: A clickable card has no keyboard action or visible focus.
   * **Good**: Use a real link for navigation and a named button for an action.
-* **Exceptions**: Patterns may change when the product, user constraints or observed evidence justify it. Requirements remain.
 
 ## Focused patterns (adapt to actual content)
 

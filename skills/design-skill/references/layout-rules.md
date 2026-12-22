@@ -1,6 +1,6 @@
 # Composition and layout
 
-Load when setting hierarchy, proportions, density and depth on any screen. Requirement = correctness/accessibility obligation; Pattern = adaptable starting point; Taste hypothesis = design judgment to validate in context.
+Load when setting hierarchy, proportions, density and depth on any screen.
 
 ### Compose before polishing
 * **Confidence Level**: Taste hypothesis
@@ -10,7 +10,6 @@ Load when setting hierarchy, proportions, density and depth on any screen. Requi
 * **Example**:
   * **Bad**: Build a polished button kit before deciding the screen hierarchy.
   * **Good**: Sketch an exception queue leading a dashboard, then refine its controls.
-* **Exceptions**: Patterns may change when the product, user constraints or observed evidence justify it. Requirements remain.
 
 ### Coherent roles, varied screens
 * **Confidence Level**: Pattern
@@ -20,7 +19,6 @@ Load when setting hierarchy, proportions, density and depth on any screen. Requi
 * **Example**:
   * **Bad**: Force the docs into a marketing hero and identical bento cards.
   * **Good**: Use a quiet reading column and navigation for docs, with richer art direction on the landing.
-* **Exceptions**: Patterns may change when the product, user constraints or observed evidence justify it. Requirements remain.
 
 ### Depth must preserve usability
 * **Confidence Level**: Pattern
@@ -30,4 +28,3 @@ Load when setting hierarchy, proportions, density and depth on any screen. Requi
 * **Example**:
   * **Bad**: A floating badge covers a mobile install button.
   * **Good**: Keep the badge in normal flow on small screens and preserve anchor offsets.
-* **Exceptions**: Patterns may change when the product, user constraints or observed evidence justify it. Requirements remain.

@@ -1,6 +1,6 @@
 # Typography
 
-Load when choosing typefaces, setting type hierarchy and rhythm, or loading fonts. Requirement = correctness/accessibility obligation; Pattern = adaptable starting point; Taste hypothesis = design judgment to validate in context.
+Load when choosing typefaces, setting type hierarchy and rhythm, or loading fonts.
 
 ### Choose for actual content
 * **Confidence Level**: Taste hypothesis
@@ -10,7 +10,6 @@ Load when choosing typefaces, setting type hierarchy and rhythm, or loading font
 * **Example**:
   * **Bad**: All developer tools must use monospace headings.
   * **Good**: Compare the real product name, data table and multilingual content in candidate faces.
-* **Exceptions**: Patterns may change when the product, user constraints or observed evidence justify it. Requirements remain.
 
 ### Set hierarchy and rhythm
 * **Confidence Level**: Pattern
@@ -20,7 +19,6 @@ Load when choosing typefaces, setting type hierarchy and rhythm, or loading font
 * **Example**:
   * **Bad**: Apply -0.04em to every script and size.
   * **Good**: Use the font's natural spacing for body copy, adjust large Latin headings after inspecting wraps.
-* **Exceptions**: Patterns may change when the product, user constraints or observed evidence justify it. Requirements remain.
 
 ### Load fonts responsibly
 * **Confidence Level**: Requirement
@@ -30,4 +28,3 @@ Load when choosing typefaces, setting type hierarchy and rhythm, or loading font
 * **Example**:
   * **Bad**: A logo-like stylistic set makes “AI” read as a star.
   * **Good**: Check actual glyphs and disable unsupported stylistic substitutions before changing the copy.
-* **Exceptions**: Patterns may change when the product, user constraints or observed evidence justify it. Requirements remain.

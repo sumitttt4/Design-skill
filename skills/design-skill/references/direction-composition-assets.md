@@ -1,6 +1,6 @@
 # Direction, composition and assets
 
-Load when choosing a visual direction, comparing compositions or sourcing images, fonts and other assets. Requirement = correctness/accessibility obligation; Pattern = adaptable starting point; Taste hypothesis = design judgment to validate in context.
+Load when choosing a visual direction, comparing compositions or sourcing images, fonts and other assets.
 
 ### Compare meaningful directions
 * **Confidence Level**: Taste hypothesis
@@ -10,7 +10,6 @@ Load when choosing a visual direction, comparing compositions or sourcing images
 * **Example**:
   * **Bad**: The same centered hero in three colors.
   * **Good**: Compare a workbench walkthrough, editorial field guide and example-led gallery.
-* **Exceptions**: Patterns may change when the product, user constraints or observed evidence justify it. Requirements remain.
 
 ### Choose a personality carrier
 * **Confidence Level**: Taste hypothesis
@@ -20,7 +19,6 @@ Load when choosing a visual direction, comparing compositions or sourcing images
 * **Example**:
   * **Bad**: Apply portfolio inline logos and rotating greetings to a banking dashboard.
   * **Good**: Use the dashboard's real information hierarchy and relevant data visualization.
-* **Exceptions**: Patterns may change when the product, user constraints or observed evidence justify it. Requirements remain.
 
 ### Use references responsibly
 * **Confidence Level**: Requirement
@@ -30,6 +28,5 @@ Load when choosing a visual direction, comparing compositions or sourcing images
 * **Example**:
   * **Bad**: Reuse a reference's customer logos and trace its illustration.
   * **Good**: Create original explanatory graphics and accurately attributed real examples.
-* **Exceptions**: Patterns may change when the product, user constraints or observed evidence justify it. Requirements remain.
 
 For optional library selection and observation-to-decision notes, read [landing-page research](landing-page-research.md).

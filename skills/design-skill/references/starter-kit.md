@@ -1,6 +1,6 @@
 # Starter kit
 
-Load when building a landing page, marketing page or product screen without an existing design system. The kit at [assets/starter.css](../assets/starter.css) implements the [visual craft baseline](visual-craft.md) as plain CSS, with presets for the [style directions](style-directions.md). Requirement = correctness/accessibility obligation; Pattern = adaptable starting point; Taste hypothesis = design judgment to validate in context.
+Load when building a landing page, marketing page or product screen without an existing design system. The kit at [assets/starter.css](../assets/starter.css) implements the [visual craft baseline](visual-craft.md) as plain CSS, with presets for the [style directions](style-directions.md).
 
 ### Start from the kit, then make it specific
 * **Confidence Level**: Pattern

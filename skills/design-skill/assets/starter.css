@@ -801,7 +801,7 @@
   --g-card: #121212;
   --g-line: rgba(255, 255, 255, 0.14);
   --g-accent: #ff4f2b;
-  --g-on-accent: #fff;
+  --g-on-accent: #0b0b0b;
   --g-display: "Anton", "Bebas Neue", "Archivo", Impact, sans-serif;
   --g-display-weight: 400;
   --g-display-tracking: 0;
@@ -814,7 +814,7 @@
   --g-fg: #1b1b1f;
   --g-line: #1b1b1f;
   --g-border: 2px;
-  --g-accent: #6c4cff;
+  --g-accent: #c8321f;
   --g-display: "Bricolage Grotesque Variable", "Syne", system-ui, sans-serif;
   --g-display-weight: 700;
   --g-display-tracking: -0.04em;
@@ -847,7 +847,7 @@
   --g-fg: #2a2118;
   --g-muted: #6b5a45;
   --g-line: rgba(42, 33, 24, 0.25);
-  --g-accent: #d9480f;
+  --g-accent: #b5390a;
   --g-display: "DM Serif Display", "Young Serif", Georgia, serif;
   --g-display-weight: 400;
   --g-display-tracking: -0.02em;

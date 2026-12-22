@@ -1,6 +1,6 @@
 # Responsive behavior
 
-Load when making layouts work across widths, zoom levels, touch and long content. Requirement = correctness/accessibility obligation; Pattern = adaptable starting point; Taste hypothesis = design judgment to validate in context.
+Load when making layouts work across widths, zoom levels, touch and long content.
 
 ### Break at content pressure
 * **Confidence Level**: Pattern
@@ -10,7 +10,6 @@ Load when making layouts work across widths, zoom levels, touch and long content
 * **Example**:
   * **Bad**: Keep four columns until labels break into letters.
   * **Good**: Collapse a grid once content no longer fits and retain the primary action.
-* **Exceptions**: Patterns may change when the product, user constraints or observed evidence justify it. Requirements remain.
 
 ### Overflow deliberately
 * **Confidence Level**: Requirement
@@ -20,7 +19,6 @@ Load when making layouts work across widths, zoom levels, touch and long content
 * **Example**:
   * **Bad**: Ellipsize every skill filename with no way to read it.
   * **Good**: Wrap complete names and show the full path in a readable preview header.
-* **Exceptions**: Patterns may change when the product, user constraints or observed evidence justify it. Requirements remain.
 
 ### Mobile navigation and touch
 * **Confidence Level**: Requirement
@@ -30,4 +28,3 @@ Load when making layouts work across widths, zoom levels, touch and long content
 * **Example**:
   * **Bad**: The current section falls behind a sticky header.
   * **Good**: Use one measured anchor offset and check it after resizing.
-* **Exceptions**: Patterns may change when the product, user constraints or observed evidence justify it. Requirements remain.

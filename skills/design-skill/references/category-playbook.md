@@ -1,6 +1,6 @@
 # Category playbook
 
-Load at the start of any landing, marketing or brand page. It maps what is being sold, and to whom, onto the visitor's questions, the primary action, a hero pattern from [landing composition](landing-composition.md) and suitable [style directions](style-directions.md). Requirement = correctness/accessibility obligation; Pattern = adaptable starting point; Taste hypothesis = design judgment to validate in context.
+Load at the start of any landing, marketing or brand page. It maps what is being sold, and to whom, onto the visitor's questions, the primary action, a hero pattern from [landing composition](landing-composition.md) and suitable [style directions](style-directions.md).
 
 ### Map the brief before designing
 * **Confidence Level**: Pattern

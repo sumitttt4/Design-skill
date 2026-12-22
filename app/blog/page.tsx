@@ -13,8 +13,8 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/blog", types: { "application/rss+xml": "/blog/rss.xml" } },
-  openGraph: { type: "website", url: "/blog", title, description, images: ["/og.png"] },
-  twitter: { card: "summary_large_image", title, description, images: ["/og.png"] },
+  openGraph: { type: "website", url: "/blog", title, description, images: ["/og.jpg"] },
+  twitter: { card: "summary_large_image", title, description, images: ["/og.jpg"] },
 };
 
 export default function BlogIndex() {

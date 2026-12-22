@@ -53,10 +53,10 @@ export const metadata: Metadata = {
       "A free design skill for Claude Code, Cursor, Codex and other coding assistants. It picks a direction that suits the product, then checks the rendered page.",
     images: [
       {
-        url: "/og.png",
+        url: "/og.jpg",
         width: 1200,
         height: 630,
-        alt: "Design Skill: Frontend design judgment for AI coding assistants",
+        alt: "Design Skill, the name filled with gold sand. Real interface craft for coding agents.",
       },
     ],
   },
@@ -68,8 +68,8 @@ export const metadata: Metadata = {
       "Real interface craft for coding agents. A free design skill for coding assistants, with a checker for the rendered page.",
     images: [
       {
-        url: "/og.png",
-        alt: "Design Skill: Frontend design judgment for AI coding assistants",
+        url: "/og.jpg",
+        alt: "Design Skill, the name filled with gold sand. Real interface craft for coding agents.",
       },
     ],
   },

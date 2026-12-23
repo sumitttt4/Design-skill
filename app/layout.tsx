@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: siteUrl,
+    url: "./",
     siteName: "Design Skill",
     title: "Design Skill: Frontend Design Judgment for AI Coding Assistants",
     description:
